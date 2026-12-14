@@ -13,6 +13,8 @@ mind, not as a commit log.
 
 - Support for Minecraft 26.3 and 26.4, on both Fabric and NeoForge. NeoForge for 26.4 is
   still in beta, so treat that build as a preview.
+- The in-game config screen (via Mod Menu and Cloth Config) is now available on Fabric
+  for 26.2, 26.3 and 26.4 too. Cloth Config is now required on those versions.
 
 ## [1.6.5] - 2026-08-08
 

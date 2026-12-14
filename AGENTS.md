@@ -197,7 +197,7 @@ Current package contents:
   in `src/main/generated` output).
 - `net.alternateearth.emeraldisleflora.config` — `ModConfig` (common, a plain
   Gson-backed POJO — add new config fields here) and `ModMenuIntegration` (client-only,
-  Fabric + `<26.2` only, see above — builds the Cloth Config screen).
+  Fabric only, see above — builds the Cloth Config screen).
 - `net.alternateearth.emeraldisleflora.registry` — `ModBlocks` (block instances +
   registration + composting registration), `ModItemGroups` (the creative tab entries),
   `GrowableFlower` (a `FlowerBlock` subclass used for every grown variant — currently
@@ -359,17 +359,22 @@ or a green `./gradlew build` alone.
   silent, non-crashing regression if assumed unchanged). Verify against the real jar
   (`javap`) for the specific target, don't extrapolate from a nearby version.
 - Adding a hard (`modImplementation`) dependency on Mod Menu. It must stay
-  `modCompileOnly` + `modLocalRuntime` — Mod Menu is an optional/soft dependency by
-  design (see `README.md`).
-- Assuming Cloth Config/Mod Menu are available on every Fabric target. Both are skipped
-  entirely on `>=26.2` (`hasConfigScreenSupport` in `build.gradle.kts`) — Cloth Config's
-  currently-published 26.2 build ships an access-widener incompatible with Loom's
-  no-remap pipeline for Mojmap-only targets, a real upstream gap, not something fixable
-  here. `fabric.mod.json`'s `cloth-config` dependency is conditionally templated for the
-  same reason — see its `@CLOTH_CONFIG_DEPENDS_LINE@` token and the matching
+  `modCompileOnly` + `modLocalRuntime` (`compileOnly` + `localRuntime` on Mojmap-only
+  26.x targets, where Loom has no `mod*` configurations) — Mod Menu is an optional/soft
+  dependency by design (see `README.md`).
+- Assuming Cloth Config/Mod Menu exist on Forge/NeoForge. They're Fabric-only
+  (`hasConfigScreenSupport` in `build.gradle.kts`), so `fabric.mod.json`'s `cloth-config`
+  dependency is templated: see its `@CLOTH_CONFIG_DEPENDS_LINE@` token and the matching
   `processResources` filter in `build.gradle.kts` before assuming that file is static.
+  Values used inside a `processResources` `filter {}` must also be declared with
+  `inputs.property(...)`. Otherwise Gradle treats the task as up to date and silently
+  ships the old file, which happened when the 26.x config screen was enabled. On 26.x
+  the config screen was skipped until Cloth Config's builds moved their access widener
+  from the `intermediary` to the `official` namespace (Loom rejects `intermediary` on
+  Mojmap-only targets). If a new Cloth build regresses that, the error is "Expected
+  official namespace for access widener entry".
 - Bumping a per-target dependency version (in `versions/dependencies/*.properties`, which
-  includes `cloth_config_version`/`modmenu_version` for the Yarn targets — each Minecraft
+  includes `cloth_config_version`/`modmenu_version` for every Fabric target — each Minecraft
   version has its own line of both) without checking it publishes a build for that
   specific Minecraft version. Check the `minecraft` range in the jar's own
   `fabric.mod.json`, not just the version number: e.g. Mod Menu 16.x is `<1.21.11`, while

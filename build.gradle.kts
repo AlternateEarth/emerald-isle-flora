@@ -24,7 +24,11 @@ fun mcAtLeast(version: String): Boolean {
     }
     return true
 }
-val hasConfigScreenSupport = hasYarnMappings
+// The config screen (Cloth Config + Mod Menu) is Fabric-only. Every Fabric target has a
+// matching build of both (see versions/dependencies/). Cloth Config's first 26.2 build
+// shipped an `intermediary`-namespace access widener that Loom rejects on Mojmap-only
+// targets; current 26.x builds use `official`.
+val hasConfigScreenSupport = mod.isFabric
 
 // Cloth Config's Yarn build only works on Fabric
 dependencies {
@@ -36,13 +40,19 @@ dependencies {
         // and its Mixin (targeting the pre-rework SwordItem.isSuitableFor) crashes when the
         // server/datagen bootstrap first loads SwordItem. Nothing on >=1.21 needs this submodule
         // (mining levels were replaced by tool components), so exclude it outright.
-        "modImplementation"("me.shedaniel.cloth:cloth-config-fabric:${project.property("cloth_config_version")}") {
+        // Mojmap-only (26.2+) targets have nothing to remap, so Loom doesn't create its mod*
+        // configurations there - the plain Java ones take mod jars as-is.
+        val implementationConf = if (hasYarnMappings) "modImplementation" else "implementation"
+        val compileOnlyConf = if (hasYarnMappings) "modCompileOnly" else "compileOnly"
+        val localRuntimeConf = if (hasYarnMappings) "modLocalRuntime" else "localRuntime"
+
+        implementationConf("me.shedaniel.cloth:cloth-config-fabric:${project.property("cloth_config_version")}") {
             exclude(group = "net.fabricmc.fabric-api", module = "fabric-mining-level-api-v1")
         }
 
         // Mod Menu is an optional/soft dependency
-        "modCompileOnly"("com.terraformersmc:modmenu:${project.property("modmenu_version")}")
-        "modLocalRuntime"("com.terraformersmc:modmenu:${project.property("modmenu_version")}")
+        compileOnlyConf("com.terraformersmc:modmenu:${project.property("modmenu_version")}")
+        localRuntimeConf("com.terraformersmc:modmenu:${project.property("modmenu_version")}")
     }
 }
 
@@ -115,8 +125,8 @@ val signBlockAssetResources: String? = if (mcAtLeast("26.2")) {
     null
 }
 
-// Deal with incompatibility between 26.2+ Mojmap-only targets (no yarn_mappings) and cloth-config-fabric's 26.2 build
-val clothConfigDependsLine = if (hasYarnMappings) ",\n\t\t\"cloth-config\": \"*\"" else ""
+// Only Fabric builds ship the Cloth Config screen, so only they depend on it.
+val clothConfigDependsLine = if (hasConfigScreenSupport) ",\n\t\t\"cloth-config\": \"*\"" else ""
 
 // SignBlockEntityRendererMixin/HangingSignBlockEntityRendererMixin only exist for >=1.21 && <26.2
 // (see their Stonecutter guards); listing them unconditionally makes Mixin log "was not found"
@@ -128,6 +138,10 @@ val signRendererMixinsLine = if (mod.minecraftVersion == "1.21.1" || mod.minecra
 }
 
 tasks.named<ProcessResources>("processResources") {
+    // Gradle doesn't see values captured inside filter {} lambdas, so declare them as inputs;
+    // otherwise changing one leaves a stale, UP-TO-DATE fabric.mod.json / mixins config.
+    inputs.property("clothConfigDependsLine", clothConfigDependsLine)
+    inputs.property("signRendererMixinsLine", signRendererMixinsLine)
     filesMatching("fabric.mod.json") {
         filter { line -> line.replace("@CLOTH_CONFIG_DEPENDS_LINE@", clothConfigDependsLine) }
     }
@@ -259,7 +273,7 @@ publishMods {
             // Only require fabric-api if this is a Fabric build.
             if (mod.isFabric) {
                 requires("fabric-api")
-                // Only require cloth-config and modmenu if this is a Fabric build with config screen support (i.e. Yarn mappings).
+                // Only require cloth-config and modmenu if this is a Fabric build with config screen support.
                 if (hasConfigScreenSupport) {
                     requires("cloth-config")
                     optional("modmenu")

@@ -40,12 +40,12 @@ Flowers and their grown variants are tagged with vanilla's `flowers`/`small_flow
 
 Config is saved to `config/emeraldisleflora.json`.
 
-**Mod Menu support** (Fabric, below 26.2 only) — if [Mod Menu](https://modrinth.com/mod/modmenu) is installed, an in-game config screen built with [Cloth Config](https://modrinth.com/mod/cloth-config) is available from the mod list. Without it, the mod works exactly the same — config can still be hand-edited via the JSON file. Not available on Forge/NeoForge or on 26.2 and later.
+**Mod Menu support** (Fabric only) — if [Mod Menu](https://modrinth.com/mod/modmenu) is installed, an in-game config screen built with [Cloth Config](https://modrinth.com/mod/cloth-config) is available from the mod list. Without it, the mod works exactly the same — config can still be hand-edited via the JSON file. Not available on Forge/NeoForge.
 
 ## Dependencies
 
 - [Fabric API](https://modrinth.com/mod/fabric-api) — required on Fabric targets.
-- [Cloth Config](https://modrinth.com/mod/cloth-config) — required on Fabric targets below 26.2.
+- [Cloth Config](https://modrinth.com/mod/cloth-config) — required on Fabric.
 
 ## Contributing
 
