@@ -520,6 +520,13 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+/^? if >=26.3 {^/
+/^import net.fabricmc.fabric.api.datagen.v1.provider.FabricBrewingProvider;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.crafting.Recipe;
+^//^?}^/
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.DyeColor;
@@ -538,15 +545,30 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         return "Recipes";
     }
 
+    // 26.3: RecipeProvider is built from two BootstrapContexts (recipes, advancements)
+    // instead of a HolderLookup.Provider + RecipeOutput; this.output is still a RecipeOutput.
+    /^? if <26.3 {^/
     @Override
     protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
         return new Generator(registries, output);
     }
+    /^?} else {^/
+    /^@Override
+    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        return new Generator(recipes, advancements);
+    }
+    ^//^?}^/
 
     private static final class Generator extends RecipeProvider {
+        /^? if <26.3 {^/
         Generator(HolderLookup.Provider registries, RecipeOutput output) {
             super(registries, output);
         }
+        /^?} else {^/
+        /^Generator(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+            super(recipes, advancements);
+        }
+        ^//^?}^/
 
         @Override
         public void buildRecipes() {
@@ -570,7 +592,31 @@ public class ModRecipeProvider extends FabricRecipeProvider {
             offerGrownFromFlowersRecipe(ModBlocks.GROWN_BLUEBELL, ModBlocks.BLUEBELL, "grown_bluebell_from_flowers");
 
             offerYewWoodSetRecipes();
+
+            // 26.3: brewing mixes are data-driven recipes now (PotionBrewing is gone), so the
+            // yew berry poison mix is datagen'd here instead of registered in ModBrewing.
+            /^? if >=26.3 {^/
+            /^offerBrewingRecipes();
+            ^//^?}^/
         }
+
+        // FabricBrewingProvider emits the mix once per potion container (potion, splash, lingering).
+        /^? if >=26.3 {^/
+        /^private void offerBrewingRecipes() {
+            new FabricBrewingProvider(this.output) {
+                @Override
+                protected void addContainerTransformations() {
+                    // Vanilla already ships the gunpowder/dragon's breath container
+                    // transformations; re-emitting them here would just duplicate them.
+                }
+
+                @Override
+                protected void buildMixes() {
+                    buildMix(Potions.AWKWARD, ModItems.YEW_BERRY, Potions.POISON);
+                }
+            }.buildRecipes();
+        }
+        ^//^?}^/
 
         // Explicit mod-namespaced ResourceKey, not the auto-id convenience path:
         // RecipeOutput.accept(...) writes under whatever namespace it's given.

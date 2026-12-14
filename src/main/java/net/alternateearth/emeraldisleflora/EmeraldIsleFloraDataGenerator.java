@@ -41,7 +41,11 @@ public class EmeraldIsleFloraDataGenerator implements DataGeneratorEntrypoint {
     // 26.2: buildRegistry's parameter changed to Mojmap's RegistrySetBuilder, and addRegistry(...) was renamed to add(...).
     @Override
     public void buildRegistry(RegistrySetBuilder registryBuilder) {
+        /^? if <26.3 {^/
         registryBuilder.add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap);
+        /^?} else {^/
+        /^registryBuilder.add(Registries.FEATURE, ModConfiguredFeatures::bootstrap);
+        ^//^?}^/
         registryBuilder.add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap);
     }*/
     /*?}*/

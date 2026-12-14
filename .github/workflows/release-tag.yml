@@ -5,7 +5,7 @@ on:
     tags: ["v*"]
 
 env:
-  JAVA_VERSION: 21
+  JAVA_VERSION: 25
   DO_PUBLISH: "false"
   MODRINTH_TOKEN: ${{ secrets.PUBLISH_MODRINTH_TOKEN }}
   # Modrinth's own project id, gg.meza.stonecraft reads this via the MODRINTH_ID env

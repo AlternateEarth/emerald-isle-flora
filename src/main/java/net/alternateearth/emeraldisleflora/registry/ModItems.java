@@ -21,6 +21,9 @@ import net.minecraft.registry.RegistryKey;*/
 /*?}*/
 /*?} else {*/
 /*import net.minecraft.core.Registry;
+/^? if >=26.4 {^/
+/^import net.minecraft.core.dispenser.DispenseBehaviorIds;
+^//^?}^/
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -67,12 +70,20 @@ public final class ModItems {
     /*?}*/
     /*? if >=1.21.11 && <26.2 {*/
     /*public static final Item YEW_BOAT = new BoatItem(ModEntities.YEW_BOAT, new Item.Settings().registryKey(itemId("yew_boat")).maxCount(1));
-    public static final Item YEW_CHEST_BOAT = new BoatItem(ModEntities.YEW_CHEST_BOAT, new Item.Settings().registryKey(itemId("yew_chest_boat")).maxCount(1));*/
-    /*?}*/
-    /*? if >=26.2 {*/
+    public static final Item YEW_CHEST_BOAT = new BoatItem(ModEntities.YEW_CHEST_BOAT, new Item.Settings().registryKey(itemId("yew_chest_boat")).maxCount(1));
+    *//*?}*/
+    /*? if >=26.2 && <26.4 {*/
     /*public static final Item YEW_BOAT = new BoatItem(ModEntities.YEW_BOAT, new Item.Properties().setId(itemId("yew_boat")).stacksTo(1));
-    public static final Item YEW_CHEST_BOAT = new BoatItem(ModEntities.YEW_CHEST_BOAT, new Item.Properties().setId(itemId("yew_chest_boat")).stacksTo(1));*/
-    /*?}*/
+    public static final Item YEW_CHEST_BOAT = new BoatItem(ModEntities.YEW_CHEST_BOAT, new Item.Properties().setId(itemId("yew_chest_boat")).stacksTo(1));
+    *//*?}*/
+    // 26.4: BoatItem takes the entity type from the spawns(...) item property, and dispensing
+    // is data-driven - dispensed(BOAT) opts into vanilla's place-boat dispenser behavior.
+    /*? if >=26.4 {*/
+    /*public static final Item YEW_BOAT = new BoatItem(new Item.Properties().setId(itemId("yew_boat")).stacksTo(1)
+            .spawns(ModEntities.YEW_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+    public static final Item YEW_CHEST_BOAT = new BoatItem(new Item.Properties().setId(itemId("yew_chest_boat")).stacksTo(1)
+            .spawns(ModEntities.YEW_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+    *//*?}*/
 
     // >=1.21.11 registry-id requirement
     /*? if <26.2 {*/

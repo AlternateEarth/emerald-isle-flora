@@ -6,6 +6,7 @@ classes/
 bin/
 src/main/generated/yarn/.cache
 src/main/generated/mojmap/.cache
+src/main/generated/mojmap-26.3-plus/.cache
 
 # eclipse
 *.launch

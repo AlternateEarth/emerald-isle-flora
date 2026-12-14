@@ -8,6 +8,8 @@ A Minecraft mod adding flora inspired by Ireland, built with [Stonecraft](https:
 | 1.21.1    | Fabric, NeoForge |
 | 1.21.11   | Fabric, NeoForge |
 | 26.2      | Fabric, NeoForge |
+| 26.3      | Fabric, NeoForge |
+| 26.4      | Fabric, NeoForge |
 
 ## Current Content
 
@@ -28,6 +30,14 @@ Four decorative flowers, each with the same shape of mechanic:
 - Potted Standard Flower
 - Potted Grown Flower (Place Grown Flower or Bonemeal Potted Standard Flower)
 
+### Yew
+
+A full yew wood set: logs, wood, stripped logs and wood, planks, stairs, slabs, fences, fence gates, doors, trapdoors, pressure plates, buttons, signs, hanging signs, boats and chest boats. On 26.2 and later there's also a yew shelf.
+
+Yew leaves drop yew saplings and **yew berries**. The berries are poisonous to eat, and brewing them into an Awkward Potion makes a Potion of Poison.
+
+Yew trees don't generate in the world yet, and yew saplings don't grow into trees yet, so for now the yew set is only available in Creative.
+
 ### Notes
 Flowers and their grown variants are tagged with vanilla's `flowers`/`small_flowers` tags (block and item), and potted variants with `flower_pots`.
 
@@ -38,12 +48,12 @@ Flowers and their grown variants are tagged with vanilla's `flowers`/`small_flow
 
 Config is saved to `config/emeraldisleflora.json`.
 
-**Mod Menu support** (Fabric, below 26.2 only) — if [Mod Menu](https://modrinth.com/mod/modmenu) is installed, an in-game config screen built with [Cloth Config](https://modrinth.com/mod/cloth-config) is available from the mod list. Without it, the mod works exactly the same — config can still be hand-edited via the JSON file. Not available on Forge/NeoForge or on 26.2.
+**Mod Menu support** (Fabric only) — if [Mod Menu](https://modrinth.com/mod/modmenu) is installed, an in-game config screen built with [Cloth Config](https://modrinth.com/mod/cloth-config) is available from the mod list. Without it, the mod works exactly the same — config can still be hand-edited via the JSON file. Not available on Forge/NeoForge.
 
 ## Dependencies
 
 - [Fabric API](https://modrinth.com/mod/fabric-api) — required on Fabric targets.
-- [Cloth Config](https://modrinth.com/mod/cloth-config) — required on Fabric targets below 26.2.
+- [Cloth Config](https://modrinth.com/mod/cloth-config) — required on Fabric.
 
 ## Contributing
 
@@ -51,8 +61,9 @@ See [CONTRIBUTING.md](docs/CONTRIBUTING.md)
 
 ## Requirements
 
-- **JDK 21** to build and run the Gradle tooling itself. Toolchain-managed per target by Stonecraft/Loom - you don't need multiple JDKs installed, just 21 on `JAVA_HOME` (or configured via `org.gradle.java.home`).
-- No local Gradle install needed - this project includes the Gradle Wrapper (`gradlew` / `gradlew.bat`), which downloads the exact Gradle version this project expects (9.6.1) the first time you run it.
+- **JDK 25** to run the Gradle tooling itself (Stonecraft 1.15+ requires it), on `JAVA_HOME` or configured via `org.gradle.java.home`.
+- **JDKs 17 and 21** installed alongside it, for the older targets' compile toolchains (Forge 1.20.1 uses 17, 1.21.x uses 21, 26.x uses 25). Gradle finds installed JDKs automatically; it doesn't download them for you.
+- No local Gradle install needed - this project includes the Gradle Wrapper (`gradlew` / `gradlew.bat`), which downloads the exact Gradle version this project expects (9.9.4) the first time you run it.
 
 ## Building the mod
 
@@ -66,7 +77,7 @@ From the project root:
 gradlew.bat build
 ```
 
-This builds **every target in the matrix above** in one invocation - Stonecutter fans `build` out across all 8 subprojects automatically. To build just one target:
+This builds **every target in the matrix above** in one invocation - Stonecutter fans `build` out across all 12 subprojects automatically. To build just one target:
 
 ```bash
 ./gradlew :1.21.11-fabric:build

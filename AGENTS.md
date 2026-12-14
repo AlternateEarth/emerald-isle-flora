@@ -11,8 +11,8 @@ and conventions.
 A Minecraft mod adding flora inspired by Ireland, built with
 [Stonecraft](https://stonecraft.meza.gg) (which wires
 [Stonecutter](https://stonecutter.kikugie.dev/) for multi-version and
-[Architectury Loom](https://docs.architectury.dev/) for multi-loader) to target 8
-Minecraft-version × loader combinations from **one** copy of the source, not 8 separate
+[Architectury Loom](https://docs.architectury.dev/) for multi-loader) to target 12
+Minecraft-version × loader combinations from **one** copy of the source, not 12 separate
 module trees:
 
 | Minecraft | Loaders          |
@@ -21,15 +21,29 @@ module trees:
 | 1.21.1    | Fabric, NeoForge |
 | 1.21.11   | Fabric, NeoForge |
 | 26.2      | Fabric, NeoForge |
+| 26.3      | Fabric, NeoForge |
+| 26.4      | Fabric, NeoForge |
 
 Mod ID is `emeraldisleflora`; the Java package root is
-`net.alternateearth.emeraldisleflora`. Currently ships three flowers (Bells of Ireland,
-Bog Rosemary, Bulbous Buttercup) each with a bone-meal-grown variant and a repeatable
-harvest mechanic — see README.md's "Current content" for the full player-facing feature
-list. Still a young, actively-growing project, not a finished content pack.
+`net.alternateearth.emeraldisleflora`. Currently ships four flowers (Bells of Ireland,
+Bluebell, Bog Rosemary, Bulbous Buttercup) each with a bone-meal-grown variant and a
+repeatable harvest mechanic, plus a yew wood set with berries, boats and (26.2+) a shelf.
+Yew trees don't generate yet and `ModSaplingBlock` is deliberately inert (saplings don't
+grow), so yew is creative-only for now. See README.md's "Current content" for the full
+player-facing feature list. Still a young, actively-growing project, not a finished content pack.
 
-Building requires JDK 21 across the whole matrix (Loom 1.17-SNAPSHOT needs it to run) —
-see `README.md`'s "Requirements" for details.
+Gradle itself must run on JDK 25 (Stonecraft 1.15+, which added the 26.3/26.4 pack formats,
+requires it, along with Stonecutter 0.10 and Gradle 9.7+). JDKs 17 and 21 must also be
+installed, for the 1.20.1-forge and 1.21.x compile toolchains — see `README.md`'s
+"Requirements" for details.
+
+Stonecutter 0.10 writes disabled-block delimiters slightly differently from 0.9
+(`...last line\n*//*?}*/` rather than `...last line*/\n/*?}*/`). Both forms work. Switching
+the active project ("Set active project to ...", "Reset active project") rewrites every
+conditional block in `src/` into the 0.10 shape, including files you didn't touch.
+Building (`./gradlew build`, single-target builds, `stonecutterGenerate`) doesn't. If a
+switch leaves cosmetic-only churn in files you didn't mean to change, revert those files
+before committing so the diff shows only real changes.
 
 ## How this repo is actually structured (read this before touching anything)
 
@@ -37,7 +51,7 @@ This is **not** a classic Architectury `common`/`fabric`/`forge` split with sepa
 module source sets. There is exactly **one** copy of the source
 (`src/main/java`, `src/main/resources`), written using every Minecraft-version/loader
 name it will ever need to compile as, gated behind Stonecutter comment directives. At
-build time, Stonecutter *chisels* that one source tree into 8 separate, fully-resolved
+build time, Stonecutter *chisels* that one source tree into 12 separate, fully-resolved
 copies under `versions/<target>/build/generated/stonecutter/`, one per row above (e.g.
 `versions/1.21.11-fabric/`), and Loom builds each independently.
 
@@ -111,7 +125,7 @@ on yet.
 
 ```
 src/main/java/...              All Java code — common AND client-only, in one source set,
-                                Stonecutter-conditioned for all 8 targets at once.
+                                Stonecutter-conditioned for all 12 targets at once.
 src/main/resources/            fabric.mod.json, mods.toml/neoforge.mods.toml, lang files,
                                 textures, models, data - shared across all targets. A few
                                 files are further templated with ${...}/@TOKEN@ tokens
@@ -119,20 +133,30 @@ src/main/resources/            fabric.mod.json, mods.toml/neoforge.mods.toml, la
                                 dependencies{}/processResources blocks).
 src/main/generated/yarn/       Checked-in datagen output (worldgen configured/placed
                                 features) for Yarn targets (<26.2).
-src/main/generated/mojmap/     The same, but Mojmap-schema, for 26.2+ - genuinely
+src/main/generated/mojmap/     The same, but Mojmap-schema, for 26.2 - genuinely
                                 different JSON shape, not just different values (Mojang
                                 restructured worldgen feature configs for 26.2 - see
                                 ModConfiguredFeatures/ModPlacedFeatures). Regenerate via
                                 `./gradlew :<fabric-target>:runDatagen` from a target on
                                 the matching side of the split - see CONTRIBUTING.md.
+src/main/generated/mojmap-26.3-plus/
+                                The same again for 26.3+, where configured features
+                                were folded into worldgen/feature (`Feature` is now
+                                the configured-feature registry type) - regenerate from
+                                :26.3-fabric.
 versions/<target>/             Per-target chiseled output + build directory (generated,
                                 gitignored, never edit here).
 versions/data/<mc-version>/    Checked-in recipe/advancement (and, for two of these
                                 directories, loot-table/tag) JSON, split per format group
                                 rather than per target (1.20.1, 1.21.1, 1.21.11-plus,
-                                1.21.1-plus) since the recipe/advancement/loot-table/tag
-                                schemas each moved at different points across the matrix
-                                - see CONTRIBUTING.md's "Adding/changing recipes" section.
+                                1.21.1-plus, 26.2, 26.2-plus, 26.3-plus, 26.4-plus) since
+                                the recipe/advancement/loot-table/tag/model schemas each
+                                moved at different points across the matrix - see
+                                CONTRIBUTING.md's "Adding/changing recipes" section.
+                                26.3-plus *overrides* same-path files from the older
+                                directories and src/main/resources (loot tables,
+                                `shade`-using block models) via processResources;
+                                26.4-plus adds the data-driven bone-meal dispense list.
 versions/dependencies/         One <minecraftVersion>.properties per row of the matrix -
                                 Fabric Loader/API version, mapping set (or its absence,
                                 for 26.2+), NeoForge/Forge build. Authoritative source of
@@ -179,7 +203,7 @@ Current package contents:
   in `src/main/generated` output).
 - `net.alternateearth.emeraldisleflora.config` — `ModConfig` (common, a plain
   Gson-backed POJO — add new config fields here) and `ModMenuIntegration` (client-only,
-  Fabric + `<26.2` only, see above — builds the Cloth Config screen).
+  Fabric only, see above — builds the Cloth Config screen).
 - `net.alternateearth.emeraldisleflora.registry` — `ModBlocks` (block instances +
   registration + composting registration), `ModItemGroups` (the creative tab entries),
   `GrowableFlower` (a `FlowerBlock` subclass used for every grown variant — currently
@@ -187,7 +211,7 @@ Current package contents:
   is a **deliberate** behavior choice, not an oversight — mobs can spawn on/in a grown
   flower. If you didn't intend that when reusing this class for a different flower,
   override it back), and `ModConfiguredFeatures`/`ModPlacedFeatures` (natural-worldgen
-  registration for all three flowers, consumed both by the checked-in datagen JSON at
+  registration for all four flowers, consumed both by the checked-in datagen JSON at
   runtime and by `ModWorldGen`'s Fabric biome-injection below).
 - `net.alternateearth.emeraldisleflora.data` — `ModWorldGenerator` (Fabric-only datagen
   provider; serializes `ModConfiguredFeatures`/`ModPlacedFeatures` into the checked-in
@@ -304,6 +328,35 @@ or a green `./gradlew build` alone.
 
 ## Other gotchas
 
+- **26.3/26.4 API moves this codebase already handles** (all checked with `javap` against the
+  real jars). Check here before re-deriving them:
+  - 26.3: `ConfiguredFeature` was folded into `Feature`, and the registry key is
+    `Registries.FEATURE`. `BlockStateProvider.simple` became `of`, and
+    `RandomOffsetPlacement` became `OffsetPlacement`.
+  - 26.3 composting is an item property: `Item.Properties#compostable(...)` with a
+    `ContextIntProvider` key. `ComposterBlock.COMPOSTABLES` and NeoForge's `compostables`
+    data map are gone.
+  - 26.3 removed `SignItem`, so signs use `StandingAndWallBlockItem` plus `.signText()`.
+  - 26.3 stripping is data-driven: Fabric's `BlockTransformerHelper.registerStripping`.
+  - 26.3 brewing is recipe-based (`minecraft:brewing` recipes, datagen'd), so there's no
+    Java registration any more.
+  - 26.3 sapling bone-meal methods take an extra `BonemealSource`.
+  - 26.3 removed NeoForge's `FlowerPotBlock.addPlant`; the pot table fills itself.
+  - 26.4: `BlockSetType.OAK` became `DEFAULT_WOOD`, and `WoodType.register` is gone.
+  - 26.4 boats are `BoatItem(Properties.spawns(type).dispensed(...))`.
+  - 26.4 dispenser behaviors are data-driven: `dispense_behavior` lists of
+    `DispenseBehavior` types. See `ModDispenserBehavior` and
+    `versions/data/26.4-plus/.../dispense_behavior/bone_meal.json`.
+  - 26.4 renderers are registry entries (`ClientRegistries.ENTITY_RENDERER` /
+    `BLOCK_ENTITY_RENDERER`). Fabric's renderer registries and NeoForge's
+    `EntityRenderersEvent.RegisterRenderers` are gone. NeoForge registers them through
+    `RegisterEvent`, which also fires on a dedicated server, so it's dist-guarded.
+- Stonecraft 1.15 packs `modSettings.generatedResources` into the jar itself. On NeoForge
+  >=1.21.4 it expects a client/server split instead, which is why `build.gradle.kts` adds
+  the directory explicitly only there. It also points Fabric datagen at the per-target
+  project directory, which `build.gradle.kts` overrides back to the shared, checked-in
+  trees.
+
 - Assuming a vanilla API rename/removal applies uniformly across the whole matrix
   without checking. This codebase has hit multiple real cases of a rename happening a
   *second* time between two targets that both already looked "past" the original change
@@ -312,22 +365,29 @@ or a green `./gradlew build` alone.
   silent, non-crashing regression if assumed unchanged). Verify against the real jar
   (`javap`) for the specific target, don't extrapolate from a nearby version.
 - Adding a hard (`modImplementation`) dependency on Mod Menu. It must stay
-  `modCompileOnly` + `modLocalRuntime` — Mod Menu is an optional/soft dependency by
-  design (see `README.md`).
-- Assuming Cloth Config/Mod Menu are available on every Fabric target. Both are skipped
-  entirely on `>=26.2` (`hasConfigScreenSupport` in `build.gradle.kts`) — Cloth Config's
-  currently-published 26.2 build ships an access-widener incompatible with Loom's
-  no-remap pipeline for Mojmap-only targets, a real upstream gap, not something fixable
-  here. `fabric.mod.json`'s `cloth-config` dependency is conditionally templated for the
-  same reason — see its `@CLOTH_CONFIG_DEPENDS_LINE@` token and the matching
+  `modCompileOnly` + `modLocalRuntime` (`compileOnly` + `localRuntime` on Mojmap-only
+  26.x targets, where Loom has no `mod*` configurations) — Mod Menu is an optional/soft
+  dependency by design (see `README.md`).
+- Assuming Cloth Config/Mod Menu exist on Forge/NeoForge. They're Fabric-only
+  (`hasConfigScreenSupport` in `build.gradle.kts`), so `fabric.mod.json`'s `cloth-config`
+  dependency is templated: see its `@CLOTH_CONFIG_DEPENDS_LINE@` token and the matching
   `processResources` filter in `build.gradle.kts` before assuming that file is static.
-- Bumping a per-target dependency version (in `versions/dependencies/*.properties`) or a
-  shared one (`cloth_config_version`, `modmenu_version` in `gradle.properties`) without
-  checking it still publishes a build for that specific Minecraft version — several of
-  these libraries have version lines that stop at a given Minecraft version. Also
-  double-check the *exact* version string format matches what's actually published (e.g.
-  Cloth Config's Fabric builds are versioned `X.Y.Z+fabric`, with the suffix as part of
-  the version string, not a separate qualifier).
+  Values used inside a `processResources` `filter {}` must also be declared with
+  `inputs.property(...)`. Otherwise Gradle treats the task as up to date and silently
+  ships the old file, which happened when the 26.x config screen was enabled. On 26.x
+  the config screen was skipped until Cloth Config's builds moved their access widener
+  from the `intermediary` to the `official` namespace (Loom rejects `intermediary` on
+  Mojmap-only targets). If a new Cloth build regresses that, the error is "Expected
+  official namespace for access widener entry".
+- Bumping a per-target dependency version (in `versions/dependencies/*.properties`, which
+  includes `cloth_config_version`/`modmenu_version` for every Fabric target — each Minecraft
+  version has its own line of both) without checking it publishes a build for that
+  specific Minecraft version. Check the `minecraft` range in the jar's own
+  `fabric.mod.json`, not just the version number: e.g. Mod Menu 16.x is `<1.21.11`, while
+  17.x is `>=1.21.11 <26`. Also double-check the *exact* version string matches what's
+  published in the repo's `maven-metadata.xml`. Cloth Config's versions are plain
+  `X.Y.Z`; newer ones only ship a `-fabric`-classified jar, which Gradle finds through
+  the published `.module` file, so don't put the classifier in the version.
 - Known, currently-accepted `runClient` (Loom dev-launch) failures, none of them this
   mod's own bug (confirmed via `./gradlew build` staying green and real-install testing
   working): `1.20.1-forge`, `1.21.1-fabric`, and `1.21.11-fabric` all crash before this

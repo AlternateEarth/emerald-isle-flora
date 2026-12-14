@@ -87,7 +87,13 @@ public class EmeraldIsleFlora implements ModInitializer {
 		modEventBus.addListener(ModItemGroups::onRegisterCreativeTab);
 		modEventBus.addListener(ModItemGroups::onBuildCreativeTabContents);
 		NeoForge.EVENT_BUS.addListener(ModBoneMealInteraction::onRightClickBlock);
+		/^? if >=26.4 {^/
+		/^modEventBus.addListener(ModDispenserBehavior::onRegister);
+		^//^?}^/
+		// 26.3: RegisterBrewingRecipesEvent is gone - brewing mixes are data-driven recipes.
+		/^? if <26.3 {^/
 		NeoForge.EVENT_BUS.addListener(ModBrewing::onRegisterBrewingRecipes);
+		/^?}^/
 
 		ModBoneMealInteraction.register();
 		ModDispenserBehavior.register();

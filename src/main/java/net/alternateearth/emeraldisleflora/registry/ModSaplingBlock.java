@@ -22,6 +22,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+/^? if >=26.3 {^/
+/^import net.minecraft.world.level.block.BonemealSource;
+^//^?}^/
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -99,6 +102,8 @@ public class ModSaplingBlock extends SaplingBlock {
         // Inert for now - see this class's javadoc.
     }
 
+    // 26.3 added a trailing BonemealSource (interaction vs. mob) parameter to both.
+    /^? if <26.3 {^/
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
         return false;
@@ -108,6 +113,17 @@ public class ModSaplingBlock extends SaplingBlock {
     public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
         return false;
     }
+    /^?} else {^/
+    /^@Override
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
+        return false;
+    }
+
+    @Override
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+        return false;
+    }
+    ^//^?}^/
 }
 */
 /*?}*/

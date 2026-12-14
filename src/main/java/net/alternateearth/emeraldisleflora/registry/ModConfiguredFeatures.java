@@ -27,10 +27,14 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.block.state.BlockState;
+/^? if <26.3 {^/
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+/^?} else {^/
+/^import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
+^//^?}^/
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 */
@@ -44,12 +48,22 @@ public class ModConfiguredFeatures {
     public static final RegistryKey<ConfiguredFeature<?, ?>> PATCH_BLENDED_BULBOUS_BUTTERCUP_KEY = registerKey("patch_blended_bulbous_buttercup");
     public static final RegistryKey<ConfiguredFeature<?, ?>> PATCH_BLUEBELL_KEY = registerKey("patch_bluebell");
     /*?} else {*/
-    /*public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_BELLS_OF_IRELAND_KEY = registerKey("patch_bells_of_ireland");
+    /*// 26.3: ConfiguredFeature was folded into Feature itself (now a registry of configured
+    // feature records, worldgen/feature instead of worldgen/configured_feature).
+    /^? if <26.3 {^/
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_BELLS_OF_IRELAND_KEY = registerKey("patch_bells_of_ireland");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_BOG_ROSEMARY_KEY = registerKey("patch_bog_rosemary");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_BLENDED_BOG_ROSEMARY_KEY = registerKey("patch_blended_bog_rosemary");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_BLENDED_BULBOUS_BUTTERCUP_KEY = registerKey("patch_blended_bulbous_buttercup");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_BLUEBELL_KEY = registerKey("patch_bluebell");*/
-    /*?}*/
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_BLUEBELL_KEY = registerKey("patch_bluebell");
+    /^?} else {^/
+    /^public static final ResourceKey<Feature> PATCH_BELLS_OF_IRELAND_KEY = registerKey("patch_bells_of_ireland");
+    public static final ResourceKey<Feature> PATCH_BOG_ROSEMARY_KEY = registerKey("patch_bog_rosemary");
+    public static final ResourceKey<Feature> PATCH_BLENDED_BOG_ROSEMARY_KEY = registerKey("patch_blended_bog_rosemary");
+    public static final ResourceKey<Feature> PATCH_BLENDED_BULBOUS_BUTTERCUP_KEY = registerKey("patch_blended_bulbous_buttercup");
+    public static final ResourceKey<Feature> PATCH_BLUEBELL_KEY = registerKey("patch_bluebell");
+    ^//^?}^/
+    *//*?}*/
 
     //--------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -148,6 +162,7 @@ public class ModConfiguredFeatures {
     /*
     // 26.2: Feature.FLOWER/RandomPatchFeatureConfig are gone. Tries/spread moved to
     // placement modifiers, leaving just Feature.SIMPLE_BLOCK + SimpleBlockConfiguration here.
+    /^? if <26.3 {^/
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         register(
             context,
@@ -202,8 +217,41 @@ public class ModConfiguredFeatures {
             )
         );
     }
-    */
-    /*?}*/
+    /^?} else {^/
+    /^// 26.3: SimpleBlockConfiguration + Feature.SIMPLE_BLOCK are now one SimpleBlockFeature
+    // record; BlockStateProvider.simple(...) was renamed of(...).
+    public static void bootstrap(BootstrapContext<Feature> context) {
+        context.register(PATCH_BELLS_OF_IRELAND_KEY, new SimpleBlockFeature(
+            BlockStateProvider.of(ModBlocks.BELLS_OF_IRELAND)
+        ));
+
+        context.register(PATCH_BOG_ROSEMARY_KEY, new SimpleBlockFeature(
+            BlockStateProvider.of(ModBlocks.BOG_ROSEMARY)
+        ));
+
+        context.register(PATCH_BLENDED_BOG_ROSEMARY_KEY, new SimpleBlockFeature(
+            new WeightedStateProvider(
+                statePool()
+                    .add(ModBlocks.BOG_ROSEMARY.defaultBlockState(), 4)
+                    .add(ModBlocks.GROWN_BOG_ROSEMARY.defaultBlockState(), 1)
+            )
+        ));
+
+        context.register(PATCH_BLENDED_BULBOUS_BUTTERCUP_KEY, new SimpleBlockFeature(
+            new WeightedStateProvider(
+                statePool()
+                    .add(ModBlocks.BULBOUS_BUTTERCUP.defaultBlockState(), 1)
+                    .add(ModBlocks.GROWN_BULBOUS_BUTTERCUP.defaultBlockState(), 2)
+            )
+        ));
+
+        context.register(PATCH_BLUEBELL_KEY, new SimpleBlockFeature(
+            BlockStateProvider.of(ModBlocks.BLUEBELL)
+        ));
+    }
+    ^//^?}^/
+    
+    *//*?}*/
 
     //--------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -236,12 +284,18 @@ public class ModConfiguredFeatures {
         context.register(key, new ConfiguredFeature<>(feature, configuration));
     }
     /*?} else {*/
-    /*public static ResourceKey<ConfiguredFeature<?, ?>> registerKey(String name) {
+    /*/^? if <26.3 {^/
+    public static ResourceKey<ConfiguredFeature<?, ?>> registerKey(String name) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, name));
     }
 
     private static <FC extends FeatureConfiguration, F extends Feature<FC>> void register(BootstrapContext<ConfiguredFeature<?, ?>> context, ResourceKey<ConfiguredFeature<?, ?>> key, F feature, FC configuration) {
         context.register(key, new ConfiguredFeature<>(feature, configuration));
-    }*/
-    /*?}*/
+    }
+    /^?} else {^/
+    /^public static ResourceKey<Feature> registerKey(String name) {
+        return ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, name));
+    }
+    ^//^?}^/
+    *//*?}*/
 }

@@ -18,8 +18,10 @@ not repeated here so the two docs can't drift out of sync with each other.
 If you open this project in **IntelliJ IDEA** (recommended — this is what Fabric's
 tooling is best tested against) or VS Code with the Java + Gradle extensions, importing
 the project via Gradle will create one `Minecraft Client`/`Minecraft Server` run
-configuration pair **per target** (e.g. `1.21.11-fabric runClient`), not just one. Make
-sure your IDE's project SDK is JDK 21.
+configuration pair **per target** (e.g. `1.21.11-fabric runClient`), not just one. Set your IDE's **Gradle JVM** to JDK 25
+(Gradle itself needs it), and the project SDK to match the active target's Java version:
+17 for 1.20.1, 21 for 1.21.x, 25 for 26.x. Gradle picks each target's compile toolchain on
+its own, so the project SDK only affects the editor.
 
 Your IDE's code-completion/navigation for `src/main/java` follows whichever version is
 currently **active** — set via `stonecutter active "<target>"` in
@@ -111,13 +113,15 @@ same pattern:
    no-compile-error bug: the code looks right, `./gradlew build` stays green, and the
    feature just never spawns.
 
-   There are two checked-in trees, one per mapping scheme (see AGENTS.md's Yarn-vs-Mojmap
-   section) — regenerate **both**, from **one Fabric target on each side**, as two
-   separate commands:
+   There are three checked-in trees: one per mapping scheme (see AGENTS.md's Yarn-vs-Mojmap
+   section), plus a separate Mojmap one for 26.3+, which restructured worldgen (configured
+   features were folded into `worldgen/feature`, and `random_offset` became `offset`) —
+   regenerate **all three**, from **one Fabric target per tree**, as separate commands:
 
    ```bash
    ./gradlew :1.20.1-fabric:runDatagen   # -> src/main/generated/yarn (any Yarn target works)
    ./gradlew :26.2-fabric:runDatagen     # -> src/main/generated/mojmap
+   ./gradlew :26.3-fabric:runDatagen     # -> src/main/generated/mojmap-26.3-plus (26.4 works too)
    ```
 
    **Don't** run `chiseledDatagen` (every target at once) or two same-side Fabric
@@ -174,7 +178,29 @@ rm -rf versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora/{reci
 mkdir -p versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora
 mv src/main/generated/mojmap/data/emeraldisleflora/recipe versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora/recipe
 mv src/main/generated/mojmap/data/emeraldisleflora/advancement versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora/advancement
+
+./gradlew :26.3-fabric:runDatagen
+rm -rf versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/recipe
+find versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/advancement -type f ! -name yew_shelf.json -delete
+mkdir -p versions/data/26.3-plus/src/main/resources/data/emeraldisleflora
+mv src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/recipe versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/recipe
+cp -r src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/advancement versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/
+rm -rf src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/advancement
 ```
+
+26.3+ is its own recipe-format group because 26.3 made brewing recipe-driven
+(`minecraft:brewing` recipes, emitted by `ModRecipeProvider`'s `offerBrewingRecipes()` via
+`FabricBrewingProvider` - there's no Java brewing registration on 26.3+ any more, see
+`util/ModBrewing.java`) and renamed the `recipe_unlocked` advancement trigger's `recipe`
+field to `recipes`. The yew shelf's recipe/advancement are hand-written, not datagen'd
+(`versions/data/26.2-plus` for the recipe; `versions/data/26.2` and `versions/data/26.3-plus`
+for the two advancement formats), which is why the 26.3-plus advancement step above keeps
+`yew_shelf.json`.
+
+If a re-run doesn't recreate the recipe/advancement directories (e.g. after you've already
+moved them out once), that's Fabric's datagen cache (`src/main/generated/<tree>/.cache`,
+gitignored) treating the unchanged output as already written. Delete that `.cache`
+directory and run datagen again.
 
 `src/main/generated/yarn`/`mojmap` should end up containing only
 `data/emeraldisleflora/worldgen` afterward - if `recipes`/`recipe`/etc. are still sitting
@@ -204,6 +230,20 @@ has the full per-branch reasoning. Revisit with a real `runDatagen` run for thes
 the Fabric API bug is ever fixed upstream.
 
 ## Adding/changing loot tables
+
+> **26.3+ has its own copy of every loot table**, in
+> `versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/loot_table/`. 26.3
+> reworked the loot-table schema (`conditions: [...]` -> a single `condition`, `functions`
+> -> `modifier`, `"condition"`/`"function"` keys -> `"type"`, `block_state_property` ->
+> `match_block`, shears/silk-touch `match_tool` checks -> the `minecraft:tool/can_shear` /
+> `minecraft:tool/can_silk_touch` predicates). Those copies were converted mechanically
+> with a converter checked against every vanilla 26.2 -> 26.3 table using the same
+> constructs (845 tables reproduced exactly). The slab and the plain wood blocks were
+> also checked against vanilla's own oak tables. **Add or change a loot table in both
+> places.** `build.gradle.kts`'s `processResources` drops any older-format file that
+> 26.3-plus overrides at the same path. The same mechanism covers the block models whose
+> elements used `"shade": false`, which 26.3 replaced with
+> `"shade_direction_override": "up"`.
 
 Every loot table (`src/main/loot-tables-1.20.1` for 1.20.1,
 `src/main/loot-tables-1.21.1-plus` for everything else) is genuinely hand-written JSON,
@@ -281,6 +321,16 @@ confirmed vanilla itself doesn't even ship a `bee_attractive` tag file at 1.21.1
 
 ## Adding/changing compostable items
 
+> **26.3+ works differently from everything below.** 26.3 removed
+> `ComposterBlock.COMPOSTABLES` and NeoForge's `compostables` data map, and made composting
+> an item property: `Item.Properties#compostable(...)`, keyed by a `ContextIntProvider`.
+> `ModBlocks.compostChance(block)` picks the key for each block, and both loaders' item
+> registration apply it. Vanilla has a preset for 65%; the 95% grown-flower chance isn't one,
+> so it ships as data in
+> `versions/data/26.3-plus/.../context_int_provider/compostable/grown_flower.json`. If you
+> add a compostable item, add it to `compostChance(...)` as well as to the older paths
+> below. The rest of this section applies to 1.20.1 through 26.2.
+
 Composting is registered in `ModBlocks.registerComposting()` by writing directly into
 vanilla's `ComposterBlock.ITEM_TO_LEVEL_INCREASE_CHANCE`/`COMPOSTABLES` static field
 (same field, renamed at 26.2 - see the version-rename table already in this file).
@@ -288,7 +338,7 @@ Fabric and (old, 1.20.1) Forge both still read straight from this field at compo
 time - confirmed by decompiling `ComposterBlock`'s real `useOnBlock`/`insertItem`/
 `addItem` methods in both loaders' shipped jars, neither patches it.
 
-NeoForge is different on **every** version this mod targets (1.21.1, 1.21.11, 26.2):
+NeoForge is different on every version from 1.21.1 to 26.2:
 NeoForge patches `ComposterBlock` to deprecate that field and read exclusively from its
 own `neoforge:compostables` data map instead - confirmed by decompiling NeoForge's own
 `ComposterBlock.java.patch` for all three versions (byte-for-byte identical patch

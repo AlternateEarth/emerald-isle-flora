@@ -43,7 +43,11 @@ public class ModWorldGenerator extends FabricDynamicRegistryProvider {
 
     @Override
     protected void configure(HolderLookup.Provider registries, Entries entries) {
+        /^? if <26.3 {^/
         entries.addAll(registries.lookupOrThrow(Registries.CONFIGURED_FEATURE));
+        /^?} else {^/
+        /^entries.addAll(registries.lookupOrThrow(Registries.FEATURE));
+        ^//^?}^/
         entries.addAll(registries.lookupOrThrow(Registries.PLACED_FEATURE));
     }*/
     /*?}*/

@@ -6,7 +6,7 @@ on:
     paths-ignore: ["**.md"]
 
 env:
-  JAVA_VERSION: 21
+  JAVA_VERSION: 25
 
 jobs:
   build:
@@ -46,7 +46,11 @@ jobs:
         uses: actions/setup-java@0f481fcb613427c0f801b606911222b5b6f3083a # v5.5.0
         with:
           distribution: "temurin"
-          java-version: ${{env.JAVA_VERSION}}
+          # Configuring every target resolves the older targets' toolchains too.
+          java-version: |
+            17
+            21
+            ${{env.JAVA_VERSION}}
 
       - name: Make Gradle Wrapper Executable
         run: chmod +x ./gradlew

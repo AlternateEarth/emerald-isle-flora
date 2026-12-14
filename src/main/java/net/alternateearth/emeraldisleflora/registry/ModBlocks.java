@@ -29,9 +29,17 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
+/^? if <26.3 {^/
 import net.minecraft.world.item.SignItem;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ComposterBlock;
+/^?} else {^/
+/^import net.minecraft.core.Direction;
+import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.minecraft.world.level.levelgen.feature.stateproviders.CopyPropertiesProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+^//^?}^/
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -50,8 +58,13 @@ import net.minecraftforge.registries.RegisterEvent;
 /*?}*/
 /*? if fabric {*/
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+/*?}*/
+/*? if fabric && <26.3 {*/
 import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
 /*?}*/
+/*? if fabric && >=26.3 {*/
+/*import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
+*//*?}*/
 
 /*? if <26.2 {*/
 import static net.minecraft.block.Blocks.*;
@@ -348,17 +361,18 @@ public final class ModBlocks {
     public static final Block YEW_FENCE = new ModFenceBlock(BlockBehaviour.Properties.ofFullCopy(YEW_PLANKS)
             .setId(blockId("yew_fence")), 5, 20);
 
+    // Its BlockSetType (OAK's, cosmetic sounds only) is shared with the door/trapdoor/plate/button below.
     public static final WoodType YEW_WOOD_TYPE = ModWoodTypes.register("yew");
 
     public static final Block YEW_FENCE_GATE = new ModFenceGateBlock(YEW_WOOD_TYPE, BlockBehaviour.Properties.ofFullCopy(YEW_PLANKS)
             .setId(blockId("yew_fence_gate")), 5, 20);
-    public static final Block YEW_DOOR = new ModDoorBlock(BlockSetType.OAK, BlockBehaviour.Properties.ofFullCopy(OAK_DOOR)
+    public static final Block YEW_DOOR = new ModDoorBlock(YEW_WOOD_TYPE.setType(), BlockBehaviour.Properties.ofFullCopy(OAK_DOOR)
             .setId(blockId("yew_door")), 5, 20);
-    public static final Block YEW_TRAPDOOR = new ModTrapdoorBlock(BlockSetType.OAK, BlockBehaviour.Properties.ofFullCopy(OAK_TRAPDOOR)
+    public static final Block YEW_TRAPDOOR = new ModTrapdoorBlock(YEW_WOOD_TYPE.setType(), BlockBehaviour.Properties.ofFullCopy(OAK_TRAPDOOR)
             .setId(blockId("yew_trapdoor")), 5, 20);
-    public static final Block YEW_PRESSURE_PLATE = new ModPressurePlateBlock(BlockSetType.OAK, BlockBehaviour.Properties.ofFullCopy(YEW_PLANKS)
+    public static final Block YEW_PRESSURE_PLATE = new ModPressurePlateBlock(YEW_WOOD_TYPE.setType(), BlockBehaviour.Properties.ofFullCopy(YEW_PLANKS)
             .setId(blockId("yew_pressure_plate")), 5, 20);
-    public static final Block YEW_BUTTON = new ModButtonBlock(BlockSetType.OAK, BlockBehaviour.Properties.ofFullCopy(YEW_PLANKS)
+    public static final Block YEW_BUTTON = new ModButtonBlock(YEW_WOOD_TYPE.setType(), BlockBehaviour.Properties.ofFullCopy(YEW_PLANKS)
             .setId(blockId("yew_button")), 5, 20);
     public static final Block YEW_SIGN = new ModSignBlock(YEW_WOOD_TYPE, BlockBehaviour.Properties.ofFullCopy(OAK_SIGN)
             .setId(blockId("yew_sign")), 5, 20);
@@ -378,8 +392,24 @@ public final class ModBlocks {
 
     private static ResourceKey<Item> itemId(String name) {
         return ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, name));
-    }*/
-    /*?}*/
+    }
+
+    // 26.2: useBlockPrefixedTranslationKey() was renamed useBlockDescriptionPrefix(), same behavior.
+    // 26.3: composting moved from ComposterBlock's static map (and NeoForge's compostables data
+    // map) onto an item property, so it's applied here for every loader.
+    private static Item.Properties blockItemProperties(String name, Block block) {
+        Item.Properties properties = new Item.Properties()
+                .setId(itemId(name))
+                .useBlockDescriptionPrefix();
+        /^? if >=26.3 {^/
+        /^ResourceKey<ContextIntProvider> compostChance = compostChance(block);
+        if (compostChance != null) {
+            properties.compostable(compostChance);
+        }
+        ^//^?}^/
+        return properties;
+    }
+    *//*?}*/
 
     /** Fabric-only: registers directly. Forge instead uses {@link #onRegister}, deferred to Forge's own RegisterEvent. */
     public static void register() {
@@ -414,11 +444,11 @@ public final class ModBlocks {
 
         register("stripped_yew_log", STRIPPED_YEW_LOG, true);
         FlammableBlockRegistry.getDefaultInstance().add(STRIPPED_YEW_LOG, 5, 5);
-        StrippableBlockRegistry.register(YEW_LOG, STRIPPED_YEW_LOG);
+        registerStripping(YEW_LOG, STRIPPED_YEW_LOG);
 
         register("stripped_yew_wood", STRIPPED_YEW_WOOD, true);
         FlammableBlockRegistry.getDefaultInstance().add(STRIPPED_YEW_WOOD, 5, 5);
-        StrippableBlockRegistry.register(YEW_WOOD, STRIPPED_YEW_WOOD);
+        registerStripping(YEW_WOOD, STRIPPED_YEW_WOOD);
 
         register("yew_planks", YEW_PLANKS, true);
         FlammableBlockRegistry.getDefaultInstance().add(YEW_PLANKS, 5, 20);
@@ -466,10 +496,18 @@ public final class ModBlocks {
                 /*?}*/
         ));
         /*?} else {*/
-        /*Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_sign"), new SignItem(
+        /*// 26.3: SignItem is gone - vanilla signs are a plain StandingAndWallBlockItem, with
+        // the edit-on-place behavior moved onto the signText() item property.
+        /^? if <26.3 {^/
+        Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_sign"), new SignItem(
                 YEW_SIGN, YEW_WALL_SIGN, new Item.Properties().setId(itemId("yew_sign")).useBlockDescriptionPrefix()
-        ));*/
-        /*?}*/
+        ));
+        /^?} else {^/
+        /^Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_sign"), new StandingAndWallBlockItem(
+                YEW_SIGN, YEW_WALL_SIGN, Direction.DOWN, new Item.Properties().setId(itemId("yew_sign")).useBlockDescriptionPrefix().signText()
+        ));
+        ^//^?}^/
+        *//*?}*/
 
         // Hanging Signs share one HangingSignItem between the standing and wall variants.
         register("yew_hanging_sign", YEW_HANGING_SIGN, false);
@@ -488,8 +526,11 @@ public final class ModBlocks {
         /*?} else {*/
         /*Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_hanging_sign"), new HangingSignItem(
                 YEW_HANGING_SIGN, YEW_WALL_HANGING_SIGN, new Item.Properties().setId(itemId("yew_hanging_sign")).useBlockDescriptionPrefix()
-        ));*/
-        /*?}*/
+                /^? if >=26.3 {^/
+                /^.signText()
+                ^//^?}^/
+        ));
+        *//*?}*/
 
         // Real-world 26.2 feature (see ModShelfBlock's doc-comment) - doesn't exist on earlier versions.
         /*? if >=26.2 {*/
@@ -525,15 +566,51 @@ public final class ModBlocks {
 
         if(includeItem) {
             // 26.2: useBlockPrefixedTranslationKey() was renamed useBlockDescriptionPrefix(), same behavior.
-            Registry.register(BuiltInRegistries.ITEM, identifier, new BlockItem(block, new Item.Properties()
+            Item.Properties properties = new Item.Properties()
                     .setId(itemId(name))
-                    .useBlockDescriptionPrefix()
-            ));
+                    .useBlockDescriptionPrefix();
+            /^? if >=26.3 {^/
+            /^// 26.3: composting moved from ComposterBlock's static map onto an item property.
+            ResourceKey<ContextIntProvider> compostChance = compostChance(block);
+            if (compostChance != null) {
+                properties.compostable(compostChance);
+            }
+            ^//^?}^/
+            Registry.register(BuiltInRegistries.ITEM, identifier, new BlockItem(block, properties));
         }
-        */
-        /*?}*/
+        
+        *//*?}*/
+    }
+
+    // 26.3: stripping is data-driven (block_transformer registry); Fabric API appends to the
+    // vanilla axe transformer. CopyPropertiesProvider keeps the log's axis, matching vanilla's
+    // own entries (the Block-to-Block overload would reset it to the default state).
+    private static void registerStripping(Block log, Block stripped) {
+        /*? if <26.3 {*/
+        StrippableBlockRegistry.register(log, stripped);
+        /*?} else {*/
+        /*BlockTransformerHelper.registerStripping(log, new CopyPropertiesProvider(stripped));
+        *//*?}*/
     }
     /*?}*/
+
+    /*? if >=26.3 {*/
+    /*/^* Grown flowers compost at 95%, which isn't one of vanilla's presets - its chance
+     *  provider ships as data (versions/data/26.3-plus, context_int_provider/compostable). ^/
+    public static final ResourceKey<ContextIntProvider> COMPOSTABLE_GROWN_FLOWER = ResourceKey.create(
+            Registries.CONTEXT_INT_PROVIDER, Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "compostable/grown_flower"));
+
+    /^* 26.3+: per-item compost chance (was ComposterBlock.COMPOSTABLES: 0.65 flower, 0.95 grown). ^/
+    public static ResourceKey<ContextIntProvider> compostChance(Block block) {
+        if (block == BELLS_OF_IRELAND || block == BOG_ROSEMARY || block == BULBOUS_BUTTERCUP || block == BLUEBELL) {
+            return ContextIntProviders.COMPOSTABLE_MEDIUM;
+        }
+        if (block == GROWN_BELLS_OF_IRELAND || block == GROWN_BOG_ROSEMARY || block == GROWN_BULBOUS_BUTTERCUP || block == GROWN_BLUEBELL) {
+            return COMPOSTABLE_GROWN_FLOWER;
+        }
+        return null;
+    }
+    *//*?}*/
 
     /*? if forge {*/
     /*
@@ -827,14 +904,14 @@ public final class ModBlocks {
         });
 
         event.register(Registries.ITEM, helper -> {
-            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "bells_of_ireland"), new BlockItem(BELLS_OF_IRELAND, new Item.Properties().setId(itemId("bells_of_ireland")).useBlockDescriptionPrefix()));
-            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "grown_bells_of_ireland"), new BlockItem(GROWN_BELLS_OF_IRELAND, new Item.Properties().setId(itemId("grown_bells_of_ireland")).useBlockDescriptionPrefix()));
-            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "bog_rosemary"), new BlockItem(BOG_ROSEMARY, new Item.Properties().setId(itemId("bog_rosemary")).useBlockDescriptionPrefix()));
-            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "grown_bog_rosemary"), new BlockItem(GROWN_BOG_ROSEMARY, new Item.Properties().setId(itemId("grown_bog_rosemary")).useBlockDescriptionPrefix()));
-            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "bulbous_buttercup"), new BlockItem(BULBOUS_BUTTERCUP, new Item.Properties().setId(itemId("bulbous_buttercup")).useBlockDescriptionPrefix()));
-            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "grown_bulbous_buttercup"), new BlockItem(GROWN_BULBOUS_BUTTERCUP, new Item.Properties().setId(itemId("grown_bulbous_buttercup")).useBlockDescriptionPrefix()));
-            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "bluebell"), new BlockItem(BLUEBELL, new Item.Properties().setId(itemId("bluebell")).useBlockDescriptionPrefix()));
-            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "grown_bluebell"), new BlockItem(GROWN_BLUEBELL, new Item.Properties().setId(itemId("grown_bluebell")).useBlockDescriptionPrefix()));
+            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "bells_of_ireland"), new BlockItem(BELLS_OF_IRELAND, blockItemProperties("bells_of_ireland", BELLS_OF_IRELAND)));
+            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "grown_bells_of_ireland"), new BlockItem(GROWN_BELLS_OF_IRELAND, blockItemProperties("grown_bells_of_ireland", GROWN_BELLS_OF_IRELAND)));
+            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "bog_rosemary"), new BlockItem(BOG_ROSEMARY, blockItemProperties("bog_rosemary", BOG_ROSEMARY)));
+            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "grown_bog_rosemary"), new BlockItem(GROWN_BOG_ROSEMARY, blockItemProperties("grown_bog_rosemary", GROWN_BOG_ROSEMARY)));
+            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "bulbous_buttercup"), new BlockItem(BULBOUS_BUTTERCUP, blockItemProperties("bulbous_buttercup", BULBOUS_BUTTERCUP)));
+            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "grown_bulbous_buttercup"), new BlockItem(GROWN_BULBOUS_BUTTERCUP, blockItemProperties("grown_bulbous_buttercup", GROWN_BULBOUS_BUTTERCUP)));
+            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "bluebell"), new BlockItem(BLUEBELL, blockItemProperties("bluebell", BLUEBELL)));
+            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "grown_bluebell"), new BlockItem(GROWN_BLUEBELL, blockItemProperties("grown_bluebell", GROWN_BLUEBELL)));
             helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_log"), new BlockItem(YEW_LOG, new Item.Properties().setId(itemId("yew_log")).useBlockDescriptionPrefix()));
             helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_wood"), new BlockItem(YEW_WOOD, new Item.Properties().setId(itemId("yew_wood")).useBlockDescriptionPrefix()));
             helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "stripped_yew_log"), new BlockItem(STRIPPED_YEW_LOG, new Item.Properties().setId(itemId("stripped_yew_log")).useBlockDescriptionPrefix()));
@@ -850,8 +927,14 @@ public final class ModBlocks {
             helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_trapdoor"), new BlockItem(YEW_TRAPDOOR, new Item.Properties().setId(itemId("yew_trapdoor")).useBlockDescriptionPrefix()));
             helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_pressure_plate"), new BlockItem(YEW_PRESSURE_PLATE, new Item.Properties().setId(itemId("yew_pressure_plate")).useBlockDescriptionPrefix()));
             helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_button"), new BlockItem(YEW_BUTTON, new Item.Properties().setId(itemId("yew_button")).useBlockDescriptionPrefix()));
+            // 26.3: SignItem is gone - see the Fabric register() above.
+            /^? if <26.3 {^/
             helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_sign"), new SignItem(YEW_SIGN, YEW_WALL_SIGN, new Item.Properties().setId(itemId("yew_sign")).useBlockDescriptionPrefix()));
             helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_hanging_sign"), new HangingSignItem(YEW_HANGING_SIGN, YEW_WALL_HANGING_SIGN, new Item.Properties().setId(itemId("yew_hanging_sign")).useBlockDescriptionPrefix()));
+            /^?} else {^/
+            /^helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_sign"), new StandingAndWallBlockItem(YEW_SIGN, YEW_WALL_SIGN, Direction.DOWN, new Item.Properties().setId(itemId("yew_sign")).useBlockDescriptionPrefix().signText()));
+            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_hanging_sign"), new HangingSignItem(YEW_HANGING_SIGN, YEW_WALL_HANGING_SIGN, new Item.Properties().setId(itemId("yew_hanging_sign")).useBlockDescriptionPrefix().signText()));
+            ^//^?}^/
             helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_shelf"), new BlockItem(YEW_SHELF, new Item.Properties().setId(itemId("yew_shelf")).useBlockDescriptionPrefix()));
 
             // Must run in here, not after both event.register(...) calls at the outer
@@ -864,7 +947,7 @@ public final class ModBlocks {
     */
     /*?}*/
 
-    // Fabric/Forge 1.20.1 read composting values from this vanilla field; NeoForge ignores it and
+    // Fabric/Forge 1.20.1 read composting values from this vanilla field; NeoForge (<26.3) ignores it and
     // uses its own compostables data map instead, so the .put() calls below are harmless no-ops there.
     private static void registerComposting() {
         /*? if <26.2 {*/
@@ -877,8 +960,10 @@ public final class ModBlocks {
         ComposterBlock.ITEM_TO_LEVEL_INCREASE_CHANCE.put(BLUEBELL.asItem(), 0.65f);
         ComposterBlock.ITEM_TO_LEVEL_INCREASE_CHANCE.put(GROWN_BLUEBELL.asItem(), 0.95f);
         /*?} else {*/
-        /*
-        // 26.2: same Object2FloatMap<ItemLike>, field renamed ITEM_TO_LEVEL_INCREASE_CHANCE -> COMPOSTABLES.
+        
+        /*// 26.2: same Object2FloatMap<ItemLike>, field renamed ITEM_TO_LEVEL_INCREASE_CHANCE -> COMPOSTABLES.
+        // 26.3+: no-op - composting is an item property instead, see compostChance().
+        /^? if <26.3 {^/
         ComposterBlock.COMPOSTABLES.put(BELLS_OF_IRELAND.asItem(), 0.65f);
         ComposterBlock.COMPOSTABLES.put(GROWN_BELLS_OF_IRELAND.asItem(), 0.95f);
         ComposterBlock.COMPOSTABLES.put(BOG_ROSEMARY.asItem(), 0.65f);
@@ -886,8 +971,9 @@ public final class ModBlocks {
         ComposterBlock.COMPOSTABLES.put(BULBOUS_BUTTERCUP.asItem(), 0.65f);
         ComposterBlock.COMPOSTABLES.put(GROWN_BULBOUS_BUTTERCUP.asItem(), 0.95f);
         ComposterBlock.COMPOSTABLES.put(BLUEBELL.asItem(), 0.65f);
-        ComposterBlock.COMPOSTABLES.put(GROWN_BLUEBELL.asItem(), 0.95f);*/
-        /*?}*/
+        ComposterBlock.COMPOSTABLES.put(GROWN_BLUEBELL.asItem(), 0.95f);
+        /^?}^/
+        *//*?}*/
     }
 
     // ForgeLike's FlowerPotBlock.addPlant() auto-registration keys on the content block's registry id
@@ -906,10 +992,13 @@ public final class ModBlocks {
             emptyPot.addPlant(Identifier.of(EmeraldIsleFlora.MOD_ID, "bluebell"), () -> POTTED_BLUEBELL);
             emptyPot.addPlant(Identifier.of(EmeraldIsleFlora.MOD_ID, "grown_bluebell"), () -> POTTED_GROWN_BLUEBELL);
         }
-    }*/
-    /*?}*/
+    }
+    *//*?}*/
+    // NeoForge 26.3+: addPlant() is gone - the empty-pot table is now filled automatically from
+    // every registered FlowerPotBlock when the block registry bakes, so there's nothing to do.
     /*? if neoforge && >=26.2 {*/
     /*private static void registerFlowerPotPlants() {
+        /^? if <26.3 {^/
         if (FLOWER_POT instanceof FlowerPotBlock emptyPot) {
             emptyPot.addPlant(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "bells_of_ireland"), () -> POTTED_BELLS_OF_IRELAND);
             emptyPot.addPlant(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "grown_bells_of_ireland"), () -> POTTED_GROWN_BELLS_OF_IRELAND);
@@ -920,6 +1009,7 @@ public final class ModBlocks {
             emptyPot.addPlant(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "bluebell"), () -> POTTED_BLUEBELL);
             emptyPot.addPlant(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "grown_bluebell"), () -> POTTED_GROWN_BLUEBELL);
         }
-    }*/
-    /*?}*/
+        /^?}^/
+    }
+    *//*?}*/
 }

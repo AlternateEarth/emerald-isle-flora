@@ -23,13 +23,20 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+/^? if <26.3 {^/
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
+/^?} else {^/
+/^import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.placement.OffsetPlacement;
+^//^?}^/
+import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
+import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
 */
 /*?}*/
@@ -182,7 +189,11 @@ public class ModPlacedFeatures {
     // 26.2: tries=64/xzSpread=6/ySpread=4 (previously on RandomPatchFeatureConfig) is now
     // two extra placement modifiers: CountPlacement.of(64) and RandomOffsetPlacement.ofTriangle(6, 4).
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
+        /^? if <26.3 {^/
         var configuredFeatureRegistryEntryLookup = context.lookup(Registries.CONFIGURED_FEATURE);
+        /^?} else {^/
+        /^var configuredFeatureRegistryEntryLookup = context.lookup(Registries.FEATURE);
+        ^//^?}^/
 
         register(
             context,
@@ -194,7 +205,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                RandomOffsetPlacement.ofTriangle(6, 4)
+                patchOffset(),
+                onlyInAir()
             )
         );
 
@@ -208,7 +220,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                RandomOffsetPlacement.ofTriangle(6, 4)
+                patchOffset(),
+                onlyInAir()
             )
         );
 
@@ -222,7 +235,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                RandomOffsetPlacement.ofTriangle(6, 4)
+                patchOffset(),
+                onlyInAir()
             )
         );
 
@@ -236,7 +250,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                RandomOffsetPlacement.ofTriangle(6, 4)
+                patchOffset(),
+                onlyInAir()
             )
         );
 
@@ -250,7 +265,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                RandomOffsetPlacement.ofTriangle(6, 4)
+                patchOffset(),
+                onlyInAir()
             )
         );
 
@@ -264,7 +280,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                RandomOffsetPlacement.ofTriangle(6, 4)
+                patchOffset(),
+                onlyInAir()
             )
         );
 
@@ -278,7 +295,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                RandomOffsetPlacement.ofTriangle(6, 4)
+                patchOffset(),
+                onlyInAir()
             )
         );
 
@@ -292,7 +310,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                RandomOffsetPlacement.ofTriangle(6, 4)
+                patchOffset(),
+                onlyInAir()
             )
         );
 
@@ -306,7 +325,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                RandomOffsetPlacement.ofTriangle(6, 4)
+                patchOffset(),
+                onlyInAir()
             )
         );
     }
@@ -328,8 +348,31 @@ public class ModPlacedFeatures {
         return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, name));
     }
 
+    /^? if <26.3 {^/
     private static void register(BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key, Holder<ConfiguredFeature<?, ?>> configuration, List<PlacementModifier> modifiers) {
         context.register(key, new PlacedFeature(configuration, List.copyOf(modifiers)));
-    }*/
-    /*?}*/
+    }
+
+    private static PlacementModifier patchOffset() {
+        return RandomOffsetPlacement.ofTriangle(6, 4);
+    }
+    /^?} else {^/
+    /^// 26.3: ConfiguredFeature -> Feature (see ModConfiguredFeatures), RandomOffsetPlacement -> OffsetPlacement.
+    private static void register(BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key, Holder<Feature> configuration, List<PlacementModifier> modifiers) {
+        context.register(key, new PlacedFeature(configuration, List.copyOf(modifiers)));
+    }
+
+    private static PlacementModifier patchOffset() {
+        return OffsetPlacement.ofTriangle(6, 4);
+    }
+    ^//^?}^/
+
+    // Last modifier of every patch: the offset above moves each try up to 4 blocks up or down, and
+    // simple_block only checks canSurvive, not what it replaces, so without this a flower can replace
+    // the surface grass block (leaving a 1-deep pit), buried dirt or water. Matches vanilla's 26.2+
+    // flower patches, and the air-only check the pre-26.2 random_patch feature had built in.
+    private static PlacementModifier onlyInAir() {
+        return BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE);
+    }
+    *//*?}*/
 }
