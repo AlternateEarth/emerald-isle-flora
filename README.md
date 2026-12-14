@@ -32,9 +32,9 @@ Four decorative flowers, each with the same shape of mechanic:
 
 ### Yew
 
-A full yew wood set: logs, wood, stripped logs and wood, planks, stairs, slabs, fences, fence gates, doors, trapdoors, pressure plates, buttons, signs, hanging signs, boats and chest boats. On 26.2 and later there's also a yew shelf.
+A full yew wood set: logs, wood, stripped logs and wood, planks, stairs, slabs, fences, fence gates, doors, trapdoors, pressure plates, buttons, signs, hanging signs, boats and chest boats. On 1.21.11 and later there's also a yew shelf.
 
-Yew leaves drop yew saplings and **yew berries**. The berries are poisonous to eat, and brewing them into an Awkward Potion makes a Potion of Poison.
+Yew saplings can be placed in flower pots. Yew leaves drop yew saplings and **yew berries**. The berries are poisonous to eat, and brewing them into an Awkward Potion makes a Potion of Poison.
 
 Yew trees don't generate in the world yet, and yew saplings don't grow into trees yet, so for now the yew set is only available in Creative.
 

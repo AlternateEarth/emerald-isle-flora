@@ -196,7 +196,7 @@ public final class ModBlocks {
             /*?}*/
             , 5, 20
     );
-    public static final Block YEW_LEAVES = new ModLeavesBlock(0.1f, AbstractBlock.Settings.copy(OAK_LEAVES)
+    public static final Block YEW_LEAVES = new ModLeavesBlock(0.01f, AbstractBlock.Settings.copy(OAK_LEAVES)
             /*? if >=1.21.11 {*/
             /*.registryKey(blockId("yew_leaves"))*/
             /*?}*/
@@ -205,6 +205,11 @@ public final class ModBlocks {
     public static final Block YEW_SAPLING = new ModSaplingBlock(AbstractBlock.Settings.copy(OAK_SAPLING)
             /*? if >=1.21.11 {*/
             /*.registryKey(blockId("yew_sapling"))*/
+            /*?}*/
+    );
+    public static final Block POTTED_YEW_SAPLING = new FlowerPotBlock(YEW_SAPLING, AbstractBlock.Settings.copy(POTTED_OAK_SAPLING)
+            /*? if >=1.21.11 {*/
+            /*.registryKey(blockId("potted_yew_sapling"))*/
             /*?}*/
     );
     public static final Block YEW_STAIRS = new ModStairsBlock(YEW_PLANKS.getDefaultState(), AbstractBlock.Settings.copy(YEW_PLANKS)
@@ -284,6 +289,13 @@ public final class ModBlocks {
             , 5, 20
     );
 
+    /*? if >=1.21.11 {*/
+    /*public static final Block YEW_SHELF = new ModShelfBlock(AbstractBlock.Settings.copy(OAK_SHELF)
+            .registryKey(blockId("yew_shelf"))
+            , 5, 20
+    );*/
+    /*?}*/
+
     // 1.21.11+ requires AbstractBlock.Settings/Item.Settings to carry a registryKey()
     // before construction (NPE otherwise) - these helpers supply it.
     /*? if >=1.21.11 {*/
@@ -350,10 +362,12 @@ public final class ModBlocks {
             .setId(blockId("yew_wood")), 5, 5, () -> STRIPPED_YEW_WOOD);
     public static final Block YEW_PLANKS = new ModFlammableBlock(BlockBehaviour.Properties.ofFullCopy(OAK_PLANKS)
             .setId(blockId("yew_planks")), 5, 20);
-    public static final Block YEW_LEAVES = new ModLeavesBlock(0.1f, BlockBehaviour.Properties.ofFullCopy(OAK_LEAVES)
+    public static final Block YEW_LEAVES = new ModLeavesBlock(0.01f, BlockBehaviour.Properties.ofFullCopy(OAK_LEAVES)
             .setId(blockId("yew_leaves")), 30, 60);
     public static final Block YEW_SAPLING = new ModSaplingBlock(BlockBehaviour.Properties.ofFullCopy(OAK_SAPLING)
             .setId(blockId("yew_sapling")));
+    public static final Block POTTED_YEW_SAPLING = new FlowerPotBlock(YEW_SAPLING, BlockBehaviour.Properties.ofFullCopy(POTTED_OAK_SAPLING)
+            .setId(blockId("potted_yew_sapling")));
     public static final Block YEW_STAIRS = new ModStairsBlock(YEW_PLANKS.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(YEW_PLANKS)
             .setId(blockId("yew_stairs")), 5, 20);
     public static final Block YEW_SLAB = new ModSlabBlock(BlockBehaviour.Properties.ofFullCopy(YEW_PLANKS)
@@ -457,6 +471,7 @@ public final class ModBlocks {
         FlammableBlockRegistry.getDefaultInstance().add(YEW_LEAVES, 30, 60);
 
         register("yew_sapling", YEW_SAPLING, true);
+        register("potted_yew_sapling", POTTED_YEW_SAPLING, false);
 
         register("yew_stairs", YEW_STAIRS, true);
         FlammableBlockRegistry.getDefaultInstance().add(YEW_STAIRS, 5, 20);
@@ -532,8 +547,7 @@ public final class ModBlocks {
         ));
         *//*?}*/
 
-        // Real-world 26.2 feature (see ModShelfBlock's doc-comment) - doesn't exist on earlier versions.
-        /*? if >=26.2 {*/
+        /*? if >=1.21.11 {*/
         /*register("yew_shelf", YEW_SHELF, true);
         FlammableBlockRegistry.getDefaultInstance().add(YEW_SHELF, 5, 20);*/
         /*?}*/
@@ -643,6 +657,7 @@ public final class ModBlocks {
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_planks"), YEW_PLANKS);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_leaves"), YEW_LEAVES);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_sapling"), YEW_SAPLING);
+            helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "potted_yew_sapling"), POTTED_YEW_SAPLING);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_stairs"), YEW_STAIRS);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_slab"), YEW_SLAB);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_fence"), YEW_FENCE);
@@ -726,6 +741,7 @@ public final class ModBlocks {
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_planks"), YEW_PLANKS);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_leaves"), YEW_LEAVES);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_sapling"), YEW_SAPLING);
+            helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "potted_yew_sapling"), POTTED_YEW_SAPLING);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_stairs"), YEW_STAIRS);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_slab"), YEW_SLAB);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_fence"), YEW_FENCE);
@@ -807,6 +823,7 @@ public final class ModBlocks {
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_planks"), YEW_PLANKS);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_leaves"), YEW_LEAVES);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_sapling"), YEW_SAPLING);
+            helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "potted_yew_sapling"), POTTED_YEW_SAPLING);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_stairs"), YEW_STAIRS);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_slab"), YEW_SLAB);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_fence"), YEW_FENCE);
@@ -819,6 +836,7 @@ public final class ModBlocks {
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_wall_sign"), YEW_WALL_SIGN);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_hanging_sign"), YEW_HANGING_SIGN);
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_wall_hanging_sign"), YEW_WALL_HANGING_SIGN);
+            helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_shelf"), YEW_SHELF);
         });
 
         event.register(RegistryKeys.ITEM, helper -> {
@@ -847,6 +865,7 @@ public final class ModBlocks {
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_button"), new BlockItem(YEW_BUTTON, new Item.Settings().registryKey(itemId("yew_button")).useBlockPrefixedTranslationKey()));
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_sign"), new SignItem(YEW_SIGN, YEW_WALL_SIGN, new Item.Settings().registryKey(itemId("yew_sign")).useBlockPrefixedTranslationKey()));
             helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_hanging_sign"), new HangingSignItem(YEW_HANGING_SIGN, YEW_WALL_HANGING_SIGN, new Item.Settings().registryKey(itemId("yew_hanging_sign")).useBlockPrefixedTranslationKey()));
+            helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_shelf"), new BlockItem(YEW_SHELF, new Item.Settings().registryKey(itemId("yew_shelf")).useBlockPrefixedTranslationKey()));
 
             // Must run in here, not after both event.register(...) calls at the outer
             // method level - see the comment on registerComposting() itself.
@@ -888,6 +907,7 @@ public final class ModBlocks {
             helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_planks"), YEW_PLANKS);
             helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_leaves"), YEW_LEAVES);
             helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_sapling"), YEW_SAPLING);
+            helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "potted_yew_sapling"), POTTED_YEW_SAPLING);
             helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_stairs"), YEW_STAIRS);
             helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_slab"), YEW_SLAB);
             helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_fence"), YEW_FENCE);
@@ -991,6 +1011,7 @@ public final class ModBlocks {
             emptyPot.addPlant(Identifier.of(EmeraldIsleFlora.MOD_ID, "grown_bulbous_buttercup"), () -> POTTED_GROWN_BULBOUS_BUTTERCUP);
             emptyPot.addPlant(Identifier.of(EmeraldIsleFlora.MOD_ID, "bluebell"), () -> POTTED_BLUEBELL);
             emptyPot.addPlant(Identifier.of(EmeraldIsleFlora.MOD_ID, "grown_bluebell"), () -> POTTED_GROWN_BLUEBELL);
+            emptyPot.addPlant(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_sapling"), () -> POTTED_YEW_SAPLING);
         }
     }
     *//*?}*/
@@ -1008,6 +1029,7 @@ public final class ModBlocks {
             emptyPot.addPlant(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "grown_bulbous_buttercup"), () -> POTTED_GROWN_BULBOUS_BUTTERCUP);
             emptyPot.addPlant(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "bluebell"), () -> POTTED_BLUEBELL);
             emptyPot.addPlant(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "grown_bluebell"), () -> POTTED_GROWN_BLUEBELL);
+            emptyPot.addPlant(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_sapling"), () -> POTTED_YEW_SAPLING);
         }
         /^?}^/
     }
