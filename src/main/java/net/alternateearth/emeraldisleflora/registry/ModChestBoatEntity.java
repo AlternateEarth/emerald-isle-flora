@@ -47,8 +47,8 @@ public class ModChestBoatEntity extends ChestBoatEntity {
     protected void initDataTracker(DataTracker.Builder builder) {
         super.initDataTracker(builder);
         builder.add(VARIANT, ModBoatEntity.Variant.YEW.ordinal());
-    }
-    *//*?}*/
+    }*/
+    /*?}*/
 
     @Override
     protected void writeCustomDataToNbt(NbtCompound nbt) {

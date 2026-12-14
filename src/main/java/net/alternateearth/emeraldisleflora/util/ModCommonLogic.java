@@ -25,8 +25,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
-
-*//*?}*/
+*/
+/*?}*/
 
 public final class ModCommonLogic {
 
@@ -104,8 +104,8 @@ public final class ModCommonLogic {
         return false;
     }
     /*?} else {*/
-    
-    /*private static void itemSoundAndParticles(ServerLevel world, BlockPos pos){
+    /*
+    private static void itemSoundAndParticles(ServerLevel world, BlockPos pos){
         world.playSound(null, pos, SoundEvents.BONE_MEAL_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
         world.sendParticles(
                 ParticleTypes.HAPPY_VILLAGER,
@@ -140,6 +140,6 @@ public final class ModCommonLogic {
 
         return false;
     }
-    
-    *//*?}*/
+    */
+    /*?}*/
 }

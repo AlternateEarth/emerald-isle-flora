@@ -22,8 +22,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.GenerationStep;
-
-*//*?}*/
+*/
+/*?}*/
 
 public final class ModWorldGen {
 
@@ -46,8 +46,8 @@ public final class ModWorldGen {
         addFeature(BiomeKeys.FOREST, "patch_bluebell_forest");
         addFeature(BiomeKeys.FLOWER_FOREST, "patch_bluebell_flower_forest");
         /*?} else {*/
-        
-        /*addFeature(Biomes.PLAINS, "patch_bells_of_ireland_plains");
+        /*
+        addFeature(Biomes.PLAINS, "patch_bells_of_ireland_plains");
         addFeature(Biomes.MEADOW, "patch_bells_of_ireland_meadow");
         addFeature(Biomes.SWAMP, "patch_bog_rosemary_swamp");
         addFeature(Biomes.MANGROVE_SWAMP, "patch_bog_rosemary_mangrove_swamp");
@@ -56,8 +56,8 @@ public final class ModWorldGen {
         addFeature(Biomes.MEADOW, "patch_bulbous_buttercup_meadow");
         addFeature(Biomes.FOREST, "patch_bluebell_forest");
         addFeature(Biomes.FLOWER_FOREST, "patch_bluebell_flower_forest");
-        
-        *//*?}*/
+        */
+        /*?}*/
 
         EmeraldIsleFlora.LOGGER.info("Finished registering World Generation for " + EmeraldIsleFlora.MOD_ID);
         /*?}*/
@@ -77,8 +77,8 @@ public final class ModWorldGen {
     /*?}*/
 
     /*? if fabric && >=26.2 {*/
-    
-    /*private static void addFeature(ResourceKey<Biome> biome, String featureId) {
+    /*
+    private static void addFeature(ResourceKey<Biome> biome, String featureId) {
         BiomeModifications.addFeature(
             BiomeSelectors.includeByKey(biome),
             GenerationStep.Decoration.VEGETAL_DECORATION,
@@ -87,6 +87,6 @@ public final class ModWorldGen {
                 Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, featureId))
         );
     }
-    
-    *//*?}*/
+    */
+    /*?}*/
 }

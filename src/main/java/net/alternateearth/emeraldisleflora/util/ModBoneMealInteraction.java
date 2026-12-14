@@ -17,26 +17,26 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
-
-*//*?}*/
+*/
+/*?}*/
 /*? if forge {*/
 /*import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-
-*//*?}*/
+*/
+/*?}*/
 /*? if neoforge && <26.2 {*/
 /*import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.world.World;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-
-*//*?}*/
+*/
+/*?}*/
 /*? if neoforge && >=26.2 {*/
 /*import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-
-*//*?}*/
+*/
+/*?}*/
 
 public final class ModBoneMealInteraction {
     public static void register() {
@@ -50,8 +50,8 @@ public final class ModBoneMealInteraction {
                 /*? if <26.2 {*/
                 return ActionResult.PASS;
                 /*?} else {*/
-                /*return InteractionResult.PASS;
-                *//*?}*/
+                /*return InteractionResult.PASS;*/
+                /*?}*/
             }
 
             // Don't do anything if the player isn't holding bone meal.
@@ -64,8 +64,8 @@ public final class ModBoneMealInteraction {
             /*ItemStack heldStack = player.getItemInHand(hand);
             if (heldStack.getItem() != Items.BONE_MEAL) {
                 return InteractionResult.PASS;
-            }
-            *//*?}*/
+            }*/
+            /*?}*/
 
             BlockPos pos = hitResult.getBlockPos();
 
@@ -73,8 +73,8 @@ public final class ModBoneMealInteraction {
                 /*? if <26.2 {*/
                 return ActionResult.PASS;
                 /*?} else {*/
-                /*return InteractionResult.PASS;
-                *//*?}*/
+                /*return InteractionResult.PASS;*/
+                /*?}*/
             }
 
             // If we're on the server, perform the action: either replace the block or drop an item.
@@ -93,8 +93,8 @@ public final class ModBoneMealInteraction {
                 }
             }
 
-            return InteractionResult.SUCCESS;
-            *//*?}*/
+            return InteractionResult.SUCCESS;*/
+            /*?}*/
         });
         /*?}*/
 
@@ -102,8 +102,8 @@ public final class ModBoneMealInteraction {
     }
 
     /*? if forge {*/
-    
-    /*// Forge/NeoForge equivalent of the Fabric UseBlockCallback registered above,
+    /*
+    // Forge/NeoForge equivalent of the Fabric UseBlockCallback registered above,
     // subscribed on the global event bus (not the mod bus - this is a gameplay event,
     // not a startup/lifecycle event).
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
@@ -134,12 +134,12 @@ public final class ModBoneMealInteraction {
         event.setCancellationResult(ActionResult.SUCCESS);
         event.setCanceled(true);
     }
-    
-    *//*?}*/
+    */
+    /*?}*/
 
     /*? if neoforge && <26.2 {*/
-    
-    /*// Forge/NeoForge equivalent of the Fabric UseBlockCallback registered above,
+    /*
+    // Forge/NeoForge equivalent of the Fabric UseBlockCallback registered above,
     // subscribed on the global event bus (not the mod bus - this is a gameplay event,
     // not a startup/lifecycle event).
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
@@ -170,11 +170,11 @@ public final class ModBoneMealInteraction {
         event.setCancellationResult(ActionResult.SUCCESS);
         event.setCanceled(true);
     }
-    
-    *//*?}*/
+    */
+    /*?}*/
     /*? if neoforge && >=26.2 {*/
-    
-    /*public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+    /*
+    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         Player player = event.getEntity();
 
         if (player.isSpectator()) {
@@ -202,6 +202,6 @@ public final class ModBoneMealInteraction {
         event.setCancellationResult(InteractionResult.SUCCESS);
         event.setCanceled(true);
     }
-    
-    *//*?}*/
+    */
+    /*?}*/
 }

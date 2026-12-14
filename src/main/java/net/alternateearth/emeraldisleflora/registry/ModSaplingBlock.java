@@ -14,8 +14,8 @@ import net.minecraft.block.sapling.SaplingGenerator;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.world.gen.feature.ConfiguredFeature;
 /*?} else {*/
-/*import net.minecraft.block.SaplingGenerator;
-*//*?}*/
+/*import net.minecraft.block.SaplingGenerator;*/
+/*?}*/
 /*?} else {*/
 /*import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -28,8 +28,8 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.BlockState;
-*//*?}*/
+import net.minecraft.world.level.block.state.BlockState;*/
+/*?}*/
 
 /**
  * A sapling that's deliberately inert - it plants but never grows via bonemeal or naturally; real
@@ -65,8 +65,8 @@ public class ModSaplingBlock extends SaplingBlock {
     }
 }
 /*?} else {*/
-
-/*public class ModSaplingBlock extends SaplingBlock {
+/*
+public class ModSaplingBlock extends SaplingBlock {
 
     public ModSaplingBlock(AbstractBlock.Settings settings) {
         super(SaplingGenerator.OAK, settings);
@@ -87,11 +87,11 @@ public class ModSaplingBlock extends SaplingBlock {
         return false;
     }
 }
-
-*//*?}*/
+*/
+/*?}*/
 /*?} else {*/
-
-/*public class ModSaplingBlock extends SaplingBlock {
+/*
+public class ModSaplingBlock extends SaplingBlock {
 
     public ModSaplingBlock(BlockBehaviour.Properties settings) {
         super(TreeGrower.OAK, settings);
@@ -125,5 +125,5 @@ public class ModSaplingBlock extends SaplingBlock {
     }
     ^//^?}^/
 }
-
-*//*?}*/
+*/
+/*?}*/

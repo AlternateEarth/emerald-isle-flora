@@ -9,8 +9,8 @@ import net.minecraft.block.entity.BlockEntityType;
 /*import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
-import net.minecraft.world.level.block.state.BlockState;
-*//*?}*/
+import net.minecraft.world.level.block.state.BlockState;*/
+/*?}*/
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -35,8 +35,8 @@ public class BlockEntityTypeMixin {
     }
 }
 /*?} else {*/
-
-/*@Mixin(BlockEntityType.class)
+/*
+@Mixin(BlockEntityType.class)
 public class BlockEntityTypeMixin {
 
     @Inject(method = "isValid", at = @At("HEAD"), cancellable = true)
@@ -48,5 +48,5 @@ public class BlockEntityTypeMixin {
         }
     }
 }
-
-*//*?}*/
+*/
+/*?}*/

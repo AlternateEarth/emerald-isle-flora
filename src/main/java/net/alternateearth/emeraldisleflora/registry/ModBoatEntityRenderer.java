@@ -63,8 +63,8 @@ public class ModBoatEntityRenderer extends BoatEntityRenderer {
         /*? if <1.21 {*/
         this.model.render(matrices, vertexConsumer, light, OverlayTexture.DEFAULT_UV, 1, 1, 1, 1);
         /*?} else {*/
-        /*this.model.render(matrices, vertexConsumer, light, OverlayTexture.DEFAULT_UV, -1);
-        *//*?}*/
+        /*this.model.render(matrices, vertexConsumer, light, OverlayTexture.DEFAULT_UV, -1);*/
+        /*?}*/
 
         if (!entity.isSubmergedInWater() && this.model instanceof ModelWithWaterPatch waterPatchModel) {
             VertexConsumer waterConsumer = vertexConsumers.getBuffer(RenderLayer.getWaterMask());
@@ -77,8 +77,8 @@ public class ModBoatEntityRenderer extends BoatEntityRenderer {
             /*? if <1.21 {*/
             this.renderLabelIfPresent(entity, entity.getDisplayName(), matrices, vertexConsumers, light);
             /*?} else {*/
-            /*this.renderLabelIfPresent(entity, entity.getDisplayName(), matrices, vertexConsumers, light, tickDelta);
-            *//*?}*/
+            /*this.renderLabelIfPresent(entity, entity.getDisplayName(), matrices, vertexConsumers, light, tickDelta);*/
+            /*?}*/
         }
     }
 

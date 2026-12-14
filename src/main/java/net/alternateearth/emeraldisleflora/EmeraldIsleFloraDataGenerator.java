@@ -13,8 +13,8 @@ import net.minecraft.registry.RegistryKeys;
 /*?} else {*/
 /*import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
-
-*//*?}*/
+*/
+/*?}*/
 
 /**
  * Fabric-only: The generated output (src/main/generated/yarn or /mojmap, depending on 
@@ -37,8 +37,8 @@ public class EmeraldIsleFloraDataGenerator implements DataGeneratorEntrypoint {
         registryBuilder.addRegistry(RegistryKeys.PLACED_FEATURE, ModPlacedFeatures::bootstrap);
     }
     /*?} else {*/
-    
-    /*// 26.2: buildRegistry's parameter changed to Mojmap's RegistrySetBuilder, and addRegistry(...) was renamed to add(...).
+    /*
+    // 26.2: buildRegistry's parameter changed to Mojmap's RegistrySetBuilder, and addRegistry(...) was renamed to add(...).
     @Override
     public void buildRegistry(RegistrySetBuilder registryBuilder) {
         /^? if <26.3 {^/
@@ -47,7 +47,7 @@ public class EmeraldIsleFloraDataGenerator implements DataGeneratorEntrypoint {
         /^registryBuilder.add(Registries.FEATURE, ModConfiguredFeatures::bootstrap);
         ^//^?}^/
         registryBuilder.add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap);
-    }
-    *//*?}*/
+    }*/
+    /*?}*/
 }
 /*?}*/

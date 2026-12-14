@@ -15,8 +15,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.WoodType;
-*//*?}*/
+import net.minecraft.world.level.block.state.properties.WoodType;*/
+/*?}*/
 
 /**
  * Fence gate block with per-block flammability. Vanilla's {@code (WoodType, Settings)}
@@ -33,8 +33,8 @@ public class ModFenceGateBlock extends FenceGateBlock {
                 /*? if <1.21 {*/
                 settings, woodType
                 /*?} else {*/
-                /*woodType, settings
-                *//*?}*/
+                /*woodType, settings*/
+                /*?}*/
         );
         this.burnChance = burnChance;
         this.spreadChance = spreadChance;
@@ -53,8 +53,8 @@ public class ModFenceGateBlock extends FenceGateBlock {
     }
 }
 /*?} else {*/
-
-/*public class ModFenceGateBlock extends FenceGateBlock {
+/*
+public class ModFenceGateBlock extends FenceGateBlock {
 
     private final int burnChance;
     private final int spreadChance;
@@ -77,5 +77,5 @@ public class ModFenceGateBlock extends FenceGateBlock {
         return burnChance;
     }
 }
-
-*//*?}*/
+*/
+/*?}*/

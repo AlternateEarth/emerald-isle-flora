@@ -15,8 +15,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
-*//*?}*/
+import net.minecraft.world.level.block.state.properties.BlockSetType;*/
+/*?}*/
 
 /**
  * Trapdoor block with per-block flammability; same constructor argument-order flip as Door/FenceGate.
@@ -33,8 +33,8 @@ public class ModTrapdoorBlock extends TrapdoorBlock {
                 /*? if <1.21 {*/
                 settings, blockSetType
                 /*?} else {*/
-                /*blockSetType, settings
-                *//*?}*/
+                /*blockSetType, settings*/
+                /*?}*/
         );
         this.burnChance = burnChance;
         this.spreadChance = spreadChance;
@@ -53,8 +53,8 @@ public class ModTrapdoorBlock extends TrapdoorBlock {
     }
 }
 /*?} else {*/
-
-/*public class ModTrapdoorBlock extends TrapDoorBlock {
+/*
+public class ModTrapdoorBlock extends TrapDoorBlock {
 
     private final int burnChance;
     private final int spreadChance;
@@ -77,5 +77,5 @@ public class ModTrapdoorBlock extends TrapdoorBlock {
         return burnChance;
     }
 }
-
-*//*?}*/
+*/
+/*?}*/

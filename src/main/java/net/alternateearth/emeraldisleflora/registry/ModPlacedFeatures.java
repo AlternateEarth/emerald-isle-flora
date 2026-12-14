@@ -36,8 +36,8 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
-
-*//*?}*/
+*/
+/*?}*/
 
 public class ModPlacedFeatures {
     /*? if <26.2 {*/
@@ -65,8 +65,8 @@ public class ModPlacedFeatures {
     public static final ResourceKey<PlacedFeature> PATCH_BULBOUS_BUTTERCUP_MEADOW_KEY = registerKey("patch_bulbous_buttercup_meadow");
 
     public static final ResourceKey<PlacedFeature> PATCH_BLUEBELL_FOREST_KEY = registerKey("patch_bluebell_forest");
-    public static final ResourceKey<PlacedFeature> PATCH_BLUEBELL_FLOWER_FOREST_KEY = registerKey("patch_bluebell_flower_forest");
-    *//*?}*/
+    public static final ResourceKey<PlacedFeature> PATCH_BLUEBELL_FLOWER_FOREST_KEY = registerKey("patch_bluebell_flower_forest");*/
+    /*?}*/
 
     //--------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -183,8 +183,8 @@ public class ModPlacedFeatures {
         );
     }
     /*?} else {*/
-    
-    /*// 26.2: tries=64/xzSpread=6/ySpread=4 (previously on RandomPatchFeatureConfig) is now
+    /*
+    // 26.2: tries=64/xzSpread=6/ySpread=4 (previously on RandomPatchFeatureConfig) is now
     // two extra placement modifiers: CountPlacement.of(64) and RandomOffsetPlacement.ofTriangle(6, 4).
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
         /^? if <26.3 {^/
@@ -319,8 +319,8 @@ public class ModPlacedFeatures {
             )
         );
     }
-    
-    *//*?}*/
+    */
+    /*?}*/
 
     //--------------------------------------------------------------------------------------------------------------------------------------------------
 

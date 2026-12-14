@@ -17,14 +17,14 @@ import net.fabricmc.api.ModInitializer;
 /*import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-
-*//*?}*/
+*/
+/*?}*/
 /*? if neoforge {*/
 /*import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
-
-*//*?}*/
+*/
+/*?}*/
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,14 +33,14 @@ import org.slf4j.LoggerFactory;
  * differs by loader (Fabric registers directly, Forge/NeoForge defer to RegisterEvent), so the loader bodies aren't shared.
  */
 /*? if forgeLike {*/
-/*@Mod(EmeraldIsleFlora.MOD_ID)
-*//*?}*/
+/*@Mod(EmeraldIsleFlora.MOD_ID)*/
+/*?}*/
 /*? if fabric {*/
 public class EmeraldIsleFlora implements ModInitializer {
 /*?}*/
 /*? if forgeLike {*/
-/*public class EmeraldIsleFlora {
-*//*?}*/
+/*public class EmeraldIsleFlora {*/
+/*?}*/
 
 	/** Must match the "id" field in fabric.mod.json / mods.toml. */
 	public static final String MOD_ID = "emeraldisleflora";
@@ -70,8 +70,8 @@ public class EmeraldIsleFlora implements ModInitializer {
 		ModWorldGen.register();
 
 		LOGGER.info("Emerald Isle Flora has loaded!");
-	}
-	*//*?}*/
+	}*/
+	/*?}*/
 
 	/*? if neoforge {*/
 	/*public EmeraldIsleFlora(IEventBus modEventBus) {
@@ -100,8 +100,8 @@ public class EmeraldIsleFlora implements ModInitializer {
 		ModWorldGen.register();
 
 		LOGGER.info("Emerald Isle Flora has loaded!");
-	}
-	*//*?}*/
+	}*/
+	/*?}*/
 
 	/*? if fabric {*/
 	@Override

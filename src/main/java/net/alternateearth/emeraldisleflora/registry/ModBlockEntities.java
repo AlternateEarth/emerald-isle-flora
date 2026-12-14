@@ -15,26 +15,26 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ShelfBlockEntity;
-import net.minecraft.world.level.block.entity.SignBlockEntity;
-*//*?}*/
+import net.minecraft.world.level.block.entity.SignBlockEntity;*/
+/*?}*/
 /*? if forge {*/
 /*import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegisterEvent;
-
-*//*?}*/
+*/
+/*?}*/
 /*? if neoforge {*/
 /*import net.neoforged.neoforge.registries.RegisterEvent;
-
-*//*?}*/
+*/
+/*?}*/
 /*? if neoforge && <26.2 {*/
-/*import net.minecraft.registry.RegistryKeys;
-*//*?}*/
+/*import net.minecraft.registry.RegistryKeys;*/
+/*?}*/
 /*? if neoforge && >=26.2 {*/
-/*import net.minecraft.core.registries.Registries;
-*//*?}*/
+/*import net.minecraft.core.registries.Registries;*/
+/*?}*/
 /*? if fabric && >=1.21.11 && <26.2 {*/
-/*import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
-*//*?}*/
+/*import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;*/
+/*?}*/
 
 /**
  * Owns a mod-specific {@link BlockEntityType} covering both {@link ModBlocks#YEW_SIGN} and
@@ -59,16 +59,16 @@ public final class ModBlockEntities {
     /*? if fabric && >=1.21.11 && <26.2 {*/
     /*public static final BlockEntityType<SignBlockEntity> YEW_SIGN = FabricBlockEntityTypeBuilder
             .create((pos, state) -> new SignBlockEntity(ModBlockEntities.YEW_SIGN, pos, state), ModBlocks.YEW_SIGN, ModBlocks.YEW_WALL_SIGN)
-            .build();
-    *//*?}*/
+            .build();*/
+    /*?}*/
     /*? if neoforge && >=1.21.11 && <26.2 {*/
     /*public static final BlockEntityType<SignBlockEntity> YEW_SIGN = new BlockEntityType<>(
-            (pos, state) -> new SignBlockEntity(ModBlockEntities.YEW_SIGN, pos, state), Set.of(ModBlocks.YEW_SIGN, ModBlocks.YEW_WALL_SIGN));
-    *//*?}*/
+            (pos, state) -> new SignBlockEntity(ModBlockEntities.YEW_SIGN, pos, state), Set.of(ModBlocks.YEW_SIGN, ModBlocks.YEW_WALL_SIGN));*/
+    /*?}*/
     /*? if >=26.2 {*/
     /*public static final BlockEntityType<SignBlockEntity> YEW_SIGN = new BlockEntityType<>(
-            (pos, state) -> new SignBlockEntity(ModBlockEntities.YEW_SIGN, pos, state), Set.of(ModBlocks.YEW_SIGN, ModBlocks.YEW_WALL_SIGN));
-    *//*?}*/
+            (pos, state) -> new SignBlockEntity(ModBlockEntities.YEW_SIGN, pos, state), Set.of(ModBlocks.YEW_SIGN, ModBlocks.YEW_WALL_SIGN));*/
+    /*?}*/
 
     /*? if <1.21.11 {*/
     public static final BlockEntityType<SignBlockEntity> YEW_HANGING_SIGN = BlockEntityType.Builder
@@ -78,21 +78,21 @@ public final class ModBlockEntities {
     /*? if fabric && >=1.21.11 && <26.2 {*/
     /*public static final BlockEntityType<SignBlockEntity> YEW_HANGING_SIGN = FabricBlockEntityTypeBuilder
             .<SignBlockEntity>create((pos, state) -> new ModHangingSignBlockEntity(pos, state), ModBlocks.YEW_HANGING_SIGN, ModBlocks.YEW_WALL_HANGING_SIGN)
-            .build();
-    *//*?}*/
+            .build();*/
+    /*?}*/
     /*? if neoforge && >=1.21.11 && <26.2 {*/
     /*public static final BlockEntityType<SignBlockEntity> YEW_HANGING_SIGN = new BlockEntityType<>(
-            (pos, state) -> new ModHangingSignBlockEntity(pos, state), Set.of(ModBlocks.YEW_HANGING_SIGN, ModBlocks.YEW_WALL_HANGING_SIGN));
-    *//*?}*/
+            (pos, state) -> new ModHangingSignBlockEntity(pos, state), Set.of(ModBlocks.YEW_HANGING_SIGN, ModBlocks.YEW_WALL_HANGING_SIGN));*/
+    /*?}*/
     /*? if >=26.2 {*/
     /*public static final BlockEntityType<SignBlockEntity> YEW_HANGING_SIGN = new BlockEntityType<>(
-            (pos, state) -> new ModHangingSignBlockEntity(pos, state), Set.of(ModBlocks.YEW_HANGING_SIGN, ModBlocks.YEW_WALL_HANGING_SIGN));
-    *//*?}*/
+            (pos, state) -> new ModHangingSignBlockEntity(pos, state), Set.of(ModBlocks.YEW_HANGING_SIGN, ModBlocks.YEW_WALL_HANGING_SIGN));*/
+    /*?}*/
 
     /*? if >=26.2 {*/
     /*public static final BlockEntityType<ShelfBlockEntity> YEW_SHELF = new BlockEntityType<>(
-            ModShelfBlockEntity::new, Set.of(ModBlocks.YEW_SHELF));
-    *//*?}*/
+            ModShelfBlockEntity::new, Set.of(ModBlocks.YEW_SHELF));*/
+    /*?}*/
 
     /** Fabric-only: registers directly. Forge/NeoForge instead use {@link #onRegister}. */
     /*? if fabric {*/
@@ -103,41 +103,41 @@ public final class ModBlockEntities {
         /*?} else {*/
         /*Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_sign"), YEW_SIGN);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_hanging_sign"), YEW_HANGING_SIGN);
-        Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_shelf"), YEW_SHELF);
-        *//*?}*/
+        Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_shelf"), YEW_SHELF);*/
+        /*?}*/
     }
     /*?}*/
 
     /*? if forge {*/
-    
-    /*public static void onRegister(RegisterEvent event) {
+    /*
+    public static void onRegister(RegisterEvent event) {
         event.register(ForgeRegistries.Keys.BLOCK_ENTITY_TYPES, helper -> {
                 helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_sign"), YEW_SIGN);
                 helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_hanging_sign"), YEW_HANGING_SIGN);
         });
     }
-    
-    *//*?}*/
+    */
+    /*?}*/
 
     /*? if neoforge && <26.2 {*/
-    
-    /*public static void onRegister(RegisterEvent event) {
+    /*
+    public static void onRegister(RegisterEvent event) {
         event.register(RegistryKeys.BLOCK_ENTITY_TYPE, helper -> {
                 helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_sign"), YEW_SIGN);
                 helper.register(Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_hanging_sign"), YEW_HANGING_SIGN);
         });
     }
-    
-    *//*?}*/
+    */
+    /*?}*/
     /*? if neoforge && >=26.2 {*/
-    
-    /*public static void onRegister(RegisterEvent event) {
+    /*
+    public static void onRegister(RegisterEvent event) {
         event.register(Registries.BLOCK_ENTITY_TYPE, helper -> {
                 helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_sign"), YEW_SIGN);
                 helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_hanging_sign"), YEW_HANGING_SIGN);
                 helper.register(Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "yew_shelf"), YEW_SHELF);
         });
     }
-    
-    *//*?}*/
+    */
+    /*?}*/
 }

@@ -317,8 +317,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .offerTo(exporter, Identifier.of(EmeraldIsleFlora.MOD_ID, "yew_chest_boat"));
     }
 }
-
-*//*?}*/
+*/
+/*?}*/
 /*? if fabric && >=1.21.11 && <26.2 {*/
 /*import net.alternateearth.emeraldisleflora.EmeraldIsleFlora;
 import net.alternateearth.emeraldisleflora.registry.ModBlocks;
@@ -506,8 +506,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         }
     }
 }
-
-*//*?}*/
+*/
+/*?}*/
 /*? if fabric && >=26.2 {*/
 /*import net.alternateearth.emeraldisleflora.EmeraldIsleFlora;
 import net.alternateearth.emeraldisleflora.registry.ModBlocks;
@@ -741,5 +741,5 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         }
     }
 }
-
-*//*?}*/
+*/
+/*?}*/

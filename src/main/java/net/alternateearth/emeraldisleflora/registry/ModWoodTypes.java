@@ -12,22 +12,22 @@ import net.minecraft.util.Identifier;
 /*import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import net.minecraft.block.BlockSetType;
 import net.minecraft.block.WoodType;
-import net.minecraft.util.Identifier;
-*//*?}*/
+import net.minecraft.util.Identifier;*/
+/*?}*/
 /*? if forgeLike && <26.2 {*/
 /*import net.minecraft.block.BlockSetType;
-import net.minecraft.block.WoodType;
-*//*?}*/
+import net.minecraft.block.WoodType;*/
+/*?}*/
 /*? if fabric && >=26.2 {*/
 /*import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
-import net.minecraft.world.level.block.state.properties.WoodType;
-*//*?}*/
+import net.minecraft.world.level.block.state.properties.WoodType;*/
+/*?}*/
 /*? if neoforge && >=26.2 {*/
 /*import net.minecraft.world.level.block.state.properties.BlockSetType;
-import net.minecraft.world.level.block.state.properties.WoodType;
-*//*?}*/
+import net.minecraft.world.level.block.state.properties.WoodType;*/
+/*?}*/
 
 /**
  * Registers a {@link WoodType} so a sign's 3D post model can find its wood texture - other wood blocks only 
@@ -50,13 +50,13 @@ public final class ModWoodTypes {
     /*? if fabric && >=1.21 && <26.2 {*/
     /*public static WoodType register(String name) {
         return WoodTypeBuilder.copyOf(WoodType.OAK).register(Identifier.of(EmeraldIsleFlora.MOD_ID, name), BlockSetType.OAK);
-    }
-    *//*?}*/
+    }*/
+    /*?}*/
     /*? if forgeLike && <26.2 {*/
     /*public static WoodType register(String name) {
         return WoodType.register(new WoodType(EmeraldIsleFlora.MOD_ID + ":" + name, BlockSetType.OAK));
-    }
-    *//*?}*/
+    }*/
+    /*?}*/
     /*? if fabric && >=26.2 {*/
     /*public static WoodType register(String name) {
         /^? if <26.4 {^/

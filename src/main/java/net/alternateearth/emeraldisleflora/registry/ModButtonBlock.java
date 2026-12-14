@@ -15,8 +15,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
-*//*?}*/
+import net.minecraft.world.level.block.state.properties.BlockSetType;*/
+/*?}*/
 
 /**
  * Button block with per-block flammability. Vanilla's protected constructor drops the
@@ -33,8 +33,8 @@ public class ModButtonBlock extends ButtonBlock {
                 /*? if <1.21 {*/
                 settings, blockSetType, 30, true
                 /*?} else {*/
-                /*blockSetType, 30, settings
-                *//*?}*/
+                /*blockSetType, 30, settings*/
+                /*?}*/
         );
         this.burnChance = burnChance;
         this.spreadChance = spreadChance;
@@ -53,8 +53,8 @@ public class ModButtonBlock extends ButtonBlock {
     }
 }
 /*?} else {*/
-
-/*public class ModButtonBlock extends ButtonBlock {
+/*
+public class ModButtonBlock extends ButtonBlock {
 
     private final int burnChance;
     private final int spreadChance;
@@ -77,5 +77,5 @@ public class ModButtonBlock extends ButtonBlock {
         return burnChance;
     }
 }
-
-*//*?}*/
+*/
+/*?}*/

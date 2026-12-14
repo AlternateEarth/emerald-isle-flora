@@ -17,8 +17,8 @@ import net.minecraft.recipe.Ingredient;
 /*import net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
-
-*//*?}*/
+*/
+/*?}*/
 /*? if forge {*/
 /*import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
@@ -26,8 +26,8 @@ import net.minecraft.potion.PotionUtil;
 import net.minecraft.potion.Potions;
 import net.minecraftforge.common.brewing.BrewingRecipeRegistry;
 import net.minecraftforge.common.brewing.IBrewingRecipe;
-
-*//*?}*/
+*/
+/*?}*/
 /*? if neoforge && <26.2 {*/
 /*import net.minecraft.potion.Potions;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
@@ -36,8 +36,8 @@ import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 /*? if neoforge && >=26.2 && <26.3 {*/
 /*import net.minecraft.world.item.alchemy.Potions;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
-
-*//*?}*/
+*/
+/*?}*/
 
 public final class ModBrewing {
 
@@ -62,8 +62,8 @@ public final class ModBrewing {
         /*?}*/
 
         /*? if forge {*/
-        
-        /*// Forge's addRecipe matches by generic item-stack predicate, not potion type, so a
+        /*
+        // Forge's addRecipe matches by generic item-stack predicate, not potion type, so a
         // custom IBrewingRecipe reads the real potion off the stack via PotionUtil instead.
         BrewingRecipeRegistry.addRecipe(new IBrewingRecipe() {
             @Override
@@ -84,8 +84,8 @@ public final class ModBrewing {
                 return PotionUtil.setPotion(new ItemStack(Items.POTION), Potions.POISON);
             }
         });
-        
-        *//*?}*/
+        */
+        /*?}*/
 
         EmeraldIsleFlora.LOGGER.info("Finished registering Brewing Recipes for " + EmeraldIsleFlora.MOD_ID);
     }
@@ -100,6 +100,6 @@ public final class ModBrewing {
     /*? if neoforge && >=26.2 && <26.3 {*/
     /*public static void onRegisterBrewingRecipes(RegisterBrewingRecipesEvent event) {
         event.getBuilder().addMix(Potions.AWKWARD, ModItems.YEW_BERRY, Potions.POISON);
-    }
-    *//*?}*/
+    }*/
+    /*?}*/
 }

@@ -50,11 +50,11 @@ public final class ModDispenserBehavior {
                 World world = pointer.getWorld();
                 BlockPos targetPos = pointer.getPos().offset(pointer.getBlockState().get(DispenserBlock.FACING));
                 /*?} else {*/
-                
-                /*World world = pointer.world();
+                /*
+                World world = pointer.world();
                 BlockPos targetPos = pointer.pos().offset(pointer.state().get(DispenserBlock.FACING));
-                
-                *//*?}*/
+                */
+                /*?}*/
 
                 // If we're on the server, try to grow or harvest the block at the target position. If successful, decrement the stack and return it.
                 if (!world.isClient() && world instanceof ServerWorld serverWorld && ModCommonLogic.growOrHarvest(serverWorld, targetPos)) {
@@ -78,8 +78,8 @@ public final class ModDispenserBehavior {
             }
         });
         /*?} else {*/
-        
-        /*// 26.2: FallibleItemDispenserBehavior is now OptionalDispenseItemBehavior, and useOnFertilizable/useOnGround became 
+        /*
+        // 26.2: FallibleItemDispenserBehavior is now OptionalDispenseItemBehavior, and useOnFertilizable/useOnGround became 
         // growCrop/growWaterPlant. growWaterPlant dereferences its Direction, so pass the dispenser's facing instead of null.
         // 26.4: see GrowOrHarvestFlowerBehavior below - registered as a behavior type instead (Fabric here, NeoForge in onRegister).
         /^? if <26.4 {^/

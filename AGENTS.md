@@ -36,8 +36,12 @@ installed, for the 1.20.1-forge and 1.21.x compile toolchains — see `README.md
 "Requirements" for details.
 
 Stonecutter 0.10 writes disabled-block delimiters slightly differently from 0.9
-(`...last line\n*//*?}*/` rather than `...last line*/\n/*?}*/`). Any project switch
-rewrites them into that shape, so don't hand-"fix" it back.
+(`...last line\n*//*?}*/` rather than `...last line*/\n/*?}*/`). Both forms work. Switching
+the active project ("Set active project to ...", "Reset active project") rewrites every
+conditional block in `src/` into the 0.10 shape, including files you didn't touch.
+Building (`./gradlew build`, single-target builds, `stonecutterGenerate`) doesn't. If a
+switch leaves cosmetic-only churn in files you didn't mean to change, revert those files
+before committing so the diff shows only real changes.
 
 ## How this repo is actually structured (read this before touching anything)
 

@@ -10,8 +10,8 @@ import net.minecraft.util.Identifier;
 /*? if <1.21.11 {*/
 import net.minecraft.util.collection.DataPool;
 /*?} else {*/
-/*import net.minecraft.util.collection.WeightedPool;
-*//*?}*/
+/*import net.minecraft.util.collection.WeightedPool;*/
+/*?}*/
 import net.minecraft.world.gen.feature.ConfiguredFeature;
 import net.minecraft.world.gen.feature.Feature;
 import net.minecraft.world.gen.feature.FeatureConfig;
@@ -37,8 +37,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConf
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
-
-*//*?}*/
+*/
+/*?}*/
 
 public class ModConfiguredFeatures {
     /*? if <26.2 {*/
@@ -159,8 +159,8 @@ public class ModConfiguredFeatures {
         );
     }
     /*?} else {*/
-    
-    /*// 26.2: Feature.FLOWER/RandomPatchFeatureConfig are gone. Tries/spread moved to
+    /*
+    // 26.2: Feature.FLOWER/RandomPatchFeatureConfig are gone. Tries/spread moved to
     // placement modifiers, leaving just Feature.SIMPLE_BLOCK + SimpleBlockConfiguration here.
     /^? if <26.3 {^/
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
@@ -265,13 +265,13 @@ public class ModConfiguredFeatures {
     /*? if >=1.21.11 && <26.2 {*/
     /*private static WeightedPool.Builder<BlockState> statePool() {
         return WeightedPool.builder();
-    }
-    *//*?}*/
+    }*/
+    /*?}*/
     /*? if >=26.2 {*/
     /*private static WeightedList.Builder<BlockState> statePool() {
         return WeightedList.builder();
-    }
-    *//*?}*/
+    }*/
+    /*?}*/
 
     //--------------------------------------------------------------------------------------------------------------------------------------------------
 
