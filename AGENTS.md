@@ -368,13 +368,15 @@ or a green `./gradlew build` alone.
   here. `fabric.mod.json`'s `cloth-config` dependency is conditionally templated for the
   same reason — see its `@CLOTH_CONFIG_DEPENDS_LINE@` token and the matching
   `processResources` filter in `build.gradle.kts` before assuming that file is static.
-- Bumping a per-target dependency version (in `versions/dependencies/*.properties`) or a
-  shared one (`cloth_config_version`, `modmenu_version` in `gradle.properties`) without
-  checking it still publishes a build for that specific Minecraft version — several of
-  these libraries have version lines that stop at a given Minecraft version. Also
-  double-check the *exact* version string format matches what's actually published (e.g.
-  Cloth Config's Fabric builds are versioned `X.Y.Z+fabric`, with the suffix as part of
-  the version string, not a separate qualifier).
+- Bumping a per-target dependency version (in `versions/dependencies/*.properties`, which
+  includes `cloth_config_version`/`modmenu_version` for the Yarn targets — each Minecraft
+  version has its own line of both) without checking it publishes a build for that
+  specific Minecraft version. Check the `minecraft` range in the jar's own
+  `fabric.mod.json`, not just the version number: e.g. Mod Menu 16.x is `<1.21.11`, while
+  17.x is `>=1.21.11 <26`. Also double-check the *exact* version string matches what's
+  published in the repo's `maven-metadata.xml`. Cloth Config's versions are plain
+  `X.Y.Z`; newer ones only ship a `-fabric`-classified jar, which Gradle finds through
+  the published `.module` file, so don't put the classifier in the version.
 - Known, currently-accepted `runClient` (Loom dev-launch) failures, none of them this
   mod's own bug (confirmed via `./gradlew build` staying green and real-install testing
   working): `1.20.1-forge`, `1.21.1-fabric`, and `1.21.11-fabric` all crash before this
