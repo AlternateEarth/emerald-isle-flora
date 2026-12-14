@@ -25,7 +25,7 @@ public class ModMenuIntegration implements ModMenuApi {
 
 	/*? if <26.2 {*/
 	private static Text tr(String key) {
-		return tr(key);
+		return Text.translatable(TRANSLATION_PREFIX + key);
 	}
 	/*?} else {*/
 	/*private static Component tr(String key) {
