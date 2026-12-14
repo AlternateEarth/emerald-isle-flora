@@ -6,7 +6,7 @@ on:
 
 env:
   JAVA_VERSION: 25
-  DO_PUBLISH: "false"
+  DO_PUBLISH: "true"
   MODRINTH_TOKEN: ${{ secrets.PUBLISH_MODRINTH_TOKEN }}
   # Modrinth's own project id, gg.meza.stonecraft reads this via the MODRINTH_ID env
   # var (see build.gradle.kts's publishMods block, and Publishing.kt in Stonecraft's
