@@ -16,6 +16,12 @@ mind, not as a commit log.
 - The in-game config screen (via Mod Menu and Cloth Config) is now available on Fabric
   for 26.2, 26.3 and 26.4 too. Cloth Config is now required on those versions.
 
+### Fixed
+
+- On 26.2 and later, naturally generated flowers no longer replace grass blocks (which left
+  one-block-deep pits with a flower at the bottom), buried dirt, or water. Only newly
+  generated chunks are affected; existing pits stay.
+
 ## [1.6.5] - 2026-08-08
 
 ### Added

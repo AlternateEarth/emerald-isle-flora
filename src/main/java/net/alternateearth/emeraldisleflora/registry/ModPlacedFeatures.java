@@ -30,7 +30,9 @@ import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
 /^import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.OffsetPlacement;
 ^//^?}^/
+import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
+import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -203,7 +205,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                patchOffset()
+                patchOffset(),
+                onlyInAir()
             )
         );
 
@@ -217,7 +220,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                patchOffset()
+                patchOffset(),
+                onlyInAir()
             )
         );
 
@@ -231,7 +235,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                patchOffset()
+                patchOffset(),
+                onlyInAir()
             )
         );
 
@@ -245,7 +250,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                patchOffset()
+                patchOffset(),
+                onlyInAir()
             )
         );
 
@@ -259,7 +265,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                patchOffset()
+                patchOffset(),
+                onlyInAir()
             )
         );
 
@@ -273,7 +280,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                patchOffset()
+                patchOffset(),
+                onlyInAir()
             )
         );
 
@@ -287,7 +295,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                patchOffset()
+                patchOffset(),
+                onlyInAir()
             )
         );
 
@@ -301,7 +310,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                patchOffset()
+                patchOffset(),
+                onlyInAir()
             )
         );
 
@@ -315,7 +325,8 @@ public class ModPlacedFeatures {
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome(),
                 CountPlacement.of(64),
-                patchOffset()
+                patchOffset(),
+                onlyInAir()
             )
         );
     }
@@ -355,5 +366,13 @@ public class ModPlacedFeatures {
         return OffsetPlacement.ofTriangle(6, 4);
     }
     ^//^?}^/
+
+    // Last modifier of every patch: the offset above moves each try up to 4 blocks up or down, and
+    // simple_block only checks canSurvive, not what it replaces, so without this a flower can replace
+    // the surface grass block (leaving a 1-deep pit), buried dirt or water. Matches vanilla's 26.2+
+    // flower patches, and the air-only check the pre-26.2 random_patch feature had built in.
+    private static PlacementModifier onlyInAir() {
+        return BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE);
+    }
     *//*?}*/
 }
