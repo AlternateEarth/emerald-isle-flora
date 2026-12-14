@@ -25,8 +25,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.WoodType;*/
-/*?}*/
+import net.minecraft.world.level.block.state.properties.WoodType;
+*//*?}*/
 
 /**
  * The standing/"ceiling" hanging sign block, with flammability wired for every loader.
@@ -44,8 +44,8 @@ public class ModHangingSignBlock extends HangingSignBlock {
                 /*? if <1.21 {*/
                 settings, woodType
                 /*?} else {*/
-                /*woodType, settings*/
-                /*?}*/
+                /*woodType, settings
+                *//*?}*/
         );
         this.burnChance = burnChance;
         this.spreadChance = spreadChance;
@@ -70,12 +70,12 @@ public class ModHangingSignBlock extends HangingSignBlock {
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
-        return /*? if <1.21 {*/ checkType /*?} else {*/ /*validateTicker*/ /*?}*/ (type, ModBlockEntities.YEW_HANGING_SIGN, SignBlockEntity::tick);
+        return /*? if <1.21 {*/ checkType /*?} else {*/ /*validateTicker *//*?}*/ (type, ModBlockEntities.YEW_HANGING_SIGN, SignBlockEntity::tick);
     }
 }
 /*?} else {*/
-/*
-public class ModHangingSignBlock extends CeilingHangingSignBlock {
+
+/*public class ModHangingSignBlock extends CeilingHangingSignBlock {
 
     private final int burnChance;
     private final int spreadChance;
@@ -108,5 +108,5 @@ public class ModHangingSignBlock extends CeilingHangingSignBlock {
         return createTickerHelper(type, ModBlockEntities.YEW_HANGING_SIGN, SignBlockEntity::tick);
     }
 }
-*/
-/*?}*/
+
+*//*?}*/

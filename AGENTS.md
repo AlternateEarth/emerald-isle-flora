@@ -11,8 +11,8 @@ and conventions.
 A Minecraft mod adding flora inspired by Ireland, built with
 [Stonecraft](https://stonecraft.meza.gg) (which wires
 [Stonecutter](https://stonecutter.kikugie.dev/) for multi-version and
-[Architectury Loom](https://docs.architectury.dev/) for multi-loader) to target 8
-Minecraft-version × loader combinations from **one** copy of the source, not 8 separate
+[Architectury Loom](https://docs.architectury.dev/) for multi-loader) to target 12
+Minecraft-version × loader combinations from **one** copy of the source, not 12 separate
 module trees:
 
 | Minecraft | Loaders          |
@@ -21,6 +21,8 @@ module trees:
 | 1.21.1    | Fabric, NeoForge |
 | 1.21.11   | Fabric, NeoForge |
 | 26.2      | Fabric, NeoForge |
+| 26.3      | Fabric, NeoForge |
+| 26.4      | Fabric, NeoForge |
 
 Mod ID is `emeraldisleflora`; the Java package root is
 `net.alternateearth.emeraldisleflora`. Currently ships three flowers (Bells of Ireland,
@@ -28,8 +30,14 @@ Bog Rosemary, Bulbous Buttercup) each with a bone-meal-grown variant and a repea
 harvest mechanic — see README.md's "Current content" for the full player-facing feature
 list. Still a young, actively-growing project, not a finished content pack.
 
-Building requires JDK 21 across the whole matrix (Loom 1.17-SNAPSHOT needs it to run) —
-see `README.md`'s "Requirements" for details.
+Gradle itself must run on JDK 25 (Stonecraft 1.15+, which added the 26.3/26.4 pack formats,
+requires it, along with Stonecutter 0.10 and Gradle 9.7+). JDKs 17 and 21 must also be
+installed, for the 1.20.1-forge and 1.21.x compile toolchains — see `README.md`'s
+"Requirements" for details.
+
+Stonecutter 0.10 writes disabled-block delimiters slightly differently from 0.9
+(`...last line\n*//*?}*/` rather than `...last line*/\n/*?}*/`). Any project switch
+rewrites them into that shape, so don't hand-"fix" it back.
 
 ## How this repo is actually structured (read this before touching anything)
 
@@ -119,20 +127,30 @@ src/main/resources/            fabric.mod.json, mods.toml/neoforge.mods.toml, la
                                 dependencies{}/processResources blocks).
 src/main/generated/yarn/       Checked-in datagen output (worldgen configured/placed
                                 features) for Yarn targets (<26.2).
-src/main/generated/mojmap/     The same, but Mojmap-schema, for 26.2+ - genuinely
+src/main/generated/mojmap/     The same, but Mojmap-schema, for 26.2 - genuinely
                                 different JSON shape, not just different values (Mojang
                                 restructured worldgen feature configs for 26.2 - see
                                 ModConfiguredFeatures/ModPlacedFeatures). Regenerate via
                                 `./gradlew :<fabric-target>:runDatagen` from a target on
                                 the matching side of the split - see CONTRIBUTING.md.
+src/main/generated/mojmap-26.3-plus/
+                                The same again for 26.3+, where configured features
+                                were folded into worldgen/feature (`Feature` is now
+                                the configured-feature registry type) - regenerate from
+                                :26.3-fabric.
 versions/<target>/             Per-target chiseled output + build directory (generated,
                                 gitignored, never edit here).
 versions/data/<mc-version>/    Checked-in recipe/advancement (and, for two of these
                                 directories, loot-table/tag) JSON, split per format group
                                 rather than per target (1.20.1, 1.21.1, 1.21.11-plus,
-                                1.21.1-plus) since the recipe/advancement/loot-table/tag
-                                schemas each moved at different points across the matrix
-                                - see CONTRIBUTING.md's "Adding/changing recipes" section.
+                                1.21.1-plus, 26.2, 26.2-plus, 26.3-plus, 26.4-plus) since
+                                the recipe/advancement/loot-table/tag/model schemas each
+                                moved at different points across the matrix - see
+                                CONTRIBUTING.md's "Adding/changing recipes" section.
+                                26.3-plus *overrides* same-path files from the older
+                                directories and src/main/resources (loot tables,
+                                `shade`-using block models) via processResources;
+                                26.4-plus adds the data-driven bone-meal dispense list.
 versions/dependencies/         One <minecraftVersion>.properties per row of the matrix -
                                 Fabric Loader/API version, mapping set (or its absence,
                                 for 26.2+), NeoForge/Forge build. Authoritative source of
@@ -303,6 +321,35 @@ crash) were only ever caught by testing a real installed instance, never by `run
 or a green `./gradlew build` alone.
 
 ## Other gotchas
+
+- **26.3/26.4 API moves this codebase already handles** (all checked with `javap` against the
+  real jars). Check here before re-deriving them:
+  - 26.3: `ConfiguredFeature` was folded into `Feature`, and the registry key is
+    `Registries.FEATURE`. `BlockStateProvider.simple` became `of`, and
+    `RandomOffsetPlacement` became `OffsetPlacement`.
+  - 26.3 composting is an item property: `Item.Properties#compostable(...)` with a
+    `ContextIntProvider` key. `ComposterBlock.COMPOSTABLES` and NeoForge's `compostables`
+    data map are gone.
+  - 26.3 removed `SignItem`, so signs use `StandingAndWallBlockItem` plus `.signText()`.
+  - 26.3 stripping is data-driven: Fabric's `BlockTransformerHelper.registerStripping`.
+  - 26.3 brewing is recipe-based (`minecraft:brewing` recipes, datagen'd), so there's no
+    Java registration any more.
+  - 26.3 sapling bone-meal methods take an extra `BonemealSource`.
+  - 26.3 removed NeoForge's `FlowerPotBlock.addPlant`; the pot table fills itself.
+  - 26.4: `BlockSetType.OAK` became `DEFAULT_WOOD`, and `WoodType.register` is gone.
+  - 26.4 boats are `BoatItem(Properties.spawns(type).dispensed(...))`.
+  - 26.4 dispenser behaviors are data-driven: `dispense_behavior` lists of
+    `DispenseBehavior` types. See `ModDispenserBehavior` and
+    `versions/data/26.4-plus/.../dispense_behavior/bone_meal.json`.
+  - 26.4 renderers are registry entries (`ClientRegistries.ENTITY_RENDERER` /
+    `BLOCK_ENTITY_RENDERER`). Fabric's renderer registries and NeoForge's
+    `EntityRenderersEvent.RegisterRenderers` are gone. NeoForge registers them through
+    `RegisterEvent`, which also fires on a dedicated server, so it's dist-guarded.
+- Stonecraft 1.15 packs `modSettings.generatedResources` into the jar itself. On NeoForge
+  >=1.21.4 it expects a client/server split instead, which is why `build.gradle.kts` adds
+  the directory explicitly only there. It also points Fabric datagen at the per-target
+  project directory, which `build.gradle.kts` overrides back to the shared, checked-in
+  trees.
 
 - Assuming a vanilla API rename/removal applies uniformly across the whole matrix
   without checking. This codebase has hit multiple real cases of a rename happening a

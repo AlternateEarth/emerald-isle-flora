@@ -11,12 +11,12 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.world.BlockView;
 /*? if forge {*/
 /*import net.minecraftforge.common.ToolAction;
-import net.minecraftforge.common.ToolActions;*/
-/*?}*/
+import net.minecraftforge.common.ToolActions;
+*//*?}*/
 /*? if neoforge {*/
 /*import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.common.ItemAbility;*/
-/*?}*/
+import net.neoforged.neoforge.common.ItemAbility;
+*//*?}*/
 /*?} else {*/
 /*import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,8 +24,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.BlockState;*/
-/*?}*/
+import net.minecraft.world.level.block.state.BlockState;
+*//*?}*/
 
 import java.util.function.Supplier;
 
@@ -61,31 +61,31 @@ public class ModPillarBlock extends PillarBlock {
     }
 
     /*? if forge {*/
-    /*
-    @Override
+    
+    /*@Override
     public BlockState getToolModifiedState(BlockState state, ItemUsageContext context, ToolAction toolAction, boolean simulate) {
         if (strippedBlock != null && toolAction == ToolActions.AXE_STRIP) {
             return strippedBlock.get().getStateWithProperties(state);
         }
         return null;
     }
-    */
-    /*?}*/
+    
+    *//*?}*/
     /*? if neoforge {*/
-    /*
-    @Override
+    
+    /*@Override
     public BlockState getToolModifiedState(BlockState state, ItemUsageContext context, ItemAbility itemAbility, boolean simulate) {
         if (strippedBlock != null && itemAbility == ItemAbilities.AXE_STRIP) {
             return strippedBlock.get().getStateWithProperties(state);
         }
         return null;
     }
-    */
-    /*?}*/
+    
+    *//*?}*/
 }
 /*?} else {*/
-/*
-public class ModPillarBlock extends RotatedPillarBlock {
+
+/*public class ModPillarBlock extends RotatedPillarBlock {
 
     private final int burnChance;
     private final int spreadChance;
@@ -110,5 +110,5 @@ public class ModPillarBlock extends RotatedPillarBlock {
         return burnChance;
     }
 }
-*/
-/*?}*/
+
+*//*?}*/

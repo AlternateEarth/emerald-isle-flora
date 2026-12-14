@@ -13,8 +13,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.BlockState;*/
-/*?}*/
+import net.minecraft.world.level.block.state.BlockState;
+*//*?}*/
 
 /**
  * A plain flammable block for every loader, with no axe-stripping (used for planks and similar non-pillar blocks).
@@ -44,8 +44,8 @@ public class ModFlammableBlock extends Block {
     }
 }
 /*?} else {*/
-/*
-public class ModFlammableBlock extends Block {
+
+/*public class ModFlammableBlock extends Block {
 
     private final int burnChance;
     private final int spreadChance;
@@ -68,5 +68,5 @@ public class ModFlammableBlock extends Block {
         return burnChance;
     }
 }
-*/
-/*?}*/
+
+*//*?}*/

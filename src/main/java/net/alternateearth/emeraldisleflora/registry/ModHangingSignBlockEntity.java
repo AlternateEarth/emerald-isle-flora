@@ -9,8 +9,8 @@ import net.minecraft.util.math.BlockPos;
 /*import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.HangingSignBlockEntity;
-import net.minecraft.world.level.block.state.BlockState;*/
-/*?}*/
+import net.minecraft.world.level.block.state.BlockState;
+*//*?}*/
 
 /**
  * A {@link HangingSignBlockEntity} subclass that swaps in this mod's own
@@ -33,6 +33,6 @@ public class ModHangingSignBlockEntity extends HangingSignBlockEntity {
     /*@Override
     public boolean isValidBlockState(BlockState state) {
         return this.getType().isValid(state);
-    }*/
-    /*?}*/
+    }
+    *//*?}*/
 }

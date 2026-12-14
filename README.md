@@ -8,6 +8,8 @@ A Minecraft mod adding flora inspired by Ireland, built with [Stonecraft](https:
 | 1.21.1    | Fabric, NeoForge |
 | 1.21.11   | Fabric, NeoForge |
 | 26.2      | Fabric, NeoForge |
+| 26.3      | Fabric, NeoForge |
+| 26.4      | Fabric, NeoForge |
 
 ## Current Content
 
@@ -38,7 +40,7 @@ Flowers and their grown variants are tagged with vanilla's `flowers`/`small_flow
 
 Config is saved to `config/emeraldisleflora.json`.
 
-**Mod Menu support** (Fabric, below 26.2 only) — if [Mod Menu](https://modrinth.com/mod/modmenu) is installed, an in-game config screen built with [Cloth Config](https://modrinth.com/mod/cloth-config) is available from the mod list. Without it, the mod works exactly the same — config can still be hand-edited via the JSON file. Not available on Forge/NeoForge or on 26.2.
+**Mod Menu support** (Fabric, below 26.2 only) — if [Mod Menu](https://modrinth.com/mod/modmenu) is installed, an in-game config screen built with [Cloth Config](https://modrinth.com/mod/cloth-config) is available from the mod list. Without it, the mod works exactly the same — config can still be hand-edited via the JSON file. Not available on Forge/NeoForge or on 26.2 and later.
 
 ## Dependencies
 
@@ -51,8 +53,9 @@ See [CONTRIBUTING.md](docs/CONTRIBUTING.md)
 
 ## Requirements
 
-- **JDK 21** to build and run the Gradle tooling itself. Toolchain-managed per target by Stonecraft/Loom - you don't need multiple JDKs installed, just 21 on `JAVA_HOME` (or configured via `org.gradle.java.home`).
-- No local Gradle install needed - this project includes the Gradle Wrapper (`gradlew` / `gradlew.bat`), which downloads the exact Gradle version this project expects (9.6.1) the first time you run it.
+- **JDK 25** to run the Gradle tooling itself (Stonecraft 1.15+ requires it), on `JAVA_HOME` or configured via `org.gradle.java.home`.
+- **JDKs 17 and 21** installed alongside it, for the older targets' compile toolchains (Forge 1.20.1 uses 17, 1.21.x uses 21, 26.x uses 25). Gradle finds installed JDKs automatically; it doesn't download them for you.
+- No local Gradle install needed - this project includes the Gradle Wrapper (`gradlew` / `gradlew.bat`), which downloads the exact Gradle version this project expects (9.9.4) the first time you run it.
 
 ## Building the mod
 

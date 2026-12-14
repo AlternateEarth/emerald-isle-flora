@@ -4,8 +4,8 @@ package net.alternateearth.emeraldisleflora.registry;
 /*import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ShelfBlockEntity;
-import net.minecraft.world.level.block.state.BlockState;*/
-/*?}*/
+import net.minecraft.world.level.block.state.BlockState;
+*//*?}*/
 
 /*? if >=26.2 {*/
 /*public class ModShelfBlockEntity extends ShelfBlockEntity {
@@ -23,5 +23,5 @@ import net.minecraft.world.level.block.state.BlockState;*/
     public boolean isValidBlockState(BlockState state) {
         return this.getType().isValid(state);
     }
-}*/
-/*?}*/
+}
+*//*?}*/

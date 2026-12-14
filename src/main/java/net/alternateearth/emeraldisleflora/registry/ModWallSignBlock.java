@@ -25,8 +25,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.WoodType;*/
-/*?}*/
+import net.minecraft.world.level.block.state.properties.WoodType;
+*//*?}*/
 
 /**
  * The wall sign block, with flammability wired for every loader - see {@link ModPillarBlock}'s
@@ -44,8 +44,8 @@ public class ModWallSignBlock extends WallSignBlock {
                 /*? if <1.21 {*/
                 settings, woodType
                 /*?} else {*/
-                /*woodType, settings*/
-                /*?}*/
+                /*woodType, settings
+                *//*?}*/
         );
         this.burnChance = burnChance;
         this.spreadChance = spreadChance;
@@ -72,12 +72,12 @@ public class ModWallSignBlock extends WallSignBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
         // See ModSignBlock's matching override for why this isn't a plain checkType call.
-        return /*? if <1.21 {*/ checkType /*?} else {*/ /*validateTicker*/ /*?}*/ (type, ModBlockEntities.YEW_SIGN, SignBlockEntity::tick);
+        return /*? if <1.21 {*/ checkType /*?} else {*/ /*validateTicker *//*?}*/ (type, ModBlockEntities.YEW_SIGN, SignBlockEntity::tick);
     }
 }
 /*?} else {*/
-/*
-public class ModWallSignBlock extends WallSignBlock {
+
+/*public class ModWallSignBlock extends WallSignBlock {
 
     private final int burnChance;
     private final int spreadChance;
@@ -111,5 +111,5 @@ public class ModWallSignBlock extends WallSignBlock {
         return createTickerHelper(type, ModBlockEntities.YEW_SIGN, SignBlockEntity::tick);
     }
 }
-*/
-/*?}*/
+
+*//*?}*/

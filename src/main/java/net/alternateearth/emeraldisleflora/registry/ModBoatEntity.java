@@ -53,8 +53,8 @@ public class ModBoatEntity extends BoatEntity {
     protected void initDataTracker(DataTracker.Builder builder) {
         super.initDataTracker(builder);
         builder.add(VARIANT, Variant.YEW.ordinal());
-    }*/
-    /*?}*/
+    }
+    *//*?}*/
 
     @Override
     protected void writeCustomDataToNbt(NbtCompound nbt) {

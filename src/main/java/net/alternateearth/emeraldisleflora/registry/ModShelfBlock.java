@@ -7,8 +7,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.BlockState;*/
-/*?}*/
+import net.minecraft.world.level.block.state.BlockState;
+*//*?}*/
 
 /*? if >=26.2 {*/
 /*public class ModShelfBlock extends ShelfBlock {
@@ -38,5 +38,5 @@ import net.minecraft.world.level.block.state.BlockState;*/
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new ModShelfBlockEntity(pos, state);
     }
-}*/
-/*?}*/
+}
+*//*?}*/

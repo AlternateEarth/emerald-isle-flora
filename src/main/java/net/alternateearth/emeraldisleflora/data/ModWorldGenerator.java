@@ -14,8 +14,8 @@ import net.minecraft.registry.RegistryWrapper;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-*/
-/*?}*/
+
+*//*?}*/
 
 public class ModWorldGenerator extends FabricDynamicRegistryProvider {
 
@@ -31,22 +31,26 @@ public class ModWorldGenerator extends FabricDynamicRegistryProvider {
         entries.addAll(registries.getWrapperOrThrow(RegistryKeys.PLACED_FEATURE));
         /*?} else {*/
         /*entries.addAll(registries.getOrThrow(RegistryKeys.CONFIGURED_FEATURE));
-        entries.addAll(registries.getOrThrow(RegistryKeys.PLACED_FEATURE));*/
-        /*?}*/
+        entries.addAll(registries.getOrThrow(RegistryKeys.PLACED_FEATURE));
+        *//*?}*/
     }
     /*?} else {*/
-    /*
-    // 26.2: FabricDataOutput -> FabricPackOutput, and RegistryWrapper.WrapperLookup -> HolderLookup.Provider (via lookupOrThrow).
+    
+    /*// 26.2: FabricDataOutput -> FabricPackOutput, and RegistryWrapper.WrapperLookup -> HolderLookup.Provider (via lookupOrThrow).
     public ModWorldGenerator(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
     @Override
     protected void configure(HolderLookup.Provider registries, Entries entries) {
+        /^? if <26.3 {^/
         entries.addAll(registries.lookupOrThrow(Registries.CONFIGURED_FEATURE));
+        /^?} else {^/
+        /^entries.addAll(registries.lookupOrThrow(Registries.FEATURE));
+        ^//^?}^/
         entries.addAll(registries.lookupOrThrow(Registries.PLACED_FEATURE));
-    }*/
-    /*?}*/
+    }
+    *//*?}*/
 
     @Override
     public String getName() {

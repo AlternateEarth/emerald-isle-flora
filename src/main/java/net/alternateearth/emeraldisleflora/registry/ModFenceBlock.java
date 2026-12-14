@@ -13,8 +13,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.BlockState;*/
-/*?}*/
+import net.minecraft.world.level.block.state.BlockState;
+*//*?}*/
 
 /**
  * A fence block with flammability wired for every loader; the subclass exists purely for the
@@ -45,8 +45,8 @@ public class ModFenceBlock extends FenceBlock {
     }
 }
 /*?} else {*/
-/*
-public class ModFenceBlock extends FenceBlock {
+
+/*public class ModFenceBlock extends FenceBlock {
 
     private final int burnChance;
     private final int spreadChance;
@@ -69,5 +69,5 @@ public class ModFenceBlock extends FenceBlock {
         return burnChance;
     }
 }
-*/
-/*?}*/
+
+*//*?}*/

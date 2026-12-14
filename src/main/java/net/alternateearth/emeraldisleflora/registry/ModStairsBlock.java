@@ -13,8 +13,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.BlockState;*/
-/*?}*/
+import net.minecraft.world.level.block.state.BlockState;
+*//*?}*/
 
 /**
  * A stairs block with flammability wired for every loader. Vanilla's {@code StairsBlock} (Yarn)
@@ -45,8 +45,8 @@ public class ModStairsBlock extends StairsBlock {
     }
 }
 /*?} else {*/
-/*
-public class ModStairsBlock extends StairBlock {
+
+/*public class ModStairsBlock extends StairBlock {
 
     private final int burnChance;
     private final int spreadChance;
@@ -69,5 +69,5 @@ public class ModStairsBlock extends StairBlock {
         return burnChance;
     }
 }
-*/
-/*?}*/
+
+*//*?}*/

@@ -7,6 +7,13 @@ Each version's section below is published verbatim as that version's changelog o
 Modrinth (see `publishMods` in `build.gradle.kts`) — write entries with players in
 mind, not as a commit log.
 
+## [Unreleased]
+
+### Added
+
+- Support for Minecraft 26.3 and 26.4, on both Fabric and NeoForge. NeoForge for 26.4 is
+  still in beta, so treat that build as a preview.
+
 ## [1.6.5] - 2026-08-08
 
 ### Added

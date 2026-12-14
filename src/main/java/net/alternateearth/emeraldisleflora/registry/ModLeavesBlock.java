@@ -14,16 +14,16 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.TintedParticleLeavesBlock;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
-import net.minecraft.world.BlockView;*/
-/*?}*/
+import net.minecraft.world.BlockView;
+*//*?}*/
 /*? if >=26.2 {*/
 /*import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.TintedParticleLeavesBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.BlockState;*/
-/*?}*/
+import net.minecraft.world.level.block.state.BlockState;
+*//*?}*/
 
 /**
  * A leaves block with flammability wired for every loader. LeavesBlock became abstract at 1.21.11,
@@ -55,8 +55,8 @@ public class ModLeavesBlock extends LeavesBlock {
 }
 /*?}*/
 /*? if >=1.21.11 && <26.2 {*/
-/*
-public class ModLeavesBlock extends TintedParticleLeavesBlock {
+
+/*public class ModLeavesBlock extends TintedParticleLeavesBlock {
 
     private final int burnChance;
     private final int spreadChance;
@@ -79,11 +79,11 @@ public class ModLeavesBlock extends TintedParticleLeavesBlock {
         return burnChance;
     }
 }
-*/
-/*?}*/
+
+*//*?}*/
 /*? if >=26.2 {*/
-/*
-public class ModLeavesBlock extends TintedParticleLeavesBlock {
+
+/*public class ModLeavesBlock extends TintedParticleLeavesBlock {
 
     private final int burnChance;
     private final int spreadChance;
@@ -106,5 +106,5 @@ public class ModLeavesBlock extends TintedParticleLeavesBlock {
         return burnChance;
     }
 }
-*/
-/*?}*/
+
+*//*?}*/

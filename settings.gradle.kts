@@ -11,8 +11,8 @@ pluginManagement {
 }
 
 plugins {
-    id("gg.meza.stonecraft") version "1.12.5"
-    id("dev.kikugie.stonecutter") version "0.9.7"
+    id("gg.meza.stonecraft") version "1.15.10"
+    id("dev.kikugie.stonecutter") version "0.10.1"
 }
 
 stonecutter {
@@ -28,6 +28,8 @@ stonecutter {
         mc("1.21.1", "fabric", "neoforge")
         mc("1.21.11", "fabric", "neoforge")
         mc("26.2", "fabric", "neoforge")
+        mc("26.3", "fabric", "neoforge")
+        mc("26.4", "fabric", "neoforge")
 
         vcsVersion = "1.20.1-fabric"
     }

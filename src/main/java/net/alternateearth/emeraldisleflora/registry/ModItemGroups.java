@@ -8,8 +8,8 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 /*? if fabric && >=26.2 {*/
 /*import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
-*/
-/*?}*/
+
+*//*?}*/
 /*? if <26.2 {*/
 import net.minecraft.block.Blocks;
 import net.minecraft.item.ItemGroup;
@@ -34,18 +34,18 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-*/
-/*?}*/
+
+*//*?}*/
 /*? if forge {*/
 /*import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.registries.RegisterEvent;
-*/
-/*?}*/
+
+*//*?}*/
 /*? if neoforge {*/
 /*import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
-*/
-/*?}*/
+
+*//*?}*/
 
 /**
  * A creative inventory tab for this mod's items/blocks, registered on startup by
@@ -58,8 +58,8 @@ public final class ModItemGroups {
 			RegistryKeys.ITEM_GROUP, Identifier.of(EmeraldIsleFlora.MOD_ID, "emerald_isle_flora"));
 	/*?} else {*/
 	/*public static final ResourceKey<CreativeModeTab> EMERALD_ISLE_FLORA_GROUP = ResourceKey.create(
-			Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "emerald_isle_flora"));*/
-	/*?}*/
+			Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(EmeraldIsleFlora.MOD_ID, "emerald_isle_flora"));
+	*//*?}*/
 
 	/** Fabric-only: registers directly. Forge instead uses {@link #onRegisterCreativeTab} / {@link #onBuildCreativeTabContents}. */
 	public static void register() {
@@ -157,8 +157,8 @@ public final class ModItemGroups {
 					entries.accept(ModItems.YEW_BOAT);
 					entries.accept(ModItems.YEW_CHEST_BOAT);
 				})
-				.build());*/
-		/*?}*/
+				.build());
+		*//*?}*/
 
 		EmeraldIsleFlora.LOGGER.info("Finished registering Items in Custom Group for " + EmeraldIsleFlora.MOD_ID);
 	}
@@ -199,8 +199,8 @@ public final class ModItemGroups {
 			content.insertAfter(ModBlocks.YEW_TRAPDOOR, ModBlocks.YEW_PRESSURE_PLATE);
 			content.insertAfter(ModBlocks.YEW_PRESSURE_PLATE, ModBlocks.YEW_BUTTON);
 			content.insertAfter(ModBlocks.YEW_BUTTON, ModBlocks.YEW_SHELF);
-		});*/
-		/*?}*/
+		});
+		*//*?}*/
 
 		EmeraldIsleFlora.LOGGER.info("Finished registering Items in Building Blocks Item Group for " + EmeraldIsleFlora.MOD_ID);
 	}
@@ -235,8 +235,8 @@ public final class ModItemGroups {
 			content.insertAfter(Blocks.WARPED_STEM, ModBlocks.YEW_LOG);
 			content.insertAfter(Blocks.FLOWERING_AZALEA_LEAVES, ModBlocks.YEW_LEAVES);
 			content.insertAfter(Blocks.FLOWERING_AZALEA, ModBlocks.YEW_SAPLING);
-		});*/
-		/*?}*/
+		});
+		*//*?}*/
 
 		EmeraldIsleFlora.LOGGER.info("Finished registering Items in Natural Blocks Item Group for " + EmeraldIsleFlora.MOD_ID);
 	}
@@ -253,8 +253,8 @@ public final class ModItemGroups {
 		/*CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(content -> {
 			content.insertAfter(Blocks.WARPED_HANGING_SIGN, ModBlocks.YEW_SIGN);
 			content.insertAfter(ModBlocks.YEW_SIGN, ModBlocks.YEW_HANGING_SIGN);
-		});*/
-		/*?}*/
+		});
+		*//*?}*/
 
 		EmeraldIsleFlora.LOGGER.info("Finished registering Items in Functional Blocks Item Group for " + EmeraldIsleFlora.MOD_ID);
 	}
@@ -269,8 +269,8 @@ public final class ModItemGroups {
 		/*?} else {*/
 		/*CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(content -> {
 			content.insertAfter(Items.BEETROOT, ModItems.YEW_BERRY);
-		});*/
-		/*?}*/
+		});
+		*//*?}*/
 
 		EmeraldIsleFlora.LOGGER.info("Finished registering Items in Food and Drink Item Group for " + EmeraldIsleFlora.MOD_ID);
 	}
@@ -287,16 +287,16 @@ public final class ModItemGroups {
 		/*CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(content -> {
 			content.insertAfter(Items.BAMBOO_CHEST_RAFT, ModItems.YEW_BOAT);
 			content.insertAfter(ModItems.YEW_BOAT, ModItems.YEW_CHEST_BOAT);
-		});*/
-		/*?}*/
+		});
+		*//*?}*/
 
 		EmeraldIsleFlora.LOGGER.info("Finished registering Items in Tools and Utilities Item Group for " + EmeraldIsleFlora.MOD_ID);
 	}
 	/*?}*/
 
 	/*? if forgeLike && <26.2 {*/
-	/*
-	public static void onRegisterCreativeTab(RegisterEvent event) {
+	
+	/*public static void onRegisterCreativeTab(RegisterEvent event) {
 		event.register(RegistryKeys.ITEM_GROUP, helper -> {
 			ItemGroup group = ItemGroup.create(ItemGroup.Row.TOP, 0)
 					.icon(() -> new ItemStack(ModBlocks.BELLS_OF_IRELAND))
@@ -335,11 +335,11 @@ public final class ModItemGroups {
 			helper.register(EMERALD_ISLE_FLORA_GROUP.getValue(), group);
 		});
 	}
-	*/
-	/*?}*/
+	
+	*//*?}*/
 	/*? if neoforge && >=26.2 {*/
-	/*
-	public static void onRegisterCreativeTab(RegisterEvent event) {
+	
+	/*public static void onRegisterCreativeTab(RegisterEvent event) {
 		event.register(Registries.CREATIVE_MODE_TAB, helper -> {
 			CreativeModeTab group = new CreativeModeTab.Builder(CreativeModeTab.Row.TOP, 0)
 					.icon(() -> new ItemStack(ModBlocks.BELLS_OF_IRELAND))
@@ -379,12 +379,12 @@ public final class ModItemGroups {
 			helper.register(EMERALD_ISLE_FLORA_GROUP.identifier(), group);
 		});
 	}
-	*/
-	/*?}*/
+	
+	*//*?}*/
 
 	/*? if forge {*/
-	/*
-	// Forge equivalent of Fabric's ItemGroupEvents.modifyEntriesEvent. BuildCreativeModeTabContentsEvent
+	
+	/*// Forge equivalent of Fabric's ItemGroupEvents.modifyEntriesEvent. BuildCreativeModeTabContentsEvent
 	// itself only has a plain accept(...); ordered placement instead goes through its backing
 	// MutableHashedLinkedMap's putAfter(existing, new, visibility) - Forge's analogue of Fabric's
 	// insertAfter(...) - so entries land in the same spot as the Fabric build.
@@ -437,12 +437,12 @@ public final class ModItemGroups {
 			event.getEntries().putAfter(new ItemStack(ModItems.YEW_BOAT), new ItemStack(ModItems.YEW_CHEST_BOAT), ItemGroup.StackVisibility.PARENT_AND_SEARCH_TABS);
 		}
 	}
-	*/
-	/*?}*/
+	
+	*//*?}*/
 
 	/*? if neoforge && <26.2 {*/
-	/*
-	// NeoForge's insertAfter(...) is the direct equivalent of Fabric's insertAfter(...) for
+	
+	/*// NeoForge's insertAfter(...) is the direct equivalent of Fabric's insertAfter(...) for
 	// ordered placement, so entries land in the same spot as the Fabric build. Unlike Fabric's
 	// insertAfter(ItemConvertible, ItemConvertible), it takes ItemStacks and an explicit visibility.
 	public static void onBuildCreativeTabContents(BuildCreativeModeTabContentsEvent event) {
@@ -494,11 +494,11 @@ public final class ModItemGroups {
 			event.insertAfter(new ItemStack(ModItems.YEW_BOAT), new ItemStack(ModItems.YEW_CHEST_BOAT), ItemGroup.StackVisibility.PARENT_AND_SEARCH_TABS);
 		}
 	}
-	*/
-	/*?}*/
+	
+	*//*?}*/
 	/*? if neoforge && >=26.2 {*/
-	/*
-	// 26.2: same insertAfter(...) API as pre-26.2 NeoForge, so entries land in the same spot as
+	
+	/*// 26.2: same insertAfter(...) API as pre-26.2 NeoForge, so entries land in the same spot as
 	// the Fabric build, just under Mojmap names (CreativeModeTab.TabVisibility instead of Yarn's
 	// ItemGroup.StackVisibility).
 	public static void onBuildCreativeTabContents(BuildCreativeModeTabContentsEvent event) {
@@ -551,6 +551,6 @@ public final class ModItemGroups {
 			event.insertAfter(new ItemStack(ModItems.YEW_BOAT), new ItemStack(ModItems.YEW_CHEST_BOAT), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 		}
 	}
-	*/
-	/*?}*/
+	
+	*//*?}*/
 }

@@ -7,11 +7,11 @@ import net.alternateearth.emeraldisleflora.EmeraldIsleFlora;
 import net.fabricmc.loader.api.FabricLoader;
 /*?}*/
 /*? if forge {*/
-/*import net.minecraftforge.fml.loading.FMLPaths;*/
-/*?}*/
+/*import net.minecraftforge.fml.loading.FMLPaths;
+*//*?}*/
 /*? if neoforge {*/
-/*import net.neoforged.fml.loading.FMLPaths;*/
-/*?}*/
+/*import net.neoforged.fml.loading.FMLPaths;
+*//*?}*/
 
 import java.io.IOException;
 import java.io.Reader;
@@ -32,8 +32,8 @@ public class ModConfig {
 	/*?}*/
 	/*? if forgeLike {*/
 	/*private static final Path CONFIG_PATH =
-			FMLPaths.CONFIGDIR.get().resolve(EmeraldIsleFlora.MOD_ID + ".json");*/
-	/*?}*/
+			FMLPaths.CONFIGDIR.get().resolve(EmeraldIsleFlora.MOD_ID + ".json");
+	*//*?}*/
 
 	/**
 	 * When true (default), bone meal on an already-grown flower drops an extra item without reverting the block.

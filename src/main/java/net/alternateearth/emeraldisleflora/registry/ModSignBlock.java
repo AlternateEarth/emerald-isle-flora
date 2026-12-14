@@ -25,8 +25,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.WoodType;*/
-/*?}*/
+import net.minecraft.world.level.block.state.properties.WoodType;
+*//*?}*/
 
 /**
  * The standing sign block, with flammability wired for every loader. At 26.2 vanilla's
@@ -43,8 +43,8 @@ public class ModSignBlock extends SignBlock {
                 /*? if <1.21 {*/
                 settings, woodType
                 /*?} else {*/
-                /*woodType, settings*/
-                /*?}*/
+                /*woodType, settings
+                *//*?}*/
         );
         this.burnChance = burnChance;
         this.spreadChance = spreadChance;
@@ -71,12 +71,12 @@ public class ModSignBlock extends SignBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
         // BlockWithEntity's helper was renamed checkType -> validateTicker starting at 1.21.
-        return /*? if <1.21 {*/ checkType /*?} else {*/ /*validateTicker*/ /*?}*/ (type, ModBlockEntities.YEW_SIGN, SignBlockEntity::tick);
+        return /*? if <1.21 {*/ checkType /*?} else {*/ /*validateTicker *//*?}*/ (type, ModBlockEntities.YEW_SIGN, SignBlockEntity::tick);
     }
 }
 /*?} else {*/
-/*
-public class ModSignBlock extends StandingSignBlock {
+
+/*public class ModSignBlock extends StandingSignBlock {
 
     private final int burnChance;
     private final int spreadChance;
@@ -109,5 +109,5 @@ public class ModSignBlock extends StandingSignBlock {
         return createTickerHelper(type, ModBlockEntities.YEW_SIGN, SignBlockEntity::tick);
     }
 }
-*/
-/*?}*/
+
+*//*?}*/

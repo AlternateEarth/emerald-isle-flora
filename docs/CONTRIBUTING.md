@@ -111,13 +111,15 @@ same pattern:
    no-compile-error bug: the code looks right, `./gradlew build` stays green, and the
    feature just never spawns.
 
-   There are two checked-in trees, one per mapping scheme (see AGENTS.md's Yarn-vs-Mojmap
-   section) — regenerate **both**, from **one Fabric target on each side**, as two
-   separate commands:
+   There are three checked-in trees: one per mapping scheme (see AGENTS.md's Yarn-vs-Mojmap
+   section), plus a separate Mojmap one for 26.3+, which restructured worldgen (configured
+   features were folded into `worldgen/feature`, and `random_offset` became `offset`) —
+   regenerate **all three**, from **one Fabric target per tree**, as separate commands:
 
    ```bash
    ./gradlew :1.20.1-fabric:runDatagen   # -> src/main/generated/yarn (any Yarn target works)
    ./gradlew :26.2-fabric:runDatagen     # -> src/main/generated/mojmap
+   ./gradlew :26.3-fabric:runDatagen     # -> src/main/generated/mojmap-26.3-plus (26.4 works too)
    ```
 
    **Don't** run `chiseledDatagen` (every target at once) or two same-side Fabric
@@ -174,7 +176,29 @@ rm -rf versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora/{reci
 mkdir -p versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora
 mv src/main/generated/mojmap/data/emeraldisleflora/recipe versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora/recipe
 mv src/main/generated/mojmap/data/emeraldisleflora/advancement versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora/advancement
+
+./gradlew :26.3-fabric:runDatagen
+rm -rf versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/recipe
+find versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/advancement -type f ! -name yew_shelf.json -delete
+mkdir -p versions/data/26.3-plus/src/main/resources/data/emeraldisleflora
+mv src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/recipe versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/recipe
+cp -r src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/advancement versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/
+rm -rf src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/advancement
 ```
+
+26.3+ is its own recipe-format group because 26.3 made brewing recipe-driven
+(`minecraft:brewing` recipes, emitted by `ModRecipeProvider`'s `offerBrewingRecipes()` via
+`FabricBrewingProvider` - there's no Java brewing registration on 26.3+ any more, see
+`util/ModBrewing.java`) and renamed the `recipe_unlocked` advancement trigger's `recipe`
+field to `recipes`. The yew shelf's recipe/advancement are hand-written, not datagen'd
+(`versions/data/26.2-plus` for the recipe; `versions/data/26.2` and `versions/data/26.3-plus`
+for the two advancement formats), which is why the 26.3-plus advancement step above keeps
+`yew_shelf.json`.
+
+If a re-run doesn't recreate the recipe/advancement directories (e.g. after you've already
+moved them out once), that's Fabric's datagen cache (`src/main/generated/<tree>/.cache`,
+gitignored) treating the unchanged output as already written. Delete that `.cache`
+directory and run datagen again.
 
 `src/main/generated/yarn`/`mojmap` should end up containing only
 `data/emeraldisleflora/worldgen` afterward - if `recipes`/`recipe`/etc. are still sitting
@@ -204,6 +228,20 @@ has the full per-branch reasoning. Revisit with a real `runDatagen` run for thes
 the Fabric API bug is ever fixed upstream.
 
 ## Adding/changing loot tables
+
+> **26.3+ has its own copy of every loot table**, in
+> `versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/loot_table/`. 26.3
+> reworked the loot-table schema (`conditions: [...]` -> a single `condition`, `functions`
+> -> `modifier`, `"condition"`/`"function"` keys -> `"type"`, `block_state_property` ->
+> `match_block`, shears/silk-touch `match_tool` checks -> the `minecraft:tool/can_shear` /
+> `minecraft:tool/can_silk_touch` predicates). Those copies were converted mechanically
+> with a converter checked against every vanilla 26.2 -> 26.3 table using the same
+> constructs (845 tables reproduced exactly). The slab and the plain wood blocks were
+> also checked against vanilla's own oak tables. **Add or change a loot table in both
+> places.** `build.gradle.kts`'s `processResources` drops any older-format file that
+> 26.3-plus overrides at the same path. The same mechanism covers the block models whose
+> elements used `"shade": false`, which 26.3 replaced with
+> `"shade_direction_override": "up"`.
 
 Every loot table (`src/main/loot-tables-1.20.1` for 1.20.1,
 `src/main/loot-tables-1.21.1-plus` for everything else) is genuinely hand-written JSON,

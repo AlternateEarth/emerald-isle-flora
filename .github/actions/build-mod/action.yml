@@ -2,9 +2,9 @@ name: 'Build Mod'
 description: 'Sets up JDK and Gradle, then builds the mod jar. Assumes the repo is already checked out.'
 inputs:
   java-version:
-    description: 'JDK version to build with'
+    description: 'JDK version to run Gradle with (JDKs 17 and 21 are installed alongside it for the older targets'' toolchains)'
     required: false
-    default: '21'
+    default: '25'
   verify-datagen:
     description: 'Also run datagen and fail if it differs from what is committed'
     required: false
@@ -19,7 +19,12 @@ runs:
       uses: actions/setup-java@0f481fcb613427c0f801b606911222b5b6f3083a # v5.5.0
       with:
         distribution: "temurin"
-        java-version: ${{ inputs.java-version }}
+        # Last entry becomes JAVA_HOME (what Gradle runs on); the others are picked up as
+        # toolchains (Forge 1.20.1 -> 17, 1.21.x -> 21, 26.x -> 25).
+        java-version: |
+          17
+          21
+          ${{ inputs.java-version }}
 
     - name: Make Gradle Wrapper Executable
       shell: bash
@@ -32,19 +37,22 @@ runs:
       # Regenerates each checked-in worldgen-JSON tree from one representative Fabric
       # target on its own side of the Yarn/Mojmap split (see build.gradle.kts'
       # modSettings.generatedResources comment) - src/main/generated/yarn from a Yarn
-      # target, src/main/generated/mojmap from a Mojmap-only (26.2+) one. Deliberately NOT
+      # target, src/main/generated/mojmap from a Mojmap-only (26.2) one, and
+      # src/main/generated/mojmap-26.3-plus from a 26.3+ one (26.3 restructured worldgen
+      # features, so it can't share 26.2's tree). Deliberately NOT
       # `chiseledDatagen` (every target at once): that runs multiple same-schema Fabric
       # targets' datagen in parallel against the *same* shared output directory, and their
       # independent Fabric-side stale-file-cleanup passes race on the same tracking cache
       # - confirmed locally to wrongly delete the just-regenerated, correct committed
-      # files. Two targets on *different* sides of the split, one command each below, is
-      # both sufficient (the JSON only depends on which side of the Stonecutter `<26.2`/
-      # `>=26.2` split ran, not the exact game version within a side) and race-free.
+      # files. One target per output tree, one command each below, is both sufficient
+      # (the JSON only depends on which side of the Stonecutter `<26.2` / `26.2` / `>=26.3`
+      # splits ran, not the exact game version within one) and race-free.
       if: inputs.verify-datagen == 'true'
       shell: bash
       run: |
         ./gradlew :1.20.1-fabric:runDatagen
         ./gradlew :26.2-fabric:runDatagen
+        ./gradlew :26.3-fabric:runDatagen
 
         # Recipe/advancement JSON (ModRecipeProvider) also comes out of these same two
         # runs, but can't be git-diffed in place like worldgen's - each format group
@@ -65,8 +73,15 @@ runs:
         )
         rm -rf src/main/generated/mojmap/data/emeraldisleflora/recipe src/main/generated/mojmap/data/emeraldisleflora/advancement
 
+        # 26.3-plus also holds the hand-written (not datagen'd) yew shelf advancement.
+        diff -r src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/recipe versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/recipe && \
+        diff -r -x yew_shelf.json src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/advancement versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/advancement || (
+          echo "::error::Generated recipe data doesn't match what's committed in versions/data/26.3-plus. See CONTRIBUTING.md's 'Adding/changing recipes' section and commit the result." && exit 1
+        )
+        rm -rf src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/recipe src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/advancement
+
         git diff --exit-code -- src/main/generated || (
-          echo "::error::Generated worldgen data doesn't match what's committed. Run './gradlew :1.20.1-fabric:runDatagen :26.2-fabric:runDatagen' locally and commit the result." && exit 1
+          echo "::error::Generated worldgen data doesn't match what's committed. Run './gradlew :1.20.1-fabric:runDatagen', ':26.2-fabric:runDatagen' and ':26.3-fabric:runDatagen' locally (one at a time) and commit the result." && exit 1
         )
 
     - name: Build With Gradle

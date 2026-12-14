@@ -14,19 +14,22 @@ import net.minecraft.block.sapling.SaplingGenerator;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.world.gen.feature.ConfiguredFeature;
 /*?} else {*/
-/*import net.minecraft.block.SaplingGenerator;*/
-/*?}*/
+/*import net.minecraft.block.SaplingGenerator;
+*//*?}*/
 /*?} else {*/
 /*import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+/^? if >=26.3 {^/
+/^import net.minecraft.world.level.block.BonemealSource;
+^//^?}^/
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.BlockState;*/
-/*?}*/
+import net.minecraft.world.level.block.state.BlockState;
+*//*?}*/
 
 /**
  * A sapling that's deliberately inert - it plants but never grows via bonemeal or naturally; real
@@ -62,8 +65,8 @@ public class ModSaplingBlock extends SaplingBlock {
     }
 }
 /*?} else {*/
-/*
-public class ModSaplingBlock extends SaplingBlock {
+
+/*public class ModSaplingBlock extends SaplingBlock {
 
     public ModSaplingBlock(AbstractBlock.Settings settings) {
         super(SaplingGenerator.OAK, settings);
@@ -84,11 +87,11 @@ public class ModSaplingBlock extends SaplingBlock {
         return false;
     }
 }
-*/
-/*?}*/
+
+*//*?}*/
 /*?} else {*/
-/*
-public class ModSaplingBlock extends SaplingBlock {
+
+/*public class ModSaplingBlock extends SaplingBlock {
 
     public ModSaplingBlock(BlockBehaviour.Properties settings) {
         super(TreeGrower.OAK, settings);
@@ -99,6 +102,8 @@ public class ModSaplingBlock extends SaplingBlock {
         // Inert for now - see this class's javadoc.
     }
 
+    // 26.3 added a trailing BonemealSource (interaction vs. mob) parameter to both.
+    /^? if <26.3 {^/
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
         return false;
@@ -108,6 +113,17 @@ public class ModSaplingBlock extends SaplingBlock {
     public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
         return false;
     }
+    /^?} else {^/
+    /^@Override
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
+        return false;
+    }
+
+    @Override
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+        return false;
+    }
+    ^//^?}^/
 }
-*/
-/*?}*/
+
+*//*?}*/
