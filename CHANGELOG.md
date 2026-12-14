@@ -7,7 +7,7 @@ Each version's section below is published verbatim as that version's changelog o
 Modrinth (see `publishMods` in `build.gradle.kts`) — write entries with players in
 mind, not as a commit log.
 
-## [Unreleased]
+## [1.7.0] - 2026-12-14
 
 ### Added
 
