@@ -7,6 +7,23 @@ Each version's section below is published verbatim as that version's changelog o
 Modrinth (see `publishMods` in `build.gradle.kts`) — write entries with players in
 mind, not as a commit log.
 
+## [1.7.1] - 2026-12-14
+
+### Added
+
+- The yew shelf is now also available on 1.21.11, not just 26.2 and later.
+- Yew saplings can be placed in flower pots.
+
+### Fixed
+
+- Yew items now count as their vanilla types wherever the game checks: yew planks, logs,
+  leaves, saplings, signs, hanging signs, doors, trapdoors, fences, fence gates, stairs,
+  slabs, buttons, pressure plates and shelves work in recipes and features that accept
+  any item of that type (for example, crafting with any planks, or burning logs into
+  charcoal).
+- Falling leaf particles from yew leaves are dark green instead of grey, and appear less
+  often.
+
 ## [1.7.0] - 2026-12-14
 
 ### Added

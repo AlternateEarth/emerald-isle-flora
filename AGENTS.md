@@ -27,7 +27,7 @@ module trees:
 Mod ID is `emeraldisleflora`; the Java package root is
 `net.alternateearth.emeraldisleflora`. Currently ships four flowers (Bells of Ireland,
 Bluebell, Bog Rosemary, Bulbous Buttercup) each with a bone-meal-grown variant and a
-repeatable harvest mechanic, plus a yew wood set with berries, boats and (26.2+) a shelf.
+repeatable harvest mechanic, plus a yew wood set with berries, boats, a potted sapling and (1.21.11+) a shelf.
 Yew trees don't generate yet and `ModSaplingBlock` is deliberately inert (saplings don't
 grow), so yew is creative-only for now. See README.md's "Current content" for the full
 player-facing feature list. Still a young, actively-growing project, not a finished content pack.
@@ -149,7 +149,7 @@ versions/<target>/             Per-target chiseled output + build directory (gen
 versions/data/<mc-version>/    Checked-in recipe/advancement (and, for two of these
                                 directories, loot-table/tag) JSON, split per format group
                                 rather than per target (1.20.1, 1.21.1, 1.21.11-plus,
-                                1.21.1-plus, 26.2, 26.2-plus, 26.3-plus, 26.4-plus) since
+                                1.21.1-plus, 26.2-plus, 26.3-plus, 26.4-plus) since
                                 the recipe/advancement/loot-table/tag/model schemas each
                                 moved at different points across the matrix - see
                                 CONTRIBUTING.md's "Adding/changing recipes" section.

@@ -87,14 +87,6 @@ val recipeGeneratedResources: String = when {
     else -> "versions/data/1.20.1/src/main/resources"
 }
 
-// Hand-written 26.2-only data that isn't datagen'd (the yew shelf's recipe advancement); 26.3
-// renamed recipe_unlocked's `recipe` to `recipes`, so 26.3-plus carries its own copy.
-val recipe26_2OnlyResources: String? = if (mod.minecraftVersion == "26.2") {
-    "versions/data/26.2/src/main/resources"
-} else {
-    null
-}
-
 // 26.4 made dispenser behaviors data-driven; this overrides vanilla's bone meal behavior list
 // (see ModDispenserBehavior.GrowOrHarvestFlowerBehavior).
 val dispenseBehaviorResources: String? = if (mcAtLeast("26.4")) {
@@ -191,7 +183,7 @@ if (mod.isFabric) {
 
 // These aren't covered by Stonecraft's ForgeLike auto-add, so every loader needs them added explicitly.
 // Deduplicated by directory value since they often resolve to the same path.
-listOfNotNull(recipeGeneratedResources, recipe26_2OnlyResources, lootTableResources, tagResources, signBlockAssetResources, dispenseBehaviorResources).distinct().forEach {
+listOfNotNull(recipeGeneratedResources, lootTableResources, tagResources, signBlockAssetResources, dispenseBehaviorResources).distinct().forEach {
     sourceSets.main {
         resources.srcDir(rootProject.layout.projectDirectory.dir(it))
     }

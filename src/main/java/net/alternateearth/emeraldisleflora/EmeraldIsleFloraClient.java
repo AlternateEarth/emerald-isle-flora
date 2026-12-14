@@ -30,6 +30,7 @@ import net.minecraft.client.render.RenderLayer;
 /*?} else {*/
 /*import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
 import net.minecraft.client.render.BlockRenderLayer;
+import net.minecraft.client.render.block.entity.ShelfBlockEntityRenderer;
 */
 /*?}*/
 /*?} else {*/
@@ -88,6 +89,7 @@ import net.minecraft.util.Identifier;*/
 /*?}*/
 /*? if forgeLike && >=1.21.11 && <26.2 {*/
 /*import net.alternateearth.emeraldisleflora.registry.ModEntities;
+import net.minecraft.client.render.block.entity.ShelfBlockEntityRenderer;
 import net.minecraft.client.render.entity.BoatEntityRenderer;
 import net.minecraft.client.render.entity.model.BoatEntityModel;
 import net.minecraft.client.render.entity.model.EntityModelLayer;
@@ -153,6 +155,7 @@ public class EmeraldIsleFloraClient implements ClientModInitializer {
 		//---------------------------Wood---------------------------
 		putCutout(ModBlocks.YEW_LEAVES);
 		putCutout(ModBlocks.YEW_SAPLING);
+		putCutout(ModBlocks.POTTED_YEW_SAPLING);
 		putCutout(ModBlocks.YEW_DOOR);
 		putCutout(ModBlocks.YEW_TRAPDOOR);
 		/*?}*/
@@ -162,6 +165,9 @@ public class EmeraldIsleFloraClient implements ClientModInitializer {
 		/*? if <26.2 {*/
 		BlockEntityRendererRegistry.register(ModBlockEntities.YEW_SIGN, SignBlockEntityRenderer::new);
 		BlockEntityRendererRegistry.register(ModBlockEntities.YEW_HANGING_SIGN, HangingSignBlockEntityRenderer::new);
+		/*? if >=1.21.11 {*/
+		/*BlockEntityRendererRegistry.register(ModBlockEntities.YEW_SHELF, ShelfBlockEntityRenderer::new);*/
+		/*?}*/
 		/*?} else {*/
 		
 		/*// 26.4: renderers are registry entries now (BuiltInClientRegistries), keyed by the
@@ -252,6 +258,7 @@ public class EmeraldIsleFloraClient implements ClientModInitializer {
 	public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
 		event.registerBlockEntityRenderer(ModBlockEntities.YEW_SIGN, SignBlockEntityRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.YEW_HANGING_SIGN, HangingSignBlockEntityRenderer::new);
+		event.registerBlockEntityRenderer(ModBlockEntities.YEW_SHELF, ShelfBlockEntityRenderer::new);
 		event.registerEntityRenderer(ModEntities.YEW_BOAT, context -> new BoatEntityRenderer(context, new EntityModelLayer(Identifier.of(EmeraldIsleFlora.MOD_ID, "boat/yew"), "main")));
 		event.registerEntityRenderer(ModEntities.YEW_CHEST_BOAT, context -> new BoatEntityRenderer(context, new EntityModelLayer(Identifier.of(EmeraldIsleFlora.MOD_ID, "chest_boat/yew"), "main")));
 	}

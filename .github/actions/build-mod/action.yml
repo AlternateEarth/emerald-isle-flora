@@ -67,14 +67,14 @@ runs:
         )
         rm -rf src/main/generated/yarn/data/emeraldisleflora/recipes src/main/generated/yarn/data/emeraldisleflora/advancements
 
-        diff -r src/main/generated/mojmap/data/emeraldisleflora/recipe versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora/recipe && \
-        diff -r src/main/generated/mojmap/data/emeraldisleflora/advancement versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora/advancement || (
+        diff -r -x yew_shelf.json src/main/generated/mojmap/data/emeraldisleflora/recipe versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora/recipe && \
+        diff -r -x yew_shelf.json src/main/generated/mojmap/data/emeraldisleflora/advancement versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora/advancement || (
           echo "::error::Generated recipe data doesn't match what's committed in versions/data/1.21.11-plus. See CONTRIBUTING.md's 'Adding/changing recipes' section and commit the result." && exit 1
         )
         rm -rf src/main/generated/mojmap/data/emeraldisleflora/recipe src/main/generated/mojmap/data/emeraldisleflora/advancement
 
-        # 26.3-plus also holds the hand-written (not datagen'd) yew shelf advancement.
-        diff -r src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/recipe versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/recipe && \
+        # 1.21.11-plus and 26.3-plus also hold the hand-written (not datagen'd) yew shelf recipe and advancement.
+        diff -r -x yew_shelf.json src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/recipe versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/recipe && \
         diff -r -x yew_shelf.json src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/advancement versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/advancement || (
           echo "::error::Generated recipe data doesn't match what's committed in versions/data/26.3-plus. See CONTRIBUTING.md's 'Adding/changing recipes' section and commit the result." && exit 1
         )

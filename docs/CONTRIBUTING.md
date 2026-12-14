@@ -174,28 +174,26 @@ mv src/main/generated/yarn/data/emeraldisleflora/recipes versions/data/1.20.1/sr
 mv src/main/generated/yarn/data/emeraldisleflora/advancements versions/data/1.20.1/src/main/resources/data/emeraldisleflora/advancements
 
 ./gradlew :26.2-fabric:runDatagen
-rm -rf versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora/{recipe,advancement}
+find versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora/{recipe,advancement} -type f ! -name yew_shelf.json -delete
 mkdir -p versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora
-mv src/main/generated/mojmap/data/emeraldisleflora/recipe versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora/recipe
-mv src/main/generated/mojmap/data/emeraldisleflora/advancement versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora/advancement
+cp -r src/main/generated/mojmap/data/emeraldisleflora/{recipe,advancement} versions/data/1.21.11-plus/src/main/resources/data/emeraldisleflora/
+rm -rf src/main/generated/mojmap/data/emeraldisleflora/{recipe,advancement}
 
 ./gradlew :26.3-fabric:runDatagen
-rm -rf versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/recipe
-find versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/advancement -type f ! -name yew_shelf.json -delete
+find versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/{recipe,advancement} -type f ! -name yew_shelf.json -delete
 mkdir -p versions/data/26.3-plus/src/main/resources/data/emeraldisleflora
-mv src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/recipe versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/recipe
-cp -r src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/advancement versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/
-rm -rf src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/advancement
+cp -r src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/{recipe,advancement} versions/data/26.3-plus/src/main/resources/data/emeraldisleflora/
+rm -rf src/main/generated/mojmap-26.3-plus/data/emeraldisleflora/{recipe,advancement}
 ```
 
 26.3+ is its own recipe-format group because 26.3 made brewing recipe-driven
 (`minecraft:brewing` recipes, emitted by `ModRecipeProvider`'s `offerBrewingRecipes()` via
 `FabricBrewingProvider` - there's no Java brewing registration on 26.3+ any more, see
 `util/ModBrewing.java`) and renamed the `recipe_unlocked` advancement trigger's `recipe`
-field to `recipes`. The yew shelf's recipe/advancement are hand-written, not datagen'd
-(`versions/data/26.2-plus` for the recipe; `versions/data/26.2` and `versions/data/26.3-plus`
-for the two advancement formats), which is why the 26.3-plus advancement step above keeps
-`yew_shelf.json`.
+field to `recipes`. The yew shelf (1.21.11+) has a hand-written recipe and advancement,
+not datagen'd: one copy in `versions/data/1.21.11-plus` (1.21.11 and 26.2) and one in
+`versions/data/26.3-plus` (with the advancement's `recipes` field), which is why the steps
+above keep `yew_shelf.json`. Its `wooden_shelves` tags are split the same way.
 
 If a re-run doesn't recreate the recipe/advancement directories (e.g. after you've already
 moved them out once), that's Fabric's datagen cache (`src/main/generated/<tree>/.cache`,
