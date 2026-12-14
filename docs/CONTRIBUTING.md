@@ -18,8 +18,10 @@ not repeated here so the two docs can't drift out of sync with each other.
 If you open this project in **IntelliJ IDEA** (recommended — this is what Fabric's
 tooling is best tested against) or VS Code with the Java + Gradle extensions, importing
 the project via Gradle will create one `Minecraft Client`/`Minecraft Server` run
-configuration pair **per target** (e.g. `1.21.11-fabric runClient`), not just one. Make
-sure your IDE's project SDK is JDK 21.
+configuration pair **per target** (e.g. `1.21.11-fabric runClient`), not just one. Set your IDE's **Gradle JVM** to JDK 25
+(Gradle itself needs it), and the project SDK to match the active target's Java version:
+17 for 1.20.1, 21 for 1.21.x, 25 for 26.x. Gradle picks each target's compile toolchain on
+its own, so the project SDK only affects the editor.
 
 Your IDE's code-completion/navigation for `src/main/java` follows whichever version is
 currently **active** — set via `stonecutter active "<target>"` in
@@ -319,6 +321,16 @@ confirmed vanilla itself doesn't even ship a `bee_attractive` tag file at 1.21.1
 
 ## Adding/changing compostable items
 
+> **26.3+ works differently from everything below.** 26.3 removed
+> `ComposterBlock.COMPOSTABLES` and NeoForge's `compostables` data map, and made composting
+> an item property: `Item.Properties#compostable(...)`, keyed by a `ContextIntProvider`.
+> `ModBlocks.compostChance(block)` picks the key for each block, and both loaders' item
+> registration apply it. Vanilla has a preset for 65%; the 95% grown-flower chance isn't one,
+> so it ships as data in
+> `versions/data/26.3-plus/.../context_int_provider/compostable/grown_flower.json`. If you
+> add a compostable item, add it to `compostChance(...)` as well as to the older paths
+> below. The rest of this section applies to 1.20.1 through 26.2.
+
 Composting is registered in `ModBlocks.registerComposting()` by writing directly into
 vanilla's `ComposterBlock.ITEM_TO_LEVEL_INCREASE_CHANCE`/`COMPOSTABLES` static field
 (same field, renamed at 26.2 - see the version-rename table already in this file).
@@ -326,7 +338,7 @@ Fabric and (old, 1.20.1) Forge both still read straight from this field at compo
 time - confirmed by decompiling `ComposterBlock`'s real `useOnBlock`/`insertItem`/
 `addItem` methods in both loaders' shipped jars, neither patches it.
 
-NeoForge is different on **every** version this mod targets (1.21.1, 1.21.11, 26.2):
+NeoForge is different on every version from 1.21.1 to 26.2:
 NeoForge patches `ComposterBlock` to deprecate that field and read exclusively from its
 own `neoforge:compostables` data map instead - confirmed by decompiling NeoForge's own
 `ComposterBlock.java.patch` for all three versions (byte-for-byte identical patch

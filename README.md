@@ -30,6 +30,14 @@ Four decorative flowers, each with the same shape of mechanic:
 - Potted Standard Flower
 - Potted Grown Flower (Place Grown Flower or Bonemeal Potted Standard Flower)
 
+### Yew
+
+A full yew wood set: logs, wood, stripped logs and wood, planks, stairs, slabs, fences, fence gates, doors, trapdoors, pressure plates, buttons, signs, hanging signs, boats and chest boats. On 26.2 and later there's also a yew shelf.
+
+Yew leaves drop yew saplings and **yew berries**. The berries are poisonous to eat, and brewing them into an Awkward Potion makes a Potion of Poison.
+
+Yew trees don't generate in the world yet, and yew saplings don't grow into trees yet, so for now the yew set is only available in Creative.
+
 ### Notes
 Flowers and their grown variants are tagged with vanilla's `flowers`/`small_flowers` tags (block and item), and potted variants with `flower_pots`.
 
@@ -69,7 +77,7 @@ From the project root:
 gradlew.bat build
 ```
 
-This builds **every target in the matrix above** in one invocation - Stonecutter fans `build` out across all 8 subprojects automatically. To build just one target:
+This builds **every target in the matrix above** in one invocation - Stonecutter fans `build` out across all 12 subprojects automatically. To build just one target:
 
 ```bash
 ./gradlew :1.21.11-fabric:build

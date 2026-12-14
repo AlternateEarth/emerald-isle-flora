@@ -25,10 +25,12 @@ module trees:
 | 26.4      | Fabric, NeoForge |
 
 Mod ID is `emeraldisleflora`; the Java package root is
-`net.alternateearth.emeraldisleflora`. Currently ships three flowers (Bells of Ireland,
-Bog Rosemary, Bulbous Buttercup) each with a bone-meal-grown variant and a repeatable
-harvest mechanic — see README.md's "Current content" for the full player-facing feature
-list. Still a young, actively-growing project, not a finished content pack.
+`net.alternateearth.emeraldisleflora`. Currently ships four flowers (Bells of Ireland,
+Bluebell, Bog Rosemary, Bulbous Buttercup) each with a bone-meal-grown variant and a
+repeatable harvest mechanic, plus a yew wood set with berries, boats and (26.2+) a shelf.
+Yew trees don't generate yet and `ModSaplingBlock` is deliberately inert (saplings don't
+grow), so yew is creative-only for now. See README.md's "Current content" for the full
+player-facing feature list. Still a young, actively-growing project, not a finished content pack.
 
 Gradle itself must run on JDK 25 (Stonecraft 1.15+, which added the 26.3/26.4 pack formats,
 requires it, along with Stonecutter 0.10 and Gradle 9.7+). JDKs 17 and 21 must also be
@@ -49,7 +51,7 @@ This is **not** a classic Architectury `common`/`fabric`/`forge` split with sepa
 module source sets. There is exactly **one** copy of the source
 (`src/main/java`, `src/main/resources`), written using every Minecraft-version/loader
 name it will ever need to compile as, gated behind Stonecutter comment directives. At
-build time, Stonecutter *chisels* that one source tree into 8 separate, fully-resolved
+build time, Stonecutter *chisels* that one source tree into 12 separate, fully-resolved
 copies under `versions/<target>/build/generated/stonecutter/`, one per row above (e.g.
 `versions/1.21.11-fabric/`), and Loom builds each independently.
 
@@ -123,7 +125,7 @@ on yet.
 
 ```
 src/main/java/...              All Java code — common AND client-only, in one source set,
-                                Stonecutter-conditioned for all 8 targets at once.
+                                Stonecutter-conditioned for all 12 targets at once.
 src/main/resources/            fabric.mod.json, mods.toml/neoforge.mods.toml, lang files,
                                 textures, models, data - shared across all targets. A few
                                 files are further templated with ${...}/@TOKEN@ tokens
@@ -209,7 +211,7 @@ Current package contents:
   is a **deliberate** behavior choice, not an oversight — mobs can spawn on/in a grown
   flower. If you didn't intend that when reusing this class for a different flower,
   override it back), and `ModConfiguredFeatures`/`ModPlacedFeatures` (natural-worldgen
-  registration for all three flowers, consumed both by the checked-in datagen JSON at
+  registration for all four flowers, consumed both by the checked-in datagen JSON at
   runtime and by `ModWorldGen`'s Fabric biome-injection below).
 - `net.alternateearth.emeraldisleflora.data` — `ModWorldGenerator` (Fabric-only datagen
   provider; serializes `ModConfiguredFeatures`/`ModPlacedFeatures` into the checked-in

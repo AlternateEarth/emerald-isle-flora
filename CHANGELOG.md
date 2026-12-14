@@ -11,6 +11,13 @@ mind, not as a commit log.
 
 ### Added
 
+- A yew wood set: logs, wood, stripped logs and wood, planks, stairs, slabs, fences, fence
+  gates, doors, trapdoors, pressure plates, buttons, signs, hanging signs, boats and chest
+  boats, plus a yew shelf on 26.2 and later.
+- Yew berries, dropped by yew leaves. They're poisonous to eat, and brewing them into an
+  Awkward Potion makes a Potion of Poison.
+- Yew trees don't generate in the world yet, and yew saplings don't grow into trees yet,
+  so for now the yew set is only available in Creative.
 - Support for Minecraft 26.3 and 26.4, on both Fabric and NeoForge. NeoForge for 26.4 is
   still in beta, so treat that build as a preview.
 - The in-game config screen (via Mod Menu and Cloth Config) is now available on Fabric
