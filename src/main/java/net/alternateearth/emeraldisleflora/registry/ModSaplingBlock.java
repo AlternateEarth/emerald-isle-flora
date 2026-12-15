@@ -2,16 +2,11 @@ package net.alternateearth.emeraldisleflora.registry;
 
 /*? if <26.2 {*/
 import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.BlockState;
 import net.minecraft.block.SaplingBlock;
 /*? if <1.21 {*/
 import net.minecraft.block.sapling.SaplingGenerator;
 import net.minecraft.registry.RegistryKey;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldView;
 import net.minecraft.world.gen.feature.ConfiguredFeature;
 /*?} else {*/
 /*import java.util.Optional;
@@ -78,7 +73,7 @@ public class ModSaplingBlock extends SaplingBlock {
         Optional.empty()
     );
     /^?} else if <26.4 {^/
-    private static final TreeGrower YEW = new TreeGrower(
+    /^private static final TreeGrower YEW = new TreeGrower(
         "emeraldisleflora:yew",
         WeightedList.of(ModConfiguredFeatures.YEW_TREE_TALL_NARROW_KEY),
         WeightedList.of(),
@@ -86,7 +81,7 @@ public class ModSaplingBlock extends SaplingBlock {
         ModConfiguredFeatures.YEW_TREE_TALL_NARROW_KEY
     );
     ^//^?} else {^/
-    private static final TreeGrower YEW = new TreeGrower(
+    /^private static final TreeGrower YEW = new TreeGrower(
         WeightedList.of(ModConfiguredFeatures.YEW_TREE_TALL_NARROW_KEY),
         WeightedList.of(),
         WeightedList.of(),
