@@ -110,6 +110,16 @@ gradlew.bat :1.21.11-fabric:runClient
 ./gradlew runDatagenWithCleanup           # Regenerate all the checked-in data from code, then move recipes/advancements into versions/data
 ```
 
+## AI Disclosure
+
+This mod is developed with help from AI. It has been used to:
+
+- write and port code around the multi-version, multi-loader setup and support for newer Minecraft versions
+- write and update documentation (this README, CONTRIBUTING.md, AGENTS.md and the changelog) and pull request descriptions
+- review changes and track down bugs
+
+The maintainer directs the work, reviews all changes and play-tests changes manually before each release.
+
 ## License
 
 Released under the [MIT License](LICENSE).
