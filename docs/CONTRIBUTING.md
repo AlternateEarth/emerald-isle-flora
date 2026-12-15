@@ -120,7 +120,7 @@ same pattern:
    it, including the recipe clean-up described under "Adding/changing recipes" below:
 
    ```bash
-   scripts/datagen.sh
+   ./gradlew runDatagenWithCleanup
    ```
 
    It runs these three, one after another, clearing each tree first so the output is
@@ -173,8 +173,8 @@ them — confirmed by inspecting the real per-provider cache manifest Fabric wri
 `generated/.cache/`, not assumed. Each recipe-format group therefore gets its own
 permanently-separate directory, populated by running datagen into the *shared* directory
 as normal and then relocating just the recipe output out into its own directory.
-`scripts/datagen.sh` does all of this; these are the steps it runs, if you need to do one
-by hand:
+`./gradlew runDatagenWithCleanup` (defined in `stonecutter.gradle.kts`) does all of this;
+these are the steps it runs, if you need to do one by hand:
 
 ```bash
 ./gradlew :1.20.1-fabric:runDatagen
@@ -208,7 +208,7 @@ above keep `yew_shelf.json`. Its `wooden_shelves` tags are split the same way.
 If a re-run doesn't recreate the recipe/advancement directories (e.g. after you've already
 moved them out once), that's Fabric's datagen cache (`src/main/generated/<tree>/.cache`,
 gitignored) treating the unchanged output as already written. Delete that `.cache`
-directory and run datagen again. (`scripts/datagen.sh` deletes each tree, `.cache` included, before
+directory and run datagen again. (`runDatagenWithCleanup` deletes each tree, `.cache` included, before
 regenerating it, so it never hits this.)
 
 `src/main/generated/yarn`/`mojmap` should end up containing only
@@ -237,6 +237,12 @@ written. Don't repeat this by hand again for a future format group without simil
 solid confirmation of the exact target schema first - `ModRecipeProvider`'s doc comment
 has the full per-branch reasoning. Revisit with a real `runDatagen` run for these two if
 the Fabric API bug is ever fixed upstream.
+
+> **Update (December 2026):** `:1.21.1-fabric:runDatagen` and `:1.21.11-fabric:runDatagen`
+> both run successfully now, and their worldgen output matches `src/main/generated/yarn`.
+> Their recipe/advancement output is *not* identical to the hand-derived copies (for
+> example, generated recipes carry `"category"` and `"count": 1` fields the copies
+> leave out), so the two directories haven't been switched over to generated output yet.
 
 ## Adding/changing loot tables
 

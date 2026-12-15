@@ -106,7 +106,8 @@ gradlew.bat :1.21.11-fabric:runClient
 ./gradlew :1.21.11-fabric:build           # Build Minecraft 1.21.11 for Fabric
 ./gradlew :1.21.11-fabric:runClient       # Run test client for Minecraft 1.21.11 for Fabric
 ./gradlew :1.21.11-fabric:deployToPrism   # Deploy mod to 1.21.11-fabric Prism instance
-scripts/datagen.sh                        # Regenerate all the data that comes from code (worldgen, recipes, advancements)
+./gradlew :1.21.11-fabric:runDatagen      # Regenerate the Data that comes from code for Minecraft 1.21.11 for Fabric
+./gradlew runDatagenWithCleanup           # Regenerate all the checked-in data from code, then move recipes/advancements into versions/data
 ```
 
 ## License

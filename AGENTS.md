@@ -292,7 +292,7 @@ Data-driven content lives under two roots, following vanilla's own layout:
 - **Natural worldgen**: add the configured/placed feature to `ModConfiguredFeatures`/
   `ModPlacedFeatures`, wire the biome injection into `ModWorldGen` (Fabric) *and* the
   matching declarative JSON under `data/emeraldisleflora/{forge,neoforge}/biome_modifier/`,
-  then regenerate the checked-in datagen JSON with `scripts/datagen.sh` (see
+  then regenerate the checked-in datagen JSON with `./gradlew runDatagenWithCleanup` (see
   CONTRIBUTING.md) — all data-consuming
   targets read the checked-in JSON at runtime, not the bootstrap methods directly, so a
   stale/missing regen is a silent, no-compile-error content bug.
@@ -404,4 +404,5 @@ or a green `./gradlew build` alone.
   correct, just-regenerated
   committed files when run in parallel (`org.gradle.parallel=true` is on for this
   project). Regenerate one target per generated tree, not the whole matrix:
-  `scripts/datagen.sh` does exactly that, one run at a time — see CONTRIBUTING.md.
+  `./gradlew runDatagenWithCleanup` (defined in `stonecutter.gradle.kts`) does exactly
+  that, one run at a time — see CONTRIBUTING.md.
