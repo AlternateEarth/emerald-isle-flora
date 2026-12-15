@@ -32,9 +32,10 @@ Yew saplings grow into one tree shape (Tall & Narrow, `yew_tree_tall_narrow`) th
 player-facing feature list. Still a young, actively-growing project, not a finished content pack.
 
 Gradle itself must run on JDK 25 (Stonecraft 1.15+, which added the 26.3/26.4 pack formats,
-requires it, along with Stonecutter 0.10 and Gradle 9.7+). JDKs 17 and 21 must also be
-installed, for the 1.20.1-forge and 1.21.x compile toolchains — see `README.md`'s
-"Requirements" for details.
+requires it, along with Stonecutter 0.10 and Gradle 9.7+). The 1.20.1-forge and 1.21.x
+compile toolchains need JDKs 17 and 21; Gradle uses installed ones, or downloads them through
+the Foojay toolchain resolver in `settings.gradle.kts` — see `README.md`'s "Requirements"
+for details.
 
 Stonecutter 0.10 writes disabled-block delimiters slightly differently from 0.9
 (`...last line\n*//*?}*/` rather than `...last line*/\n/*?}*/`). Both forms work. Switching

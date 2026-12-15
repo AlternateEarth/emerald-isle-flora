@@ -62,7 +62,7 @@ See [CONTRIBUTING.md](docs/CONTRIBUTING.md)
 ## Requirements
 
 - **JDK 25** to run the Gradle tooling itself (Stonecraft 1.15+ requires it), on `JAVA_HOME` or configured via `org.gradle.java.home`.
-- **JDKs 17 and 21** installed alongside it, for the older targets' compile toolchains (Forge 1.20.1 uses 17, 1.21.x uses 21, 26.x uses 25). Gradle finds installed JDKs automatically; it doesn't download them for you.
+- **JDKs 17 and 21** for the older targets' compile toolchains (Forge 1.20.1 uses 17, 1.21.x uses 21, 26.x uses 25). Gradle uses them if they're installed, and otherwise downloads them itself the first time it needs them (through the Foojay toolchain resolver in `settings.gradle.kts`), so installing them is optional.
 - No local Gradle install needed - this project includes the Gradle Wrapper (`gradlew` / `gradlew.bat`), which downloads the exact Gradle version this project expects (9.9.4) the first time you run it.
 
 ## Building the mod
