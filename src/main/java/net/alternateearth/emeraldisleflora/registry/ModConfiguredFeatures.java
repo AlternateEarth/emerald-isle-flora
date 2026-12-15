@@ -21,7 +21,7 @@ import net.minecraft.world.gen.feature.RandomPatchFeatureConfig;
 import net.minecraft.world.gen.feature.SimpleBlockFeatureConfig;
 import net.minecraft.world.gen.feature.TreeFeatureConfig;
 import net.minecraft.world.gen.feature.size.TwoLayersFeatureSize;
-import net.minecraft.world.gen.foliage.BlobFoliagePlacer;
+import net.minecraft.world.gen.foliage.LargeOakFoliagePlacer;
 import net.minecraft.world.gen.stateprovider.BlockStateProvider;
 import net.minecraft.world.gen.stateprovider.WeightedBlockStateProvider;
 import net.minecraft.world.gen.trunk.StraightTrunkPlacer;
@@ -47,7 +47,7 @@ import net.minecraft.world.level.levelgen.feature.TreeFeature;
 ^//^?}^/
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
-import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.FancyFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
@@ -182,9 +182,9 @@ public class ModConfiguredFeatures {
             Feature.TREE,
             new TreeFeatureConfig.Builder(
                 BlockStateProvider.of(ModBlocks.YEW_LOG),
-                new StraightTrunkPlacer(8, 3, 2),
+                new StraightTrunkPlacer(11, 2, 1),
                 BlockStateProvider.of(ModBlocks.YEW_LEAVES),
-                new BlobFoliagePlacer(ConstantIntProvider.create(2), ConstantIntProvider.create(0), 5),
+                new LargeOakFoliagePlacer(ConstantIntProvider.create(2), ConstantIntProvider.create(0), 8),
                 new TwoLayersFeatureSize(1, 0, 1)
             ).build()
         );
@@ -257,9 +257,9 @@ public class ModConfiguredFeatures {
             Feature.TREE,
             new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(ModBlocks.YEW_LOG),
-                new StraightTrunkPlacer(8, 3, 2),
+                new StraightTrunkPlacer(11, 2, 1),
                 BlockStateProvider.simple(ModBlocks.YEW_LEAVES),
-                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 5),
+                new FancyFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 8),
                 new TwoLayersFeatureSize(1, 0, 1),
                 TreeConfiguration.defaultPlaceBelowTreeTrunkProvider(biomes)
             ).build()
@@ -302,9 +302,9 @@ public class ModConfiguredFeatures {
         // Tall & Narrow Yew Tree
         context.register(YEW_TREE_TALL_NARROW_KEY, new TreeFeature.Builder(
             BlockStateProvider.of(ModBlocks.YEW_LOG),
-            new StraightTrunkPlacer(8, 3, 2),
+            new StraightTrunkPlacer(11, 2, 1),
             BlockStateProvider.of(ModBlocks.YEW_LEAVES),
-            new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 5),
+            new FancyFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 8),
             new TwoLayersFeatureSize(1, 0, 1),
             stateProviders.getOrThrow(BlockStateProviders.SOIL_BENEATH_TREE)
         ).build());
