@@ -28,14 +28,14 @@ Mod ID is `emeraldisleflora`; the Java package root is
 `net.alternateearth.emeraldisleflora`. Currently ships four flowers (Bells of Ireland,
 Bluebell, Bog Rosemary, Bulbous Buttercup) each with a bone-meal-grown variant and a
 repeatable harvest mechanic, plus a yew wood set with berries, boats, a potted sapling and (1.21.11+) a shelf.
-Yew trees don't generate yet and `ModSaplingBlock` is deliberately inert (saplings don't
-grow), so yew is creative-only for now. See README.md's "Current content" for the full
+Yew saplings grow into one tree shape (Tall & Narrow, `yew_tree_tall_narrow`) through vanilla's sapling logic: `ModSaplingBlock` only supplies the grower. The same tree generates rarely in forests and flower forests (the `yew_tree_forest` placed feature). See README.md's "Current content" for the full
 player-facing feature list. Still a young, actively-growing project, not a finished content pack.
 
 Gradle itself must run on JDK 25 (Stonecraft 1.15+, which added the 26.3/26.4 pack formats,
-requires it, along with Stonecutter 0.10 and Gradle 9.7+). JDKs 17 and 21 must also be
-installed, for the 1.20.1-forge and 1.21.x compile toolchains — see `README.md`'s
-"Requirements" for details.
+requires it, along with Stonecutter 0.10 and Gradle 9.7+). The 1.20.1-forge and 1.21.x
+compile toolchains need JDKs 17 and 21; Gradle uses installed ones, or downloads them through
+the Foojay toolchain resolver in `settings.gradle.kts` — see `README.md`'s "Requirements"
+for details.
 
 Stonecutter 0.10 writes disabled-block delimiters slightly differently from 0.9
 (`...last line\n*//*?}*/` rather than `...last line*/\n/*?}*/`). Both forms work. Switching
@@ -211,8 +211,9 @@ Current package contents:
   is a **deliberate** behavior choice, not an oversight — mobs can spawn on/in a grown
   flower. If you didn't intend that when reusing this class for a different flower,
   override it back), and `ModConfiguredFeatures`/`ModPlacedFeatures` (natural-worldgen
-  registration for all four flowers, consumed both by the checked-in datagen JSON at
-  runtime and by `ModWorldGen`'s Fabric biome-injection below).
+  registration for all four flowers and the yew tree, which saplings also grow, consumed
+  both by the checked-in datagen JSON at runtime and by `ModWorldGen`'s Fabric
+  biome-injection below).
 - `net.alternateearth.emeraldisleflora.data` — `ModWorldGenerator` (Fabric-only datagen
   provider; serializes `ModConfiguredFeatures`/`ModPlacedFeatures` into the checked-in
   JSON under `src/main/generated`).
@@ -291,7 +292,8 @@ Data-driven content lives under two roots, following vanilla's own layout:
 - **Natural worldgen**: add the configured/placed feature to `ModConfiguredFeatures`/
   `ModPlacedFeatures`, wire the biome injection into `ModWorldGen` (Fabric) *and* the
   matching declarative JSON under `data/emeraldisleflora/{forge,neoforge}/biome_modifier/`,
-  then regenerate the checked-in datagen JSON (see CONTRIBUTING.md) — all data-consuming
+  then regenerate the checked-in datagen JSON with `./gradlew runDatagenWithCleanup` (see
+  CONTRIBUTING.md) — all data-consuming
   targets read the checked-in JSON at runtime, not the bootstrap methods directly, so a
   stale/missing regen is a silent, no-compile-error content bug.
 - **Mixins**: none exist yet. If you need one, create
@@ -401,5 +403,6 @@ or a green `./gradlew build` alone.
   Fabric's own stale-file-cleanup tracking cache — confirmed to actually delete the
   correct, just-regenerated
   committed files when run in parallel (`org.gradle.parallel=true` is on for this
-  project). Regenerate one target per side of the Yarn/Mojmap split, not the whole
-  matrix — see CONTRIBUTING.md.
+  project). Regenerate one target per generated tree, not the whole matrix:
+  `./gradlew runDatagenWithCleanup` (defined in `stonecutter.gradle.kts`) does exactly
+  that, one run at a time — see CONTRIBUTING.md.

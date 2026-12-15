@@ -45,6 +45,8 @@ public final class ModWorldGen {
         addFeature(BiomeKeys.MEADOW, "patch_bulbous_buttercup_meadow");
         addFeature(BiomeKeys.FOREST, "patch_bluebell_forest");
         addFeature(BiomeKeys.FLOWER_FOREST, "patch_bluebell_flower_forest");
+        addFeature(BiomeKeys.FOREST, "yew_tree_forest");
+        addFeature(BiomeKeys.FLOWER_FOREST, "yew_tree_forest");
         /*?} else {*/
         /*
         addFeature(Biomes.PLAINS, "patch_bells_of_ireland_plains");
@@ -56,6 +58,8 @@ public final class ModWorldGen {
         addFeature(Biomes.MEADOW, "patch_bulbous_buttercup_meadow");
         addFeature(Biomes.FOREST, "patch_bluebell_forest");
         addFeature(Biomes.FLOWER_FOREST, "patch_bluebell_flower_forest");
+        addFeature(Biomes.FOREST, "yew_tree_forest");
+        addFeature(Biomes.FLOWER_FOREST, "yew_tree_forest");
         */
         /*?}*/
 

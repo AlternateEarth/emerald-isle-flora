@@ -36,7 +36,7 @@ A full yew wood set: logs, wood, stripped logs and wood, planks, stairs, slabs, 
 
 Yew saplings can be placed in flower pots. Yew leaves drop yew saplings and **yew berries**. The berries are poisonous to eat, and brewing them into an Awkward Potion makes a Potion of Poison.
 
-Yew trees don't generate in the world yet, and yew saplings don't grow into trees yet, so for now the yew set is only available in Creative.
+Yew trees grow now and then in forests and flower forests. Yew saplings grow into yew trees, just like oak saplings: on their own over time, or faster with bone meal.
 
 ### Notes
 Flowers and their grown variants are tagged with vanilla's `flowers`/`small_flowers` tags (block and item), and potted variants with `flower_pots`.
@@ -62,7 +62,7 @@ See [CONTRIBUTING.md](docs/CONTRIBUTING.md)
 ## Requirements
 
 - **JDK 25** to run the Gradle tooling itself (Stonecraft 1.15+ requires it), on `JAVA_HOME` or configured via `org.gradle.java.home`.
-- **JDKs 17 and 21** installed alongside it, for the older targets' compile toolchains (Forge 1.20.1 uses 17, 1.21.x uses 21, 26.x uses 25). Gradle finds installed JDKs automatically; it doesn't download them for you.
+- **JDKs 17 and 21** for the older targets' compile toolchains (Forge 1.20.1 uses 17, 1.21.x uses 21, 26.x uses 25). Gradle uses them if they're installed, and otherwise downloads them itself the first time it needs them (through the Foojay toolchain resolver in `settings.gradle.kts`), so installing them is optional.
 - No local Gradle install needed - this project includes the Gradle Wrapper (`gradlew` / `gradlew.bat`), which downloads the exact Gradle version this project expects (9.9.4) the first time you run it.
 
 ## Building the mod
@@ -107,6 +107,7 @@ gradlew.bat :1.21.11-fabric:runClient
 ./gradlew :1.21.11-fabric:runClient       # Run test client for Minecraft 1.21.11 for Fabric
 ./gradlew :1.21.11-fabric:deployToPrism   # Deploy mod to 1.21.11-fabric Prism instance
 ./gradlew :1.21.11-fabric:runDatagen      # Regenerate the Data that comes from code for Minecraft 1.21.11 for Fabric
+./gradlew runDatagenWithCleanup           # Regenerate all the checked-in data from code, then move recipes/advancements into versions/data
 ```
 
 ## License

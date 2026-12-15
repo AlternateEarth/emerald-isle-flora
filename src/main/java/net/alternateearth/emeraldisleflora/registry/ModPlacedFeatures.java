@@ -16,6 +16,7 @@ import net.minecraft.world.gen.placementmodifier.BiomePlacementModifier;
 import net.minecraft.world.gen.placementmodifier.PlacementModifier;
 import net.minecraft.world.gen.placementmodifier.RarityFilterPlacementModifier;
 import net.minecraft.world.gen.placementmodifier.SquarePlacementModifier;
+import net.minecraft.world.gen.placementmodifier.SurfaceWaterDepthFilterPlacementModifier;
 /*?} else {*/
 /*import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -38,6 +39,7 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
+import net.minecraft.world.level.levelgen.placement.SurfaceWaterDepthFilter;
 */
 /*?}*/
 
@@ -55,6 +57,8 @@ public class ModPlacedFeatures {
 
     public static final RegistryKey<PlacedFeature> PATCH_BLUEBELL_FOREST_KEY = registerKey("patch_bluebell_forest");
     public static final RegistryKey<PlacedFeature> PATCH_BLUEBELL_FLOWER_FOREST_KEY = registerKey("patch_bluebell_flower_forest");
+
+    public static final RegistryKey<PlacedFeature> YEW_TREE_FOREST_KEY = registerKey("yew_tree_forest");
     /*?} else {*/
     /*public static final ResourceKey<PlacedFeature> PATCH_BELLS_OF_IRELAND_MEADOW_KEY = registerKey("patch_bells_of_ireland_meadow");
     public static final ResourceKey<PlacedFeature> PATCH_BELLS_OF_IRELAND_PLAINS_KEY = registerKey("patch_bells_of_ireland_plains");
@@ -67,7 +71,9 @@ public class ModPlacedFeatures {
     public static final ResourceKey<PlacedFeature> PATCH_BULBOUS_BUTTERCUP_MEADOW_KEY = registerKey("patch_bulbous_buttercup_meadow");
 
     public static final ResourceKey<PlacedFeature> PATCH_BLUEBELL_FOREST_KEY = registerKey("patch_bluebell_forest");
-    public static final ResourceKey<PlacedFeature> PATCH_BLUEBELL_FLOWER_FOREST_KEY = registerKey("patch_bluebell_flower_forest");*/
+    public static final ResourceKey<PlacedFeature> PATCH_BLUEBELL_FLOWER_FOREST_KEY = registerKey("patch_bluebell_flower_forest");
+    
+    public static final ResourceKey<PlacedFeature> YEW_TREE_FOREST_KEY = registerKey("yew_tree_forest");*/
     /*?}*/
 
     //--------------------------------------------------------------------------------------------------------------------------------------------------
@@ -181,6 +187,20 @@ public class ModPlacedFeatures {
                 SquarePlacementModifier.of(),
                 PlacedFeatures.MOTION_BLOCKING_HEIGHTMAP,
                 BiomePlacementModifier.of()
+            )
+        );
+
+        register(
+            context,
+            YEW_TREE_FOREST_KEY,
+            configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.YEW_TREE_TALL_NARROW_KEY),
+            List.of(
+                RarityFilterPlacementModifier.of(4),
+                SquarePlacementModifier.of(),
+                SurfaceWaterDepthFilterPlacementModifier.of(0),
+                PlacedFeatures.OCEAN_FLOOR_HEIGHTMAP,
+                BiomePlacementModifier.of(),
+                PlacedFeatures.wouldSurvive(ModBlocks.YEW_SAPLING)
             )
         );
     }
@@ -327,6 +347,20 @@ public class ModPlacedFeatures {
                 CountPlacement.of(64),
                 patchOffset(),
                 onlyInAir()
+            )
+        );
+
+        register(
+            context,
+            YEW_TREE_FOREST_KEY,
+            configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.YEW_TREE_TALL_NARROW_KEY),
+            List.of(
+                RarityFilter.onAverageOnceEvery(4),
+                InSquarePlacement.spread(),
+                SurfaceWaterDepthFilter.forMaxDepth(0),
+                PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
+                BiomeFilter.biome(),
+                PlacementUtils.filteredByBlockSurvival(ModBlocks.YEW_SAPLING)
             )
         );
     }

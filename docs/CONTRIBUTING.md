@@ -116,7 +116,15 @@ same pattern:
    There are three checked-in trees: one per mapping scheme (see AGENTS.md's Yarn-vs-Mojmap
    section), plus a separate Mojmap one for 26.3+, which restructured worldgen (configured
    features were folded into `worldgen/feature`, and `random_offset` became `offset`) —
-   regenerate **all three**, from **one Fabric target per tree**, as separate commands:
+   regenerate **all three**, from **one Fabric target per tree**. One command does all of
+   it, including the recipe clean-up described under "Adding/changing recipes" below:
+
+   ```bash
+   ./gradlew runDatagenWithCleanup
+   ```
+
+   It runs these three, one after another, clearing each tree first so the output is
+   exactly what CI's clean checkout would generate:
 
    ```bash
    ./gradlew :1.20.1-fabric:runDatagen   # -> src/main/generated/yarn (any Yarn target works)
@@ -164,7 +172,9 @@ regen run into the same directory would see the first group's files as stale and
 them — confirmed by inspecting the real per-provider cache manifest Fabric writes under
 `generated/.cache/`, not assumed. Each recipe-format group therefore gets its own
 permanently-separate directory, populated by running datagen into the *shared* directory
-as normal and then relocating just the recipe output out into its own directory:
+as normal and then relocating just the recipe output out into its own directory.
+`./gradlew runDatagenWithCleanup` (defined in `stonecutter.gradle.kts`) does all of this;
+these are the steps it runs, if you need to do one by hand:
 
 ```bash
 ./gradlew :1.20.1-fabric:runDatagen
@@ -198,7 +208,8 @@ above keep `yew_shelf.json`. Its `wooden_shelves` tags are split the same way.
 If a re-run doesn't recreate the recipe/advancement directories (e.g. after you've already
 moved them out once), that's Fabric's datagen cache (`src/main/generated/<tree>/.cache`,
 gitignored) treating the unchanged output as already written. Delete that `.cache`
-directory and run datagen again.
+directory and run datagen again. (`runDatagenWithCleanup` deletes each tree, `.cache` included, before
+regenerating it, so it never hits this.)
 
 `src/main/generated/yarn`/`mojmap` should end up containing only
 `data/emeraldisleflora/worldgen` afterward - if `recipes`/`recipe`/etc. are still sitting
@@ -226,6 +237,12 @@ written. Don't repeat this by hand again for a future format group without simil
 solid confirmation of the exact target schema first - `ModRecipeProvider`'s doc comment
 has the full per-branch reasoning. Revisit with a real `runDatagen` run for these two if
 the Fabric API bug is ever fixed upstream.
+
+> **Update (December 2026):** `:1.21.1-fabric:runDatagen` and `:1.21.11-fabric:runDatagen`
+> both run successfully now, and their worldgen output matches `src/main/generated/yarn`.
+> Their recipe/advancement output is *not* identical to the hand-derived copies (for
+> example, generated recipes carry `"category"` and `"count": 1` fields the copies
+> leave out), so the two directories haven't been switched over to generated output yet.
 
 ## Adding/changing loot tables
 
