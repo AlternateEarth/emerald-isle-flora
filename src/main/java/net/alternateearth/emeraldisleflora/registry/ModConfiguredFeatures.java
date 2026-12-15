@@ -196,7 +196,7 @@ public class ModConfiguredFeatures {
     /^? if <26.3 {^/
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
-    
+
         register(
             context,
             PATCH_BELLS_OF_IRELAND_KEY,
@@ -270,7 +270,7 @@ public class ModConfiguredFeatures {
     // record; BlockStateProvider.simple(...) was renamed of(...).
     public static void bootstrap(BootstrapContext<Feature> context) {
         HolderGetter<BlockStateProvider> stateProviders = context.lookup(Registries.BLOCK_STATE_PROVIDER);
-    
+
         context.register(PATCH_BELLS_OF_IRELAND_KEY, new SimpleBlockFeature(
             BlockStateProvider.of(ModBlocks.BELLS_OF_IRELAND)
         ));

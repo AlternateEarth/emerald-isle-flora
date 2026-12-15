@@ -13,6 +13,7 @@ mind, not as a commit log.
 
 - The yew shelf is now also available on 1.21.11, not just 26.2 and later.
 - Yew saplings can be placed in flower pots.
+- Yew saplings now grow into yew trees, just like oak saplings: on their own over time, or faster with bone meal. Yew trees don't generate in the world yet, so the first sapling has to come from Creative.
 
 ### Fixed
 
@@ -21,8 +22,7 @@ mind, not as a commit log.
   slabs, buttons, pressure plates and shelves work in recipes and features that accept
   any item of that type (for example, crafting with any planks, or burning logs into
   charcoal).
-- Falling leaf particles from yew leaves are dark green instead of grey, and appear less
-  often.
+- Falling leaf particles from yew leaves are dark green instead of grey, and appear less often.
 
 ## [1.7.0] - 2026-12-14
 

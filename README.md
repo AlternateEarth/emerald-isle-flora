@@ -36,7 +36,7 @@ A full yew wood set: logs, wood, stripped logs and wood, planks, stairs, slabs, 
 
 Yew saplings can be placed in flower pots. Yew leaves drop yew saplings and **yew berries**. The berries are poisonous to eat, and brewing them into an Awkward Potion makes a Potion of Poison.
 
-Yew trees don't generate in the world yet, and yew saplings don't grow into trees yet, so for now the yew set is only available in Creative.
+Yew saplings grow into yew trees, just like oak saplings: on their own over time, or faster with bone meal. Yew trees don't generate in the world yet, so the first sapling has to come from Creative.
 
 ### Notes
 Flowers and their grown variants are tagged with vanilla's `flowers`/`small_flowers` tags (block and item), and potted variants with `flower_pots`.

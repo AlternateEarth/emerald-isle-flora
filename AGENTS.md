@@ -28,8 +28,7 @@ Mod ID is `emeraldisleflora`; the Java package root is
 `net.alternateearth.emeraldisleflora`. Currently ships four flowers (Bells of Ireland,
 Bluebell, Bog Rosemary, Bulbous Buttercup) each with a bone-meal-grown variant and a
 repeatable harvest mechanic, plus a yew wood set with berries, boats, a potted sapling and (1.21.11+) a shelf.
-Yew trees don't generate yet and `ModSaplingBlock` is deliberately inert (saplings don't
-grow), so yew is creative-only for now. See README.md's "Current content" for the full
+Yew saplings grow into one tree shape (Tall & Narrow, `yew_tree_tall_narrow`) through vanilla's sapling logic: `ModSaplingBlock` only supplies the grower. Yew trees don't generate naturally yet, so the first sapling has to come from Creative. See README.md's "Current content" for the full
 player-facing feature list. Still a young, actively-growing project, not a finished content pack.
 
 Gradle itself must run on JDK 25 (Stonecraft 1.15+, which added the 26.3/26.4 pack formats,
@@ -210,9 +209,10 @@ Current package contents:
   just overrides the "can a mob spawn on this block" hook to always return `true`; this
   is a **deliberate** behavior choice, not an oversight — mobs can spawn on/in a grown
   flower. If you didn't intend that when reusing this class for a different flower,
-  override it back), and `ModConfiguredFeatures`/`ModPlacedFeatures` (natural-worldgen
-  registration for all four flowers, consumed both by the checked-in datagen JSON at
-  runtime and by `ModWorldGen`'s Fabric biome-injection below).
+  override it back), and `ModConfiguredFeatures`/`ModPlacedFeatures` (natural-worldgen 
+  registration for all four flowers, plus the yew tree's configured feature, which saplings 
+  grow, consumed both by the checked-in datagen JSON at runtime and by `ModWorldGen`'s 
+  Fabric biome-injection below).
 - `net.alternateearth.emeraldisleflora.data` — `ModWorldGenerator` (Fabric-only datagen
   provider; serializes `ModConfiguredFeatures`/`ModPlacedFeatures` into the checked-in
   JSON under `src/main/generated`).
