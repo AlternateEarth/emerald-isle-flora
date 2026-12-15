@@ -28,7 +28,7 @@ Mod ID is `emeraldisleflora`; the Java package root is
 `net.alternateearth.emeraldisleflora`. Currently ships four flowers (Bells of Ireland,
 Bluebell, Bog Rosemary, Bulbous Buttercup) each with a bone-meal-grown variant and a
 repeatable harvest mechanic, plus a yew wood set with berries, boats, a potted sapling and (1.21.11+) a shelf.
-Yew saplings grow into one tree shape (Tall & Narrow, `yew_tree_tall_narrow`) through vanilla's sapling logic: `ModSaplingBlock` only supplies the grower. Yew trees don't generate naturally yet, so the first sapling has to come from Creative. See README.md's "Current content" for the full
+Yew saplings grow into one tree shape (Tall & Narrow, `yew_tree_tall_narrow`) through vanilla's sapling logic: `ModSaplingBlock` only supplies the grower. The same tree generates rarely in forests and flower forests (the `yew_tree_forest` placed feature). See README.md's "Current content" for the full
 player-facing feature list. Still a young, actively-growing project, not a finished content pack.
 
 Gradle itself must run on JDK 25 (Stonecraft 1.15+, which added the 26.3/26.4 pack formats,
@@ -209,10 +209,10 @@ Current package contents:
   just overrides the "can a mob spawn on this block" hook to always return `true`; this
   is a **deliberate** behavior choice, not an oversight — mobs can spawn on/in a grown
   flower. If you didn't intend that when reusing this class for a different flower,
-  override it back), and `ModConfiguredFeatures`/`ModPlacedFeatures` (natural-worldgen 
-  registration for all four flowers, plus the yew tree's configured feature, which saplings 
-  grow, consumed both by the checked-in datagen JSON at runtime and by `ModWorldGen`'s 
-  Fabric biome-injection below).
+  override it back), and `ModConfiguredFeatures`/`ModPlacedFeatures` (natural-worldgen
+  registration for all four flowers and the yew tree, which saplings also grow, consumed
+  both by the checked-in datagen JSON at runtime and by `ModWorldGen`'s Fabric
+  biome-injection below).
 - `net.alternateearth.emeraldisleflora.data` — `ModWorldGenerator` (Fabric-only datagen
   provider; serializes `ModConfiguredFeatures`/`ModPlacedFeatures` into the checked-in
   JSON under `src/main/generated`).
@@ -291,7 +291,8 @@ Data-driven content lives under two roots, following vanilla's own layout:
 - **Natural worldgen**: add the configured/placed feature to `ModConfiguredFeatures`/
   `ModPlacedFeatures`, wire the biome injection into `ModWorldGen` (Fabric) *and* the
   matching declarative JSON under `data/emeraldisleflora/{forge,neoforge}/biome_modifier/`,
-  then regenerate the checked-in datagen JSON (see CONTRIBUTING.md) — all data-consuming
+  then regenerate the checked-in datagen JSON with `scripts/datagen.sh` (see
+  CONTRIBUTING.md) — all data-consuming
   targets read the checked-in JSON at runtime, not the bootstrap methods directly, so a
   stale/missing regen is a silent, no-compile-error content bug.
 - **Mixins**: none exist yet. If you need one, create
@@ -401,5 +402,5 @@ or a green `./gradlew build` alone.
   Fabric's own stale-file-cleanup tracking cache — confirmed to actually delete the
   correct, just-regenerated
   committed files when run in parallel (`org.gradle.parallel=true` is on for this
-  project). Regenerate one target per side of the Yarn/Mojmap split, not the whole
-  matrix — see CONTRIBUTING.md.
+  project). Regenerate one target per generated tree, not the whole matrix:
+  `scripts/datagen.sh` does exactly that, one run at a time — see CONTRIBUTING.md.

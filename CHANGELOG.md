@@ -13,7 +13,9 @@ mind, not as a commit log.
 
 - The yew shelf is now also available on 1.21.11, not just 26.2 and later.
 - Yew saplings can be placed in flower pots.
-- Yew saplings now grow into yew trees, just like oak saplings: on their own over time, or faster with bone meal. Yew trees don't generate in the world yet, so the first sapling has to come from Creative.
+- Yew trees now generate now and then in forests and flower forests, so the yew set can
+  be found in Survival. Yew saplings grow into yew trees, just like oak saplings: on their
+  own over time, or faster with bone meal.
 
 ### Fixed
 

@@ -36,7 +36,7 @@ A full yew wood set: logs, wood, stripped logs and wood, planks, stairs, slabs, 
 
 Yew saplings can be placed in flower pots. Yew leaves drop yew saplings and **yew berries**. The berries are poisonous to eat, and brewing them into an Awkward Potion makes a Potion of Poison.
 
-Yew saplings grow into yew trees, just like oak saplings: on their own over time, or faster with bone meal. Yew trees don't generate in the world yet, so the first sapling has to come from Creative.
+Yew trees grow now and then in forests and flower forests. Yew saplings grow into yew trees, just like oak saplings: on their own over time, or faster with bone meal.
 
 ### Notes
 Flowers and their grown variants are tagged with vanilla's `flowers`/`small_flowers` tags (block and item), and potted variants with `flower_pots`.
@@ -106,7 +106,7 @@ gradlew.bat :1.21.11-fabric:runClient
 ./gradlew :1.21.11-fabric:build           # Build Minecraft 1.21.11 for Fabric
 ./gradlew :1.21.11-fabric:runClient       # Run test client for Minecraft 1.21.11 for Fabric
 ./gradlew :1.21.11-fabric:deployToPrism   # Deploy mod to 1.21.11-fabric Prism instance
-./gradlew :1.21.11-fabric:runDatagen      # Regenerate the Data that comes from code for Minecraft 1.21.11 for Fabric
+scripts/datagen.sh                        # Regenerate all the data that comes from code (worldgen, recipes, advancements)
 ```
 
 ## License
