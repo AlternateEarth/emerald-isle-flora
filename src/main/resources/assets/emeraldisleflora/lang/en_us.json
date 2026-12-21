@@ -52,5 +52,8 @@
 	"config.emeraldisleflora.enableGrownFlowering": "Enable Flowers Growing",
 	"config.emeraldisleflora.enableGrownFlowering.tooltip": "When enabled, allows flowers to grow into grown variant.",
 	"config.emeraldisleflora.enableGrownFlowerHarvesting": "Enable Grown Flower Harvesting",
-	"config.emeraldisleflora.enableGrownFlowerHarvesting.tooltip": "When enabled, allows grown flowers to be bone mealed and create new flowers."
+	"config.emeraldisleflora.enableGrownFlowerHarvesting.tooltip": "When enabled, allows grown flowers to be bone mealed and create new flowers.",
+	"config.emeraldisleflora.category.worldGeneration": "World Generation",
+	"config.emeraldisleflora.enableYewTreeGeneration": "Generate Yew Trees",
+	"config.emeraldisleflora.enableYewTreeGeneration.tooltip": "When enabled, yew trees generate in forests and flower forests. Only affects newly generated chunks. Yew saplings grow either way."
 }

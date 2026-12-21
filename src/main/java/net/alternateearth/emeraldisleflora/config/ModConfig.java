@@ -45,6 +45,26 @@ public class ModConfig {
 	 */
 	public boolean enableGrownFlowering = true;
 
+	/**
+	 * When true (default), yew trees generate naturally in forests and flower forests. Only affects chunks
+	 * generated after the change; yew saplings grow either way.
+	 */
+	public boolean enableYewTreeGeneration = true;
+
+	/**
+	 * Looks up a worldgen toggle by its field name, for {@code ConfigEnabledPlacementModifier}'s "option" value.
+	 * An unknown name generates (true), so a typo in data can't silently remove content.
+	 */
+	public boolean isWorldGenEnabled(String option) {
+		switch (option) {
+			case "enableYewTreeGeneration":
+				return enableYewTreeGeneration;
+			default:
+				EmeraldIsleFlora.LOGGER.warn("Unknown worldgen config option '{}', generating anyway", option);
+				return true;
+		}
+	}
+
 	public static ModConfig load() {
 		EmeraldIsleFlora.LOGGER.info("Loading config from {}", CONFIG_PATH);
 		if (Files.exists(CONFIG_PATH)) {
@@ -52,6 +72,8 @@ public class ModConfig {
 				ModConfig loaded = GSON.fromJson(reader, ModConfig.class);
 				if (loaded != null) {
 					EmeraldIsleFlora.LOGGER.info("Loaded config from {}", CONFIG_PATH);
+					// Writes back any options added since the file was saved, so they show up in it.
+					loaded.save();
 					return loaded;
 				}
 			} catch (IOException e) {

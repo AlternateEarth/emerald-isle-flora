@@ -28,7 +28,7 @@ Mod ID is `emeraldisleflora`; the Java package root is
 `net.alternateearth.emeraldisleflora`. Currently ships four flowers (Bells of Ireland,
 Bluebell, Bog Rosemary, Bulbous Buttercup) each with a bone-meal-grown variant and a
 repeatable harvest mechanic, plus a yew wood set with berries, boats, a potted sapling and (1.21.11+) a shelf.
-Yew saplings grow into one tree shape (Tall & Narrow, `yew_tree_tall_narrow`) through vanilla's sapling logic: `ModSaplingBlock` only supplies the grower. The same tree generates rarely in forests and flower forests (the `yew_tree_forest` placed feature). See README.md's "Current content" for the full
+Yew saplings grow into one tree shape (Tall & Narrow, `yew_tree_tall_narrow`) through vanilla's sapling logic: `ModSaplingBlock` only supplies the grower. The same tree generates rarely in forests and flower forests (the `yew_tree_forest` placed feature), unless `ModConfig.enableYewTreeGeneration` is off: that placed feature starts with `ConfigEnabledPlacementModifier` (registered by `ModPlacementModifiers`), which checks the config at generation time on every loader. To make another tree's generation configurable, add a `ModConfig` field, a case in `ModConfig.isWorldGenEnabled`, and the modifier at the start of its placed feature. See README.md's "Current content" for the full
 player-facing feature list. Still a young, actively-growing project, not a finished content pack.
 
 Gradle itself must run on JDK 25 (Stonecraft 1.15+, which added the 26.3/26.4 pack formats,

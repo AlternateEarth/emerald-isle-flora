@@ -7,6 +7,15 @@ Each version's section below is published verbatim as that version's changelog o
 Modrinth (see `publishMods` in `build.gradle.kts`) — write entries with players in
 mind, not as a commit log.
 
+## [1.7.2] - 2026-12-21
+
+### Added
+
+- New config option `enableYewTreeGeneration` (on by default) to stop yew trees generating
+  naturally in forests and flower forests. On Fabric with Mod Menu it's under the new
+  "World Generation" category of the config screen. Turning it off only affects chunks
+  generated afterwards, and yew saplings still grow into trees either way.
+
 ## [1.7.1] - 2026-12-14
 
 ### Added

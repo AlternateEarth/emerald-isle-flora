@@ -44,6 +44,9 @@ import net.minecraft.world.level.levelgen.placement.SurfaceWaterDepthFilter;
 /*?}*/
 
 public class ModPlacedFeatures {
+    // ModConfig field that switches natural yew generation off (ConfigEnabledPlacementModifier). Saplings don't use it.
+    private static final String YEW_TREE_GENERATION_OPTION = "enableYewTreeGeneration";
+
     /*? if <26.2 {*/
     public static final RegistryKey<PlacedFeature> PATCH_BELLS_OF_IRELAND_MEADOW_KEY = registerKey("patch_bells_of_ireland_meadow");
     public static final RegistryKey<PlacedFeature> PATCH_BELLS_OF_IRELAND_PLAINS_KEY = registerKey("patch_bells_of_ireland_plains");
@@ -195,6 +198,7 @@ public class ModPlacedFeatures {
             YEW_TREE_FOREST_KEY,
             configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.YEW_TREE_TALL_NARROW_KEY),
             List.of(
+                new ConfigEnabledPlacementModifier(YEW_TREE_GENERATION_OPTION),
                 RarityFilterPlacementModifier.of(4),
                 SquarePlacementModifier.of(),
                 SurfaceWaterDepthFilterPlacementModifier.of(0),
@@ -355,6 +359,7 @@ public class ModPlacedFeatures {
             YEW_TREE_FOREST_KEY,
             configuredFeatureRegistryEntryLookup.getOrThrow(ModConfiguredFeatures.YEW_TREE_TALL_NARROW_KEY),
             List.of(
+                new ConfigEnabledPlacementModifier(YEW_TREE_GENERATION_OPTION),
                 RarityFilter.onAverageOnceEvery(4),
                 InSquarePlacement.spread(),
                 SurfaceWaterDepthFilter.forMaxDepth(0),

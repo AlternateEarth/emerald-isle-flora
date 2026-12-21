@@ -2,6 +2,10 @@
   "feature": "emeraldisleflora:yew_tree_tall_narrow",
   "placement": [
     {
+      "type": "emeraldisleflora:config_enabled",
+      "option": "enableYewTreeGeneration"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 4
     },
