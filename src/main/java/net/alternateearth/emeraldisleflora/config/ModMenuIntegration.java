@@ -65,6 +65,18 @@ public class ModMenuIntegration implements ModMenuApi {
 					.setSaveConsumer(value -> config.enableGrownFlowerHarvesting = value)
 					.build());
 
+			ConfigCategory worldGeneration =
+					builder.getOrCreateCategory(tr("category.worldGeneration"));
+
+			worldGeneration.addEntry(entryBuilder
+					.startBooleanToggle(
+							tr("enableYewTreeGeneration"),
+							config.enableYewTreeGeneration)
+					.setDefaultValue(true)
+					.setTooltip(tr("enableYewTreeGeneration.tooltip"))
+					.setSaveConsumer(value -> config.enableYewTreeGeneration = value)
+					.build());
+
 			return builder.build();
 		};
 	}

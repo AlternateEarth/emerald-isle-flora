@@ -45,6 +45,7 @@ Flowers and their grown variants are tagged with vanilla's `flowers`/`small_flow
 
 - `enableGrownFlowerHarvesting` (default: `true`) - toggles just the repeatable-harvest half of the grown flower mechanic; growing a base flower into its grown variant is unaffected either way.
 - `enableGrownFlowering` (default: `true`) - toggles just the growing of a base flower into its grown variant; the repeatable-harvest mechanic is not impacted.
+- `enableYewTreeGeneration` (default: `true`) - toggles yew trees generating naturally in forests and flower forests. Only chunks generated after the change are affected, and yew saplings still grow into trees either way.
 
 Config is saved to `config/emeraldisleflora.json`.
 
